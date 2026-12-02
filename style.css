@@ -14,42 +14,33 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Cormorant Garamond', serif;
-  overflow: hidden; /* Скрываем прокрутку */
+  overflow: hidden;
   cursor: crosshair;
-  transition: background 1.5s ease;
 }
 
 /* ---------- Фон ---------- */
-.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; transition: filter 1.5s ease; }
-
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
 .moon {
   position: absolute; top: 8%; right: 12%; width: 180px; height: 180px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #f5e6c8, #b8a878 60%, #5a4d2e 100%);
   box-shadow: 0 0 80px 20px rgba(201,162,39,0.25), 0 0 200px 60px rgba(163,22,22,0.15);
   animation: moonPulse 6s ease-in-out infinite;
-  transition: all 1.5s ease;
 }
-
 @keyframes moonPulse {
   0%, 100% { opacity: 0.85; transform: scale(1); }
   50%      { opacity: 1;    transform: scale(1.03); }
 }
-
-.fog {
+.blood-fog {
   position: absolute; inset: -20%;
   background: radial-gradient(ellipse at 30% 60%, rgba(90,14,14,0.35), transparent 60%),
               radial-gradient(ellipse at 70% 30%, rgba(163,22,22,0.15), transparent 60%);
   filter: blur(40px); animation: fogMove 20s ease-in-out infinite alternate;
-  transition: all 1.5s ease;
 }
-.fog-2 { animation-duration: 30s; animation-direction: alternate-reverse; opacity: 0.6; }
-
 @keyframes fogMove {
   0%   { transform: translate(0, 0) rotate(0deg); }
   100% { transform: translate(6%, -4%) rotate(6deg); }
 }
-
 .vignette {
   position: absolute; inset: 0;
   background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.9) 100%);
@@ -66,7 +57,9 @@ body {
   text-align: center;
   position: relative;
   z-index: 10;
-  transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1), opacity 1.2s ease;
+  /* Плавная анимация для скомкивания */
+  transition: clip-path 1.5s cubic-bezier(0.7, 0, 0.3, 1), filter 1.5s ease, opacity 1.5s ease;
+  clip-path: circle(150% at 50% 50%);
 }
 
 .title {
@@ -75,12 +68,10 @@ body {
   text-shadow: 0 0 30px rgba(163,22,22,0.6), 0 0 60px rgba(90,14,14,0.5);
   animation: titleGlow 5s ease-in-out infinite;
 }
-
 @keyframes titleGlow {
   0%, 100% { text-shadow: 0 0 30px rgba(163,22,22,0.6), 0 0 60px rgba(90,14,14,0.5); }
   50%      { text-shadow: 0 0 50px rgba(163,22,22,0.9), 0 0 100px rgba(90,14,14,0.7); }
 }
-
 .subtitle { margin-top: 1rem; font-style: italic; color: var(--ash); font-size: clamp(0.95rem, 2vw, 1.2rem); }
 
 /* Бокс с цитатой */
@@ -90,80 +81,142 @@ body {
   background: linear-gradient(145deg, rgba(20,8,8,0.85), rgba(10,4,4,0.9));
   border: 1px solid rgba(163,22,22,0.4); border-radius: 4px;
   box-shadow: 0 0 40px rgba(163,22,22,0.25), inset 0 0 60px rgba(90,14,14,0.15);
-  backdrop-filter: blur(6px); will-change: transform; transform-style: preserve-3d;
+  backdrop-filter: blur(6px);
 }
-
 .quote-box blockquote { font-size: clamp(1.15rem, 2.6vw, 1.55rem); line-height: 1.65; font-style: italic; }
+.quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 4rem; color: var(--crimson); opacity: 0.5; top: 0.5rem; left: 0.8rem; }
+.quote-mark.closing { top: auto; left: auto; bottom: 0.5rem; right: 0.8rem; }
+.quote-ornament { margin-top: 1.5rem; color: var(--gold); font-size: 1.2rem; opacity: 0.7; animation: ornamentPulse 3s infinite; }
+@keyframes ornamentPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; transform: scale(1.15); } }
 
 /* Кнопка старта */
 .start-btn {
-  margin-top: 3rem; padding: 1rem 3rem;
+  margin-top: 3rem; padding: 1.2rem 3.5rem;
   background: transparent; color: var(--crimson);
   border: 1px solid var(--crimson); border-radius: 2px;
-  font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
   cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden;
+  box-shadow: 0 0 20px rgba(163,22,22,0.1);
 }
-.start-btn:hover {
-  background: var(--crimson); color: var(--text);
-  box-shadow: 0 0 30px rgba(163,22,22,0.8);
+.start-btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.4), transparent);
+  transition: all 0.6s ease;
 }
+.start-btn:hover { background: var(--crimson); color: #000; box-shadow: 0 0 40px rgba(163,22,22,0.8); transform: scale(1.05); }
+.start-btn:hover::before { left: 100%; }
 
-/* ---------- СОСТОЯНИЕ "ДЬЯВОЛЬСКОГО РЕЖИМА" ---------- */
 
-/* Фон становится агрессивнее */
-body.satanic-mode { background: #050202; }
-body.satanic-mode .bg { filter: contrast(1.5) brightness(0.7); }
-body.satanic-mode .moon { background: radial-gradient(circle at 35% 35%, #ff4d4d, #8b0000 60%, #2b0000 100%); box-shadow: 0 0 100px 30px rgba(255,0,0,0.4); }
-body.satanic-mode .fog { background: radial-gradient(ellipse at 30% 60%, rgba(255,0,0,0.2), transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(139,0,0,0.4), transparent 60%); }
+/* ========================================= */
+/* ======== ДЬЯВОЛЬСКИЙ ПЕРЕХОД (КЛИК) ====== */
+/* ========================================= */
 
-/* Главный экран комкается и падает */
+/* 1. Эффект "скомкивания" страницы в маленький круг */
 body.satanic-mode .stage {
-  transform: translateY(100vh) rotateX(45deg) scale(0.5);
-  opacity: 0; pointer-events: none;
+  clip-path: circle(0% at 50% 50%); /* Сжимается в точку */
+  filter: blur(20px) brightness(0.1) contrast(2); /* Размывается и темнеет */
+  opacity: 0;
 }
 
-/* Блуждающие блоки */
+/* 2. Кровавая вспышка (переключатель темы) */
+.blood-flash {
+  position: fixed; inset: 0; background: #ff0000; z-index: 999;
+  opacity: 0; pointer-events: none;
+  mix-blend-mode: color-dodge;
+}
+body.satanic-mode .blood-flash { animation: flashAnim 2s ease-out forwards; }
+@keyframes flashAnim {
+  0% { opacity: 0; background: #ff0000; }
+  15% { opacity: 1; background: #ffffff; }
+  30% { opacity: 0.8; background: #8b0000; }
+  100% { opacity: 0; background: #000000; }
+}
+
+/* Фон после переключения */
+body.satanic-mode { background: #020000; }
+body.satanic-mode .bg { filter: contrast(1.5) brightness(0.6); }
+body.satanic-mode .moon { background: radial-gradient(circle at 35% 35%, #ff4d4d, #8b0000 60%, #2b0000 100%); box-shadow: 0 0 120px 40px rgba(255,0,0,0.3); }
+body.satanic-mode .blood-fog { background: radial-gradient(ellipse at 30% 60%, rgba(255,0,0,0.15), transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(139,0,0,0.5), transparent 60%); }
+
+
+/* 3. Блуждающие блоки по углам */
 .floating-blocks {
-  position: fixed; inset: 0; z-index: 5;
-  pointer-events: none; opacity: 0; transition: opacity 1s ease 1s;
+  position: fixed; inset: 0; z-index: 20;
+  pointer-events: none; opacity: 0;
+  transition: opacity 1s ease 1s;
 }
 body.satanic-mode .floating-blocks { opacity: 1; }
 
+/* Общий стиль карточек */
 .float-card {
-  position: absolute; left: var(--x); top: var(--y);
-  width: 280px; padding: 1.5rem;
-  background: rgba(10, 2, 2, 0.85);
+  position: absolute; width: 320px; padding: 2rem 1.5rem;
+  background: rgba(8, 2, 2, 0.9);
   border: 1px solid rgba(163, 22, 22, 0.5);
-  box-shadow: 0 0 20px rgba(163, 22, 22, 0.2);
-  backdrop-filter: blur(4px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(163, 22, 22, 0.2);
+  backdrop-filter: blur(10px);
   pointer-events: auto;
-  animation: float 12s ease-in-out infinite alternate;
+  border-radius: 2px;
+  overflow: hidden;
+  /* Плавное покачивание по углам */
+  animation: levitate 6s ease-in-out infinite alternate;
   animation-delay: var(--delay);
+}
+
+/* Позиционирование по углам */
+.corner-tl { top: 5%; left: 5%; }
+.corner-tr { top: 5%; right: 5%; }
+.corner-bl { bottom: 5%; left: 5%; }
+.corner-br { bottom: 5%; right: 5%; }
+
+/* Декор карточек */
+.card-corner {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 15px rgba(163, 22, 22, 0.1);
   transition: all 0.5s ease;
 }
+.card-corner::before, .card-corner::after {
+  content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--crimson);
+  transition: all 0.5s ease;
+}
+.card-corner::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+.card-corner::after { bottom: 0; right: 0; border-left: none; border-top: none; }
 
-.float-card:hover {
-  border-color: var(--crimson);
-  box-shadow: 0 0 30px rgba(163, 22, 22, 0.6);
-  transform: scale(1.05) !important;
-  z-index: 10;
+.card-blood-drip {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 4px;
+  background: var(--crimson);
+  box-shadow: 0 0 10px var(--crimson);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease;
 }
 
-.float-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 0.8rem; letter-spacing: 0.05em; }
-.float-card p { font-size: 0.95rem; line-height: 1.5; color: var(--ash); }
+.float-card:hover { animation-play-state: paused; transform: scale(1.05) rotate(1deg); border-color: var(--crimson); box-shadow: 0 0 40px rgba(163, 22, 22, 0.4); z-index: 30; }
+.float-card:hover .card-blood-drip { transform: scaleX(1); }
 
-/* Кнопка внутри карточки */
+.float-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 1rem; letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(201,162,39,0.5); }
+.float-card p { font-size: 1.05rem; line-height: 1.6; color: var(--ash); }
+
 .ghost-btn {
-  margin-top: 1rem; padding: 0.5rem 1rem;
+  margin-top: 1.2rem; padding: 0.6rem 1.5rem; width: 100%;
   background: transparent; border: 1px solid var(--crimson); color: var(--crimson);
-  font-family: 'Cinzel', serif; cursor: pointer; transition: all 0.3s ease;
+  font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 0.1em; cursor: pointer; transition: all 0.3s ease;
 }
-.ghost-btn:hover { background: var(--crimson); color: #fff; }
+.ghost-btn:hover { background: var(--crimson); color: #000; box-shadow: 0 0 20px rgba(163,22,22,0.6); }
 
-/* Анимация полета */
-@keyframes float {
-  0%   { transform: translate(0, 0) rotate(0deg); }
-  33%  { transform: translate(20px, -30px) rotate(2deg); }
-  66%  { transform: translate(-15px, 20px) rotate(-2deg); }
-  100% { transform: translate(30px, 10px) rotate(1deg); }
+/* Левитация карточек */
+@keyframes levitate {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(15px, -20px) rotate(2deg); }
+}
+
+/* Летучие мыши и частицы (генерируются в JS) */
+.particle {
+  position: fixed; z-index: 15; pointer-events: none;
+  color: #ff0000; opacity: 0;
+}
+body.satanic-mode .particle { animation: fly var(--duration) linear infinite; }
+@keyframes fly {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
 }
