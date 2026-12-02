@@ -20,7 +20,6 @@ window.addEventListener('mousemove', (e) => {
   mouseX = e.clientX;
   mouseY = e.clientY;
 
-  // Параллакс луны и тумана (работает на десктопе)
   if (window.innerWidth > 900) {
     const normX = (mouseX / window.innerWidth - 0.5) * 2;
     const normY = (mouseY / window.innerHeight - 0.5) * 2;
@@ -37,7 +36,6 @@ window.addEventListener('mousemove', (e) => {
   }
 });
 
-// Анимационный цикл для плавного следования факела
 function animateCursorLight() {
   if (cursorLight) {
     lightX += (mouseX - lightX) * 0.15;
@@ -95,32 +93,39 @@ if (startBtn) {
   });
 }
 
-// 5. Генерация частиц (кровь, мыши, мистические знаки)
+// 5. Генерация стильных светящихся углей и золотых искр (вместо эмодзи)
 function createParticles() {
   if (!particlesContainer) return;
-  particlesContainer.innerHTML = ''; // Очищаем старые частицы при повторном вызове
-  const icons = ['🩸', '🦇', '✦', '✧', '🔥'];
+  particlesContainer.innerHTML = '';
 
-  for (let i = 0; i < 35; i++) {
-    const particle = document.createElement('div');
-    particle.classList.add('particle');
-    particle.innerText = icons[Math.floor(Math.random() * icons.length)];
-    particle.style.fontSize = `${Math.random() * 18 + 10}px`;
-    particle.style.left = Math.random() > 0.5 ? '-5%' : '105%';
-    particle.style.top = `${Math.random() * 100}%`;
+  for (let i = 0; i < 45; i++) {
+    const spark = document.createElement('div');
+    spark.classList.add('ember-spark');
 
-    const tx = (Math.random() - 0.5) * window.innerWidth * 1.6;
-    const ty = (Math.random() - 0.5) * window.innerHeight * 1.6;
-    particle.style.setProperty('--tx', `${tx}px`);
-    particle.style.setProperty('--ty', `${ty}px`);
-    particle.style.setProperty('--duration', `${Math.random() * 4 + 3.5}s`);
-    particle.style.animationDelay = `${Math.random() * 2}s`;
+    const size = Math.random() * 5 + 2;
+    const isGold = Math.random() > 0.45;
+    spark.style.width = `${size}px`;
+    spark.style.height = `${size}px`;
+    spark.style.background = isGold ? '#f5c542' : '#ff331f';
+    spark.style.boxShadow = isGold
+      ? '0 0 12px 3px rgba(245, 197, 66, 0.8)'
+      : '0 0 12px 3px rgba(255, 51, 31, 0.85)';
 
-    particlesContainer.appendChild(particle);
+    spark.style.left = `${Math.random() * 100}vw`;
+    spark.style.top = `${Math.random() * 100}vh`;
+
+    const tx = (Math.random() - 0.5) * 260;
+    const ty = -(Math.random() * 350 + 120);
+    spark.style.setProperty('--tx', `${tx}px`);
+    spark.style.setProperty('--ty', `${ty}px`);
+    spark.style.setProperty('--duration', `${Math.random() * 5 + 4}s`);
+    spark.style.animationDelay = `${Math.random() * 3}s`;
+
+    particlesContainer.appendChild(spark);
   }
 }
 
-// 6. Улучшенное перетаскивание карточек (не блокирует клики по кнопкам и не уходит за экран)
+// 6. Перетаскивание карточек (не блокирует кнопки и не улетает за экран)
 let topZIndex = 30;
 
 cards.forEach(card => {
@@ -128,7 +133,6 @@ cards.forEach(card => {
   let startX, startY, initialLeft, initialTop;
 
   card.addEventListener('mousedown', (e) => {
-    // На мобильных и при клике на кнопку/ссылку перетаскивание не запускаем
     if (window.innerWidth <= 900 || e.target.closest('button, a')) return;
 
     isDragging = true;
@@ -154,7 +158,6 @@ cards.forEach(card => {
     const dx = e.clientX - startX;
     const dy = e.clientY - startY;
 
-    // Ограничиваем, чтобы карточка не улетела за пределы экрана
     const maxLeft = window.innerWidth - card.offsetWidth;
     const maxTop = window.innerHeight - card.offsetHeight;
     const newLeft = Math.max(0, Math.min(initialLeft + dx, maxLeft));
@@ -167,7 +170,7 @@ cards.forEach(card => {
   window.addEventListener('mouseup', () => {
     if (isDragging) {
       isDragging = false;
-      card.style.animation = 'flyAround 15s infinite ease-in-out alternate';
+      card.style.animation = 'flyAround 14s infinite ease-in-out alternate';
     }
   });
 });
@@ -183,7 +186,7 @@ if (fireCard) {
       ember.style.left = `${Math.random() * 100}%`;
       ember.style.width = `${Math.random() * 4 + 2}px`;
       ember.style.height = ember.style.width;
-      ember.style.background = Math.random() > 0.4 ? '#ff8c00' : '#ffd700';
+      ember.style.background = Math.random() > 0.4 ? '#f5c542' : '#ff4500';
       ember.style.borderRadius = '50%';
       ember.style.boxShadow = '0 0 8px #ff4500';
       ember.style.pointerEvents = 'none';
@@ -201,7 +204,7 @@ if (fireCard) {
       });
 
       anim.onfinish = () => ember.remove();
-    }, 120);
+    }, 110);
   });
 
   fireCard.addEventListener('mouseleave', () => {
