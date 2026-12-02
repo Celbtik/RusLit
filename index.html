@@ -6,10 +6,13 @@
   <title>Воланд · Мастер и Маргарита</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- Факел за мышкой -->
+  <div class="cursor-light" id="cursorLight"></div>
 
   <!-- КРОВАВАЯ ВСПЫШКА -->
   <div class="blood-flash"></div>
@@ -18,15 +21,19 @@
   <div class="bg">
     <div class="moon"></div>
     <div class="blood-fog"></div>
+    <div class="grain"></div> <!-- Шум пленки -->
     <div class="vignette"></div>
   </div>
+
+  <!-- ПАСХАЛКА: БЕГЕМОТ -->
+  <div class="easter-egg" id="easterEgg">🐈‍⬛</div>
 
   <!-- ЧАСТИЦЫ -->
   <div class="particles" id="particles"></div>
 
   <!-- ГЛАВНЫЙ ЭКРАН -->
   <main class="stage" id="mainStage">
-    <h1 class="title">Воланд</h1>
+    <h1 class="title" id="mainTitle">Воланд</h1>
     <p class="subtitle">— часть той силы, что вечно хочет зла и вечно совершает благо —</p>
 
     <section class="quote-box">
@@ -36,16 +43,17 @@
         и как бы выглядела земля, если бы с неё исчезли тени?
       </blockquote>
       <span class="quote-mark closing">»</span>
-      <div class="quote-ornament">✦</div>
+      <div class="quote-ornament" id="starOrnament">✦</div>
     </section>
 
-    <button class="start-btn" id="startBtn">
-      Начать изучение
+    <button class="start-btn magnetic" id="startBtn">
+      <span class="btn-text">Начать изучение</span>
     </button>
   </main>
 
   <!-- БЛУЖДАЮЩИЕ БЛОКИ -->
   <div class="floating-blocks" id="floatingBlocks">
+    
     <div class="float-card corner-tl">
       <h3>Михаил Булгаков</h3>
       <p>Над романом писатель работал вплоть до своей смерти в 1940 году. Произведение было опубликовано только спустя 26 лет.</p>
@@ -59,13 +67,17 @@
     <div class="float-card corner-bl">
       <h3>Кто вы из свиты?</h3>
       <p>Пройдите тест и узнайте, кто вы: Коровьев, Бегемот или сам Мессир?</p>
-      <button class="ghost-btn">Пройти тест</button>
+      <button class="ghost-btn magnetic">Пройти тест</button>
     </div>
 
-    <div class="float-card corner-br">
+    <!-- Особенная карточка с эффектом огня -->
+    <div class="float-card corner-br card-fire">
+      <div class="fire-border"></div>
       <h3>Цитата</h3>
       <p>«Рукописи не горят» — одна из самых известных фраз, которую Воланд произносит Мастеру.</p>
+      <div class="ash-particles"></div>
     </div>
+
   </div>
 
   <script src="script.js"></script>
