@@ -6,7 +6,7 @@
   <title>Воланд · Мастер и Маргарита</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,30 +14,52 @@
   <!-- ФОН -->
   <div class="bg">
     <div class="moon"></div>
-    <div class="fog fog-1"></div>
-    <div class="fog fog-2"></div>
+    <div class="blood-fog"></div>
     <div class="vignette"></div>
   </div>
 
-  <!-- БЛУЖДАЮЩИЕ БЛОКИ (появятся после клика) -->
+  <!-- КРОВАВАЯ ВСПЫШКА (Переключатель темы) -->
+  <div class="blood-flash" id="bloodFlash"></div>
+
+  <!-- ЧАСТИЦЫ (Летучие мыши и кровь) -->
+  <div class="particles" id="particles"></div>
+
+  <!-- БЛУЖДАЮЩИЕ БЛОКИ (по углам) -->
   <div class="floating-blocks" id="floatingBlocks">
-    <div class="float-card" style="--x: 15%; --y: 20%; --delay: 0s;">
+    
+    <!-- Блок 1: Левый верхний угол -->
+    <div class="float-card corner-tl" style="--delay: 0s;">
+      <div class="card-corner"></div>
       <h3>Михаил Булгаков</h3>
       <p>Над романом писатель работал вплоть до своей смерти в 1940 году. Произведение было опубликовано только спустя 26 лет.</p>
+      <div class="card-blood-drip"></div>
     </div>
-    <div class="float-card" style="--x: 75%; --y: 15%; --delay: 2s;">
-      <h3>Факт о Воланде</h3>
-      <p>Имя «Воланд» взято из поэмы Гёте «Фауст», где оно принадлежит дьяволу. Булгаков выбрал его, чтобы подчеркнуть связь своего персонажа с Мефистофелем.</p>
+
+    <!-- Блок 2: Правый верхний угол -->
+    <div class="float-card corner-tr" style="--delay: 2s;">
+      <div class="card-corner"></div>
+      <h3>Имя «Воланд»</h3>
+      <p>Взято из поэмы Гёте «Фауст», где оно принадлежит дьяволу. Булгаков выбрал его, чтобы подчеркнуть связь с Мефистофелем.</p>
+      <div class="card-blood-drip"></div>
     </div>
-    <div class="float-card" style="--x: 20%; --y: 70%; --delay: 4s;">
-      <h3>Тест: Кто вы?</h3>
-      <p>Пройдите тест и узнайте, кто вы из свиты Воланда: Коровьев, Бегемот или сам Мессир?</p>
+
+    <!-- Блок 3: Левый нижний угол -->
+    <div class="float-card corner-bl" style="--delay: 4s;">
+      <div class="card-corner"></div>
+      <h3>Кто вы из свиты?</h3>
+      <p>Пройдите тест и узнайте, кто вы: Коровьев, Бегемот или сам Мессир?</p>
       <button class="ghost-btn">Пройти тест</button>
+      <div class="card-blood-drip"></div>
     </div>
-    <div class="float-card" style="--x: 70%; --y: 65%; --delay: 1s;">
+
+    <!-- Блок 4: Правый нижний угол -->
+    <div class="float-card corner-br" style="--delay: 1.5s;">
+      <div class="card-corner"></div>
       <h3>Цитата</h3>
-      <p>«Рукописи не горят» — одна из самых известных фраз, которую Воланд произносит Воланду Мастеру.</p>
+      <p>«Рукописи не горят» — одна из самых известных фраз, которую Воланд произносит Мастеру.</p>
+      <div class="card-blood-drip"></div>
     </div>
+
   </div>
 
   <!-- ГЛАВНЫЙ ЭКРАН -->
@@ -56,7 +78,9 @@
     </section>
 
     <!-- КНОПКА СТАРТА -->
-    <button class="start-btn" id="startBtn">Начать изучение</button>
+    <button class="start-btn" id="startBtn">
+      <span class="btn-text">Начать изучение</span>
+    </button>
   </main>
 
   <script src="script.js"></script>
