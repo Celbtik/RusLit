@@ -1,9 +1,11 @@
 :root {
-  --bg: #0a0606;
-  --crimson: #a31616;
-  --gold: #c9a227;
-  --text: #e8e2d8;
-  --ash: #8a8076;
+  --bg: #090304;
+  --crimson: #e61919;
+  --crimson-glow: rgba(230, 25, 25, 0.65);
+  --gold: #f5c542;
+  --gold-glow: rgba(245, 197, 66, 0.5);
+  --text: #f7f3eb;
+  --text-soft: #d4cbc0;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -17,25 +19,24 @@ body {
   transition: background 1s ease;
 }
 
-/* Возвращаем курсор в дьявольском режиме и на тач-устройствах */
-body.satanic-mode,
-@media (hover: none) {
-  body { cursor: auto; }
+body.satanic-mode {
+  background: radial-gradient(circle at center, #1f0407 0%, #070102 100%);
+  cursor: auto;
 }
 
-/* Факел за мышкой + точка-искра */
+/* Факел за мышкой */
 .cursor-light {
-  position: fixed; top: 0; left: 0; width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(163,22,22,0.18) 0%, rgba(201,162,39,0.05) 30%, transparent 65%);
+  position: fixed; top: 0; left: 0; width: 650px; height: 650px;
+  background: radial-gradient(circle, rgba(230, 25, 25, 0.25) 0%, rgba(245, 197, 66, 0.08) 35%, transparent 65%);
   border-radius: 50%; pointer-events: none; z-index: 1;
   transform: translate(-50%, -50%);
   transition: opacity 0.8s ease;
 }
 .cursor-light::after {
   content: ''; position: absolute; top: 50%; left: 50%;
-  width: 6px; height: 6px; background: var(--gold);
+  width: 8px; height: 8px; background: var(--gold);
   border-radius: 50%; transform: translate(-50%, -50%);
-  box-shadow: 0 0 12px 3px var(--crimson);
+  box-shadow: 0 0 15px 4px var(--crimson);
 }
 body.satanic-mode .cursor-light { opacity: 0; }
 
@@ -43,24 +44,23 @@ body.satanic-mode .cursor-light { opacity: 0; }
 .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
 
 .moon {
-  position: absolute; top: 8%; right: 12%; width: 180px; height: 180px;
+  position: absolute; top: 7%; right: 11%; width: 190px; height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f5e6c8, #b8a878 60%, #5a4d2e 100%);
-  animation: moonPulse 6s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 35% 35%, #fff6d6, #d4af37 55%, #705318 100%);
+  animation: moonPulse 5s ease-in-out infinite alternate;
   transition: background 1.5s ease, transform 0.2s ease-out;
 }
 @keyframes moonPulse {
-  0% { box-shadow: 0 0 70px 15px rgba(201,162,39,0.2), 0 0 180px 50px rgba(163,22,22,0.12); }
-  100% { box-shadow: 0 0 100px 25px rgba(201,162,39,0.35), 0 0 220px 70px rgba(163,22,22,0.22); }
+  0% { box-shadow: 0 0 80px 20px rgba(245, 197, 66, 0.3), 0 0 200px 60px rgba(230, 25, 25, 0.2); }
+  100% { box-shadow: 0 0 120px 35px rgba(245, 197, 66, 0.5), 0 0 250px 80px rgba(230, 25, 25, 0.35); }
 }
 
 .blood-fog {
   position: absolute; inset: -20%;
-  background: radial-gradient(ellipse at 30% 60%, rgba(90,14,14,0.35), transparent 60%),
-              radial-gradient(ellipse at 70% 30%, rgba(163,22,22,0.15), transparent 60%);
-  filter: blur(40px);
-  animation: fogDrift 14s ease-in-out infinite alternate;
-  transition: background 1.5s ease, transform 0.3s ease-out;
+  background: radial-gradient(ellipse at 25% 60%, rgba(160, 15, 25, 0.45), transparent 60%),
+              radial-gradient(ellipse at 75% 30%, rgba(220, 30, 30, 0.25), transparent 60%);
+  filter: blur(45px);
+  animation: fogDrift 12s ease-in-out infinite alternate;
 }
 @keyframes fogDrift {
   0% { transform: scale(1) translate(0, 0); }
@@ -68,12 +68,12 @@ body.satanic-mode .cursor-light { opacity: 0; }
 }
 
 .grain {
-  position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+  position: absolute; inset: 0; opacity: 0.04; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 .vignette {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.95) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
 }
 
 /* ---------- ГЛАВНЫЙ ЭКРАН ---------- */
@@ -83,14 +83,13 @@ body.satanic-mode .cursor-light { opacity: 0; }
   padding: 3rem 1.5rem; text-align: center;
   position: relative; z-index: 10;
   transition: transform 1.2s cubic-bezier(0.8, 0, 0.2, 1), opacity 1s ease, filter 1s ease;
-  transform-origin: center;
 }
 
 .title {
   font-family: 'Cinzel', serif; font-size: clamp(3rem, 9vw, 7rem);
-  text-transform: uppercase;
-  animation: smokeIn 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  text-shadow: 0 0 30px rgba(163,22,22,0.6);
+  text-transform: uppercase; color: #fff;
+  animation: smokeIn 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  text-shadow: 0 0 35px var(--crimson-glow), 0 0 70px rgba(230, 25, 25, 0.4);
   user-select: none;
 }
 @keyframes smokeIn {
@@ -100,34 +99,30 @@ body.satanic-mode .cursor-light { opacity: 0; }
 
 .subtitle {
   margin-top: 1rem; font-family: 'Cormorant Garamond', serif;
-  font-style: italic; color: var(--ash); font-size: 1.2rem;
-  opacity: 0; animation: fadeInSlow 1.5s ease 1s forwards;
-}
-@keyframes fadeInSlow {
-  to { opacity: 1; }
+  font-style: italic; color: var(--gold); font-size: 1.35rem;
+  text-shadow: 0 0 15px rgba(245, 197, 66, 0.3);
 }
 
 .quote-box {
-  position: relative; margin-top: 3.5rem; max-width: 680px;
-  padding: 2.8rem 2.5rem;
-  background: rgba(20,8,8,0.85);
-  border: 1px solid rgba(163,22,22,0.4); border-radius: 4px;
-  box-shadow: 0 0 40px rgba(163,22,22,0.25);
-  backdrop-filter: blur(10px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; margin-top: 3rem; max-width: 700px;
+  padding: 2.8rem 2.8rem;
+  background: linear-gradient(145deg, rgba(35, 10, 12, 0.88), rgba(15, 4, 6, 0.92));
+  border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 6px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(230, 25, 25, 0.3);
+  backdrop-filter: blur(12px);
 }
-.quote-box:hover {
-  box-shadow: 0 0 55px rgba(163,22,22,0.45);
+.quote-box blockquote {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+  line-height: 1.6; font-style: italic; color: var(--text);
 }
-.quote-box blockquote { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; line-height: 1.6; font-style: italic; }
-.quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 4rem; color: var(--crimson); opacity: 0.5; top: 0.5rem; left: 0.8rem; }
-.quote-mark.closing { top: auto; left: auto; bottom: 0.5rem; right: 0.8rem; }
+.quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 4rem; color: var(--gold); opacity: 0.6; top: 0.3rem; left: 0.9rem; }
+.quote-mark.closing { top: auto; left: auto; bottom: 0.3rem; right: 0.9rem; }
 
 .quote-ornament {
-  margin-top: 1.5rem; color: var(--gold); font-size: 1.5rem;
+  margin-top: 1.5rem; color: var(--gold); font-size: 1.6rem;
   display: inline-block;
   animation: rotateStar 6s linear infinite;
-  filter: drop-shadow(0 0 10px var(--gold));
+  filter: drop-shadow(0 0 12px var(--gold));
 }
 @keyframes rotateStar {
   0% { transform: rotate(0deg) scale(1); }
@@ -135,19 +130,22 @@ body.satanic-mode .cursor-light { opacity: 0; }
   100% { transform: rotate(360deg) scale(1); }
 }
 
-/* Кнопка старта */
 .start-btn {
-  margin-top: 3rem; padding: 1.2rem 3.5rem;
-  background: transparent; color: var(--crimson);
-  border: 1px solid var(--crimson); border-radius: 2px;
+  margin-top: 2.8rem; padding: 1.2rem 3.5rem;
+  background: rgba(230, 25, 25, 0.12); color: #fff;
+  border: 1px solid var(--crimson); border-radius: 3px;
   font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-  cursor: none; transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, transform 0.2s ease-out;
+  cursor: none; transition: all 0.35s ease;
+  box-shadow: 0 0 25px rgba(230, 25, 25, 0.35), inset 0 0 15px rgba(230, 25, 25, 0.2);
   position: relative; overflow: hidden;
 }
-.start-btn:hover { background: var(--crimson); color: #000; box-shadow: 0 0 40px rgba(163,22,22,0.8); }
+.start-btn:hover {
+  background: var(--crimson); color: #fff;
+  box-shadow: 0 0 45px var(--crimson-glow), 0 0 80px rgba(245, 197, 66, 0.3);
+}
 .start-btn::after {
   content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-  background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.55), transparent);
   transform: skewX(-25deg); transition: 0.5s;
 }
 .start-btn:hover::after { left: 150%; }
@@ -163,132 +161,157 @@ body.satanic-mode .stage {
 }
 
 .blood-flash {
-  position: fixed; inset: 0; background: #ff0000; z-index: 999;
+  position: fixed; inset: 0; background: #ff1a1a; z-index: 999;
   opacity: 0; pointer-events: none;
 }
-body.satanic-mode .blood-flash { animation: flashAnim 1.5s ease-out forwards; }
+body.satanic-mode .blood-flash { animation: flashAnim 1.4s ease-out forwards; }
 @keyframes flashAnim {
   0% { opacity: 0; background: #ff0000; }
-  20% { opacity: 1; background: #ffffff; }
-  40% { opacity: 0.8; background: #8b0000; }
+  15% { opacity: 0.95; background: #fff5e6; }
+  35% { opacity: 0.75; background: #b30000; }
   100% { opacity: 0; background: transparent; }
 }
 
-body.satanic-mode { background: #050000; }
 body.satanic-mode .moon {
-  background: radial-gradient(circle at 35% 35%, #ff4d4d, #8b0000 60%, #2b0000 100%);
-  box-shadow: 0 0 120px 40px rgba(255,0,0,0.4);
-}
-body.satanic-mode .blood-fog {
-  background: radial-gradient(ellipse at 30% 60%, rgba(255,0,0,0.2), transparent 60%),
-              radial-gradient(ellipse at 70% 30%, rgba(139,0,0,0.5), transparent 60%);
+  background: radial-gradient(circle at 35% 35%, #ff6666, #b30000 60%, #3d0000 100%);
+  box-shadow: 0 0 140px 50px rgba(255, 30, 30, 0.55);
 }
 
-/* ---------- БЛУЖДАЮЩИЕ БЛОКИ ---------- */
+/* Центральная мистическая печать Воланда (заполняет пустоту в центре) */
+.floating-blocks::before {
+  content: '✦';
+  position: fixed; top: 50%; left: 50%;
+  width: 340px; height: 340px;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(245, 197, 66, 0.22);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; color: rgba(245, 197, 66, 0.15);
+  box-shadow: 0 0 80px rgba(230, 25, 25, 0.15), inset 0 0 60px rgba(245, 197, 66, 0.08);
+  animation: spinSeal 40s linear infinite;
+  pointer-events: none;
+}
+@keyframes spinSeal {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ---------- БЛУЖДАЮЩИЕ БЛОКИ (ЯРКИЕ И КОНТРАСТНЫЕ) ---------- */
 .floating-blocks {
   position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-  z-index: 20; pointer-events: none; opacity: 0; transition: opacity 1s ease 0.5s;
+  z-index: 20; pointer-events: none; opacity: 0; transition: opacity 1s ease 0.4s;
 }
 body.satanic-mode .floating-blocks { opacity: 1; }
 
 .float-card {
-  position: absolute; width: 320px; padding: 2rem 1.5rem;
-  background: rgba(10, 2, 2, 0.92);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(163, 22, 22, 0.5);
-  box-shadow: 0 0 30px rgba(0,0,0,0.8);
+  position: absolute;
+  width: 340px;
+  padding: 2rem 1.8rem;
+  background: linear-gradient(155deg, rgba(38, 10, 14, 0.92) 0%, rgba(16, 4, 6, 0.96) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(230, 25, 25, 0.65);
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(230, 25, 25, 0.25), inset 0 0 20px rgba(230, 25, 25, 0.12);
   pointer-events: auto;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: grab;
   user-select: none;
-  animation: flyAround 15s infinite ease-in-out alternate;
+  animation: flyAround 14s infinite ease-in-out alternate;
   transition: scale 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .float-card:active { cursor: grabbing; }
 
-.corner-tl { top: 6%; left: 6%; animation-delay: 0s; }
-.corner-tr { top: 6%; right: 6%; animation-delay: -4s; }
-.corner-bl { bottom: 6%; left: 6%; animation-delay: -8s; }
-.corner-br { bottom: 6%; right: 6%; animation-delay: -12s; }
+/* Жесткая привязка по 4 углам (баг с наложением исправлен!) */
+.corner-tl { top: 6%; left: 5%; animation-delay: 0s; }
+.corner-tr { top: 6%; right: 5%; animation-delay: -3.5s; }
+.corner-bl { bottom: 6%; left: 5%; animation-delay: -7s; }
+.corner-br { bottom: 6%; right: 5%; animation-delay: -10.5s; }
 
 @keyframes flyAround {
   0% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(25px, -18px) rotate(1.5deg); }
-  66% { transform: translate(-18px, 30px) rotate(-1.5deg); }
-  100% { transform: translate(30px, 15px) rotate(1deg); }
+  33% { transform: translate(18px, -14px) rotate(1deg); }
+  66% { transform: translate(-14px, 20px) rotate(-1deg); }
+  100% { transform: translate(20px, 10px) rotate(0.8deg); }
 }
 
-/* Используем scale вместо transform, чтобы карточка не прыгала */
 .float-card:hover {
   animation-play-state: paused;
-  border-color: var(--crimson);
-  box-shadow: 0 0 50px rgba(163, 22, 22, 0.8);
+  border-color: var(--gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 40px rgba(245, 197, 66, 0.45), inset 0 0 25px rgba(245, 197, 66, 0.15);
   scale: 1.05;
-  z-index: 30;
+  z-index: 40;
 }
 
-.float-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 1rem; }
-.float-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.6; color: var(--ash); }
+.float-card h3 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 1.45rem;
+  margin-bottom: 0.9rem;
+  text-shadow: 0 0 15px rgba(245, 197, 66, 0.45);
+  letter-spacing: 0.04em;
+}
 
+.float-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+/* Яркая кнопка "Пройти тест" */
 .ghost-btn {
-  margin-top: 1.2rem; padding: 0.6rem 1.5rem; width: 100%;
-  background: transparent; border: 1px solid var(--crimson); color: var(--crimson);
-  font-family: 'Cinzel', serif; cursor: pointer; transition: 0.3s;
+  margin-top: 1.4rem; padding: 0.85rem 1.5rem; width: 100%;
+  background: linear-gradient(90deg, rgba(230, 25, 25, 0.2), rgba(245, 197, 66, 0.15));
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer; transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(245, 197, 66, 0.25);
 }
-.ghost-btn:hover { background: var(--crimson); color: #000; box-shadow: 0 0 20px rgba(163,22,22,0.6); }
-
-/* ---------- ОСОБАЯ КАРТОЧКА "РУКОПИСИ НЕ ГОРЯТ" ---------- */
+.ghost-btn:hover {
+  background: var(--gold); color: #140305;
+  box-shadow: 0 0 35px rgba(245, 197, 66, 0.8);
+}
+/* ---------- ОСОБАЯ КАРТОЧКА "РУКОПИСИ НЕ ГОРЯТ" ---------- /
+/ ВАЖНО: здесь НЕТ position: relative, чтобы она не улетала в угол! */
 .card-fire {
-  background: rgba(18, 6, 2, 0.95);
-  position: relative;
+background: linear-gradient(155deg, rgba(48, 16, 6, 0.94) 0%, rgba(20, 6, 2, 0.98) 100%);
+border-color: rgba(255, 140, 0, 0.75);
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 110, 0, 0.3);
 }
-/* Огненный переливающийся контур поверх рамки */
 .card-fire::before {
-  content: ''; position: absolute; inset: -1px;
-  border-radius: inherit; padding: 2px;
-  background: linear-gradient(90deg, transparent, #ff4500, #ffa500, #ffd700, transparent);
-  background-size: 300% 100%;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-.card-fire:hover::before {
-  opacity: 1;
-  animation: fireBorder 2s linear infinite;
+content: ''; position: absolute; inset: -1px;
+border-radius: inherit; padding: 2px;
+background: linear-gradient(90deg, transparent, #ff4500, #ffa500, #ffd700, transparent);
+background-size: 300% 100%;
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+opacity: 0.6; pointer-events: none;
+animation: fireBorder 3s linear infinite;
 }
 @keyframes fireBorder {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
+0% { background-position: 0% 50%; }
+100% { background-position: 300% 50%; }
 }
-
-/* Пепел (искры) */
-.ash-particles {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  overflow: hidden; transition: opacity 0.5s;
+/* ---------- СВЕТЯЩИЕСЯ УГЛИ / ИСКРЫ (Вместо эмодзи) ---------- */
+.ember-spark {
+position: fixed;
+border-radius: 50%;
+pointer-events: none;
+z-index: 15;
+opacity: 0;
 }
-.card-fire:hover .ash-particles { opacity: 1; }
-.ash-particles::after {
-  content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 120%;
-background-image: radial-gradient(circle, #ff8c00 1.5px, transparent 1.5px),
-radial-gradient(circle, #ffd700 1px, transparent 1px);
-background-size: 28px 28px, 19px 19px;
-background-position: 0 0, 10px 15px;
-animation: riseAsh 2.5s linear infinite;
+body.satanic-mode .ember-spark {
+animation: floatSpark var(--duration) ease-in-out infinite;
 }
-@keyframes riseAsh {
-0% { transform: translateY(0); opacity: 1; }
-100% { transform: translateY(-100px); opacity: 0; }
-}
-/* ---------- ЧАСТИЦЫ ---------- */
-.particle { position: fixed; z-index: 15; pointer-events: none; opacity: 0; }
-body.satanic-mode .particle { animation: fly var(--duration) linear infinite; }
-@keyframes fly {
-0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
-10% { opacity: 1; }
-90% { opacity: 1; }
-100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
+@keyframes floatSpark {
+0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+20% { opacity: 1; }
+80% { opacity: 0.9; }
+100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
 }
 /* ---------- ПАСХАЛКА ---------- */
 .easter-egg {
@@ -297,7 +320,7 @@ font-size: 10rem; z-index: 1000; pointer-events: none; opacity: 0;
 filter: drop-shadow(0 0 50px red); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .easter-egg.active { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-/* ---------- АДАПТИВ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ ---------- */
+/* ---------- АДАПТИВ ---------- */
 @media (max-width: 900px) {
 body { overflow-y: auto; cursor: auto; }
 .cursor-light { display: none; }
