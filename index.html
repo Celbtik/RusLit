@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Воланд · Мастер и Маргарита</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ФОН -->
+  <div class="bg">
+    <div class="moon"></div>
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- БЛУЖДАЮЩИЕ БЛОКИ (появятся после клика) -->
+  <div class="floating-blocks" id="floatingBlocks">
+    <div class="float-card" style="--x: 15%; --y: 20%; --delay: 0s;">
+      <h3>Михаил Булгаков</h3>
+      <p>Над романом писатель работал вплоть до своей смерти в 1940 году. Произведение было опубликовано только спустя 26 лет.</p>
+    </div>
+    <div class="float-card" style="--x: 75%; --y: 15%; --delay: 2s;">
+      <h3>Факт о Воланде</h3>
+      <p>Имя «Воланд» взято из поэмы Гёте «Фауст», где оно принадлежит дьяволу. Булгаков выбрал его, чтобы подчеркнуть связь своего персонажа с Мефистофелем.</p>
+    </div>
+    <div class="float-card" style="--x: 20%; --y: 70%; --delay: 4s;">
+      <h3>Тест: Кто вы?</h3>
+      <p>Пройдите тест и узнайте, кто вы из свиты Воланда: Коровьев, Бегемот или сам Мессир?</p>
+      <button class="ghost-btn">Пройти тест</button>
+    </div>
+    <div class="float-card" style="--x: 70%; --y: 65%; --delay: 1s;">
+      <h3>Цитата</h3>
+      <p>«Рукописи не горят» — одна из самых известных фраз, которую Воланд произносит Воланду Мастеру.</p>
+    </div>
+  </div>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <main class="stage" id="mainStage">
+    <h1 class="title">Воланд</h1>
+    <p class="subtitle">— часть той силы, что вечно хочет зла и вечно совершает благо —</p>
+
+    <section class="quote-box" id="quoteBox">
+      <span class="quote-mark">«</span>
+      <blockquote>
+        Что бы делало твоё добро, если бы не существовало зла,
+        и как бы выглядела земля, если бы с неё исчезли тени?
+      </blockquote>
+      <span class="quote-mark closing">»</span>
+      <div class="quote-ornament">✦</div>
+    </section>
+
+    <!-- КНОПКА СТАРТА -->
+    <button class="start-btn" id="startBtn">Начать изучение</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
