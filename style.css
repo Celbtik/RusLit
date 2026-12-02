@@ -1,103 +1,133 @@
-const box = document.getElementById('quoteBox');
-const startBtn = document.getElementById('startBtn');
-const particlesContainer = document.getElementById('particles');
-
-// --- 1. Логика кнопки "Начать изучение" ---
-startBtn.addEventListener('click', () => {
-  document.body.classList.add('satanic-mode');
-  createParticles();
-});
-
-// --- 2. Параллакс для главного бокса (работает до клика) ---
-let targetX = 0, targetY = 0;
-let currentX = 0, currentY = 0;
-
-window.addEventListener('mousemove', (e) => {
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
-  targetX = ((e.clientX - cx) / cx) * 12;
-  targetY = ((e.clientY - cy) / cy) * 12;
-});
-
-function animate(t) {
-  const breatheY = Math.sin(t / 1200) * 6;
-  const breatheRot = Math.sin(t / 1800) * 0.4;
-
-  currentX += (targetX - currentX) * 0.06;
-  currentY += (targetY - currentY) * 0.06;
-
-  if (!document.body.classList.contains('satanic-mode')) {
-    box.style.transform =
-      `translate3d(${currentX}px, ${currentY + breatheY}px, 0) ` +
-      `rotateZ(${breatheRot}deg)`;
-  }
-
-  requestAnimationFrame(animate);
-}
-requestAnimationFrame(animate);
-
-// --- 3. Генерация эффектов (Кровь и Летучие мыши) ---
-function createParticles() {
-  const icons = ['🩸', '🦇', '✦', '✧']; 
-  for (let i = 0; i < 25; i++) {
-    const particle = document.createElement('div');
-    particle.classList.add('particle');
-    particle.innerText = icons[Math.floor(Math.random() * icons.length)];
-    const size = Math.random() * 20 + 10;
-    particle.style.fontSize = `${size}px`;
-    particle.style.left = Math.random() > 0.5 ? '-5%' : '105%';
-    particle.style.top = `${Math.random() * 100}%`;
-    const tx = (Math.random() - 0.5) * window.innerWidth * 1.5;
-    const ty = (Math.random() - 0.5) * window.innerHeight * 1.5;
-    const duration = Math.random() * 5 + 4; 
-    particle.style.setProperty('--tx', `${tx}px`);
-    particle.style.setProperty('--ty', `${ty}px`);
-    particle.style.setProperty('--duration', `${duration}s`);
-    particle.style.animationDelay = `${Math.random() * 2}s`;
-    particlesContainer.appendChild(particle);
-  }
+/* СБРОС СТИЛЕЙ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-// --- 4. Механика перетаскивания карточек (Drag & Drop) ---
-const cards = document.querySelectorAll('.float-card');
+body {
+  background-color: #0a0606;
+  color: #e8e2d8;
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden; /* Скрываем прокрутку */
+}
 
-cards.forEach(card => {
-  let isDragging = false;
-  let startX, startY, initialLeft, initialTop;
+/* ГЛАВНЫЙ ЭКРАН */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
 
-  card.addEventListener('mousedown', (e) => {
-    isDragging = true;
-    card.style.animation = 'none'; // Останавливаем полет
-    card.style.cursor = 'grabbing';
-    card.style.zIndex = 100; 
-    
-    startX = e.clientX;
-    startY = e.clientY;
-    const rect = card.getBoundingClientRect();
-    
-    initialLeft = rect.left;
-    initialTop = rect.top;
-    
-    card.style.left = initialLeft + 'px';
-    card.style.top = initialTop + 'px';
-    card.style.right = 'auto';
-    card.style.bottom = 'auto';
-    e.preventDefault(); // Чтобы не выделялся текст при перетаскивании
-  });
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 5rem;
+  letter-spacing: 0.25em;
+  color: #e8e2d8;
+  text-shadow: 0 0 30px rgba(163, 22, 22, 0.6);
+}
 
-  window.addEventListener('mousemove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    card.style.left = `${initialLeft + dx}px`;
-    card.style.top = `${initialTop + dy}px`;
-  });
+.subtitle {
+  margin-top: 1rem;
+  font-style: italic;
+  color: #8a8076;
+  font-size: 1.2rem;
+}
 
-  window.addEventListener('mouseup', () => {
-    if (isDragging) {
-      isDragging = false;
-      card.style.cursor = 'grab';
-      card.style.animation = 'levitate 6s ease-in-out infinite alternate';
-    }
-  });
-});
+.quote-box {
+  margin-top: 3rem;
+  max-width: 680px;
+  padding: 2rem;
+  background: rgba(20, 8, 8, 0.85);
+  border: 1px solid rgba(163, 22, 22, 0.4);
+  border-radius: 4px;
+}
+
+.quote-box blockquote {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.start-btn {
+  margin-top: 3rem;
+  padding: 1rem 3rem;
+  background: transparent;
+  color: #a31616;
+  border: 1px solid #a31616;
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.start-btn:hover {
+  background: #a31616;
+  color: #000;
+}
+
+/* ПЕРЕХОД В ДЬЯВОЛЬСКИЙ РЕЖИМ */
+body.satanic-mode .stage {
+  display: none; /* Жестко скрываем первый экран */
+}
+
+body.satanic-mode {
+  background-color: #020000;
+}
+
+/* БЛУЖДАЮЩИЕ БЛОКИ */
+.floating-blocks {
+  display: none; /* По умолчанию скрыты */
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+body.satanic-mode .floating-blocks {
+  display: block; /* Показываем при клике */
+}
+
+.float-card {
+  position: absolute;
+  width: 300px;
+  padding: 1.5rem;
+  background: rgba(8, 2, 2, 0.9);
+  border: 1px solid #a31616;
+  color: #8a8076;
+  border-radius: 4px;
+  /* Плавное покачивание */
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.float-card h3 {
+  color: #c9a227;
+  font-family: 'Cinzel', serif;
+  margin-bottom: 10px;
+}
+
+/* Расставляем по углам */
+.corner-tl { top: 10%; left: 10%; }
+.corner-tr { top: 10%; right: 10%; }
+.corner-bl { bottom: 10%; left: 10%; }
+.corner-br { bottom: 10%; right: 10%; }
+
+.ghost-btn {
+  margin-top: 15px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid #a31616;
+  color: #a31616;
+  cursor: pointer;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20px); }
+}
