@@ -8,7 +8,7 @@ startBtn.addEventListener('click', () => {
   createParticles();
 });
 
-// --- 2. Паралакс для главного бокса (работает до клика) ---
+// --- 2. Параллакс для главного бокса (работает до клика) ---
 let targetX = 0, targetY = 0;
 let currentX = 0, currentY = 0;
 
