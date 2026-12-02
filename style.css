@@ -57,7 +57,6 @@ body {
   text-align: center;
   position: relative;
   z-index: 10;
-  /* Плавная анимация для скомкивания */
   transition: clip-path 1.5s cubic-bezier(0.7, 0, 0.3, 1), filter 1.5s ease, opacity 1.5s ease;
   clip-path: circle(150% at 50% 50%);
 }
@@ -106,23 +105,19 @@ body {
 .start-btn:hover { background: var(--crimson); color: #000; box-shadow: 0 0 40px rgba(163,22,22,0.8); transform: scale(1.05); }
 .start-btn:hover::before { left: 100%; }
 
-
 /* ========================================= */
 /* ======== ДЬЯВОЛЬСКИЙ ПЕРЕХОД (КЛИК) ====== */
 /* ========================================= */
 
-/* 1. Эффект "скомкивания" страницы в маленький круг */
 body.satanic-mode .stage {
-  clip-path: circle(0% at 50% 50%); /* Сжимается в точку */
-  filter: blur(20px) brightness(0.1) contrast(2); /* Размывается и темнеет */
+  clip-path: circle(0% at 50% 50%);
+  filter: blur(20px) brightness(0.1) contrast(2);
   opacity: 0;
 }
 
-/* 2. Кровавая вспышка (переключатель темы) */
 .blood-flash {
   position: fixed; inset: 0; background: #ff0000; z-index: 999;
-  opacity: 0; pointer-events: none;
-  mix-blend-mode: color-dodge;
+  opacity: 0; pointer-events: none; mix-blend-mode: color-dodge;
 }
 body.satanic-mode .blood-flash { animation: flashAnim 2s ease-out forwards; }
 @keyframes flashAnim {
@@ -132,24 +127,29 @@ body.satanic-mode .blood-flash { animation: flashAnim 2s ease-out forwards; }
   100% { opacity: 0; background: #000000; }
 }
 
-/* Фон после переключения */
 body.satanic-mode { background: #020000; }
 body.satanic-mode .bg { filter: contrast(1.5) brightness(0.6); }
 body.satanic-mode .moon { background: radial-gradient(circle at 35% 35%, #ff4d4d, #8b0000 60%, #2b0000 100%); box-shadow: 0 0 120px 40px rgba(255,0,0,0.3); }
 body.satanic-mode .blood-fog { background: radial-gradient(ellipse at 30% 60%, rgba(255,0,0,0.15), transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(139,0,0,0.5), transparent 60%); }
 
-
 /* 3. Блуждающие блоки по углам */
 .floating-blocks {
-  position: fixed; inset: 0; z-index: 20;
-  pointer-events: none; opacity: 0;
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100vw; 
+  height: 100vh; /* Жестко задаем размеры, чтобы не было бага */
+  z-index: 20;
+  pointer-events: none; 
+  opacity: 0;
   transition: opacity 1s ease 1s;
 }
 body.satanic-mode .floating-blocks { opacity: 1; }
 
-/* Общий стиль карточек */
 .float-card {
-  position: absolute; width: 320px; padding: 2rem 1.5rem;
+  position: absolute; 
+  width: 320px; 
+  padding: 2rem 1.5rem;
   background: rgba(8, 2, 2, 0.9);
   border: 1px solid rgba(163, 22, 22, 0.5);
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(163, 22, 22, 0.2);
@@ -157,12 +157,12 @@ body.satanic-mode .floating-blocks { opacity: 1; }
   pointer-events: auto;
   border-radius: 2px;
   overflow: hidden;
-  /* Плавное покачивание по углам */
   animation: levitate 6s ease-in-out infinite alternate;
   animation-delay: var(--delay);
+  cursor: grab; /* Курсор для перетаскивания */
 }
 
-/* Позиционирование по углам */
+/* Правильные координаты углов */
 .corner-tl { top: 5%; left: 5%; }
 .corner-tr { top: 5%; right: 5%; }
 .corner-bl { bottom: 5%; left: 5%; }
@@ -202,13 +202,11 @@ body.satanic-mode .floating-blocks { opacity: 1; }
 }
 .ghost-btn:hover { background: var(--crimson); color: #000; box-shadow: 0 0 20px rgba(163,22,22,0.6); }
 
-/* Левитация карточек */
 @keyframes levitate {
   0% { transform: translate(0, 0) rotate(0deg); }
   100% { transform: translate(15px, -20px) rotate(2deg); }
 }
 
-/* Летучие мыши и частицы (генерируются в JS) */
 .particle {
   position: fixed; z-index: 15; pointer-events: none;
   color: #ff0000; opacity: 0;
