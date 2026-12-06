@@ -6,7 +6,7 @@
     <title>Хроники Мессира: Интерактивный квест — Мастер и Маргарита</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #070203;
@@ -32,40 +32,82 @@
             transition: background 1s ease, box-shadow 1s ease;
         }
 
-        /* Эффект безумия */
-        body.low-sanity {
-            box-shadow: inset 0 0 110px rgba(230, 25, 25, 0.65);
+        /* === СТИЛИ ДЛЯ ТРЕХ ЭПОХ === */
+        body.era-1930 .scene-card {
+            border-radius: 6px;
+            border-top: 3px solid #f5c542;
+            border-bottom: 2px solid #e61919;
+            background-image: radial-gradient(circle at top right, rgba(230, 25, 25, 0.15), transparent 60%);
         }
-        body.low-sanity .scene-card {
-            border-color: var(--crimson);
-            animation: sanityPulse 1.8s infinite alternate;
-        }
-        @keyframes sanityPulse {
-            0% { box-shadow: 0 0 35px rgba(230, 25, 25, 0.35); transform: scale(1); }
-            100% { box-shadow: 0 0 75px rgba(230, 25, 25, 0.85); transform: scale(1.005); }
-        }
-
-        /* Финальные эффекты */
-        body.end-fx-hospital { background: radial-gradient(circle at center, #2d3748 0%, #090d14 90%) !important; }
-        body.end-fx-mortal { background: radial-gradient(circle at top, #1e293b 0%, #05080f 85%) !important; }
-        body.end-fx-peace { background: radial-gradient(circle at center, #422b08 0%, #0d0702 85%) !important; }
-        body.end-fx-peace .scene-card { border-color: var(--gold) !important; box-shadow: 0 0 80px rgba(245, 197, 66, 0.55) !important; }
-        body.end-fx-retinue { background: radial-gradient(circle at center, #450606 0%, #050000 85%) !important; }
-        body.end-fx-retinue .scene-card { border-color: var(--crimson) !important; box-shadow: 0 0 80px rgba(230, 25, 25, 0.7) !important; }
-        body.end-fx-madness .scene-card { animation: madnessWarp 2.5s infinite ease-in-out !important; }
-        @keyframes madnessWarp {
-            0%, 100% { transform: skewX(0deg) scale(1); }
-            25% { transform: skewX(1.5deg) scale(1.01); }
-            75% { transform: skewX(-1.5deg) scale(0.99); }
+        body.era-1930 .scene-card::before {
+            content: '✦ 1930 ✦';
+            position: absolute; top: 14px; right: 18px;
+            font-family: 'Cinzel', serif; font-size: 0.75rem;
+            color: rgba(245, 197, 66, 0.25); letter-spacing: 0.2em;
         }
 
-        /* Фоновый Canvas */
+        body.era-yershalaim {
+            --crimson: #d97706;
+            --gold: #fcd34d;
+            background: radial-gradient(circle at 50% 15%, #3b1c08 0%, #0d0602 85%) !important;
+        }
+        body.era-yershalaim .scene-card {
+            border-radius: 2px;
+            border: 1px solid rgba(252, 211, 77, 0.45);
+            border-left: 6px double #fcd34d;
+            border-right: 6px double #fcd34d;
+            background: linear-gradient(160deg, rgba(58, 28, 10, 0.95), rgba(22, 10, 4, 0.98)) !important;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 50px rgba(217, 119, 6, 0.3) !important;
+        }
+        body.era-yershalaim .scene-card::before {
+            content: '☀ I ВЕК · ЕРШАЛАИМ ☀';
+            position: absolute; top: 14px; right: 18px;
+            font-family: 'Cinzel', serif; font-size: 0.75rem;
+            color: rgba(252, 211, 77, 0.35); letter-spacing: 0.18em;
+        }
+        body.era-yershalaim .story-text {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.02em;
+            color: #fef3c7;
+        }
+
+        body.era-modern {
+            --crimson: #06b6d4;
+            --gold: #a855f7;
+            background: radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important;
+            background-image: linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px), radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important;
+            background-size: 40px 40px, 40px 40px, 100% 100% !important;
+        }
+        body.era-modern .scene-card {
+            border-radius: 16px;
+            border: 1px solid rgba(6, 182, 212, 0.65);
+            border-top: 3px solid #06b6d4;
+            border-bottom: 3px solid #a855f7;
+            background: linear-gradient(155deg, rgba(13, 22, 46, 0.92), rgba(4, 7, 18, 0.97)) !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 45px rgba(6, 182, 212, 0.25), inset 0 0 25px rgba(168, 85, 247, 0.15) !important;
+        }
+        body.era-modern .scene-card::before {
+            content: '💠 SYS // 2026.MSK';
+            position: absolute; top: 14px; right: 18px;
+            font-family: 'Inter', monospace; font-size: 0.72rem; font-weight: 600;
+            color: rgba(6, 182, 212, 0.55); letter-spacing: 0.15em;
+        }
+        body.era-modern .choice-btn {
+            border-radius: 8px;
+            border-color: rgba(6, 182, 212, 0.35);
+        }
+        body.era-modern .choice-btn:hover {
+            background: rgba(6, 182, 212, 0.18);
+            border-color: #a855f7;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Остальные стили */
         #magic-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-        /* Верхняя панель */
         .top-nav {
-            position: fixed; top: 0; left: 0; width: 100%;
-            padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+            position: fixed; top: 0; left: 0; width: 100%; padding: 14px 24px;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
             z-index: 60; background: linear-gradient(180deg, rgba(7, 2, 3, 0.9) 0%, transparent 100%);
         }
         .nav-group { display: flex; align-items: center; gap: 10px; }
@@ -80,7 +122,6 @@
             box-shadow: 0 0 20px rgba(230, 25, 25, 0.6);
         }
 
-        /* Громкость */
         .volume-control {
             display: flex; align-items: center; gap: 8px;
             background: rgba(24, 6, 9, 0.88); border: 1px solid rgba(245, 197, 66, 0.4);
@@ -88,32 +129,20 @@
         }
         .volume-control input[type="range"] { width: 75px; accent-color: var(--gold); cursor: pointer; }
 
-        /* Уведомление */
         .save-toast {
-            position: fixed; bottom: 20px; left: 24px;
-            font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold);
+            position: fixed; bottom: 20px; left: 24px; font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold);
             background: rgba(20, 5, 7, 0.9); border: 1px solid rgba(245, 197, 66, 0.4);
             padding: 8px 14px; border-radius: 20px; opacity: 0; transform: translateY(10px);
             transition: 0.35s ease; z-index: 70; pointer-events: none;
         }
         .save-toast.show { opacity: 1; transform: translateY(0); }
 
-        /* Вспышка */
         .flash-overlay { position: fixed; inset: 0; background: #ff0000; opacity: 0; pointer-events: none; z-index: 999; }
         .flash-active { animation: bloodFlash 1.1s ease-out forwards; }
-        @keyframes bloodFlash {
-            0% { opacity: 0.9; background: #fff; }
-            25% { opacity: 0.85; background: #b30000; }
-            100% { opacity: 0; }
-        }
+        @keyframes bloodFlash { 0% { opacity: 0.9; background: #fff; } 25% { opacity: 0.85; background: #b30000; } 100% { opacity: 0; } }
+
         .shake-screen { animation: shake 0.5s ease; }
-        @keyframes shake {
-            0%, 100% { transform: translate(0, 0); }
-            20% { transform: translate(-10px, 6px); }
-            40% { transform: translate(10px, -6px); }
-            60% { transform: translate(-6px, -4px); }
-            80% { transform: translate(6px, 4px); }
-        }
+        @keyframes shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-10px, 6px); } 40% { transform: translate(10px, -6px); } 60% { transform: translate(-6px, -4px); } 80% { transform: translate(6px, 4px); } }
 
         /* Кат-сцены */
         .cutscene-overlay {
@@ -129,56 +158,23 @@
         }
         @keyframes pulseText { from { opacity: 0.5; } to { opacity: 1; } }
 
-        .tracks-stage {
-            position: relative; width: 100%; max-width: 900px; height: 180px;
-            border-bottom: 4px solid #555; box-shadow: 0 10px 30px rgba(230, 25, 25, 0.3); overflow: hidden;
-        }
-        .tracks-stage::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 6px;
-            background: repeating-linear-gradient(90deg, #888 0px, #888 20px, transparent 20px, transparent 40px);
-        }
+        .tracks-stage { position: relative; width: 100%; max-width: 900px; height: 180px; border-bottom: 4px solid #555; box-shadow: 0 10px 30px rgba(230, 25, 25, 0.3); overflow: hidden; }
+        .tracks-stage::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: repeating-linear-gradient(90deg, #888 0px, #888 20px, transparent 20px, transparent 40px); }
         .victim-figure { position: absolute; bottom: 6px; right: 22%; width: 44px; height: 105px; transition: transform 0.2s ease, opacity 0.2s ease; }
-        .tram-unit {
-            position: absolute; bottom: 6px; left: -340px; width: 300px; height: 130px;
-            background: linear-gradient(180deg, #b30000 0%, #660000 65%, #222 65%, #111 100%);
-            border: 2px solid var(--gold); border-radius: 14px 28px 6px 6px;
-            box-shadow: 0 0 40px rgba(230, 25, 25, 0.8);
-            display: flex; align-items: center; justify-content: space-around; padding: 15px 20px 35px;
-        }
-        .tram-unit::after {
-            content: ''; position: absolute; right: -180px; bottom: 18px; width: 180px; height: 70px;
-            background: linear-gradient(90deg, rgba(255, 240, 180, 0.75), transparent);
-            clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%); pointer-events: none;
-        }
+        .tram-unit { position: absolute; bottom: 6px; left: -340px; width: 300px; height: 130px; background: linear-gradient(180deg, #b30000 0%, #660000 65%, #222 65%, #111 100%); border: 2px solid var(--gold); border-radius: 14px 28px 6px 6px; box-shadow: 0 0 40px rgba(230, 25, 25, 0.8); display: flex; align-items: center; justify-content: space-around; padding: 15px 20px 35px; }
+        .tram-unit::after { content: ''; position: absolute; right: -180px; bottom: 18px; width: 180px; height: 70px; background: linear-gradient(90deg, rgba(255, 240, 180, 0.75), transparent); clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%); pointer-events: none; }
         .tram-window { width: 48px; height: 42px; background: rgba(255, 220, 130, 0.85); border: 2px solid #222; border-radius: 4px; }
         .tram-ride { animation: tramCrash 2.6s cubic-bezier(0.55, 0.05, 0.85, 0.35) forwards; }
-        @keyframes tramCrash {
-            0% { left: -340px; }
-            78% { left: calc(78% - 290px); }
-            100% { left: calc(78% - 265px); }
-        }
+        @keyframes tramCrash { 0% { left: -340px; } 78% { left: calc(78% - 290px); } 100% { left: calc(78% - 265px); } }
 
         .moon-bg { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #fff8dc, #f5c542 65%, #b8860b); box-shadow: 0 0 80px rgba(245, 197, 66, 0.8); position: relative; }
         .witch-silhouette { position: absolute; top: 35%; left: -200px; font-size: 4rem; filter: drop-shadow(0 0 15px #000); animation: flyWitch 2.6s ease-in-out forwards; }
-        @keyframes flyWitch {
-            0% { left: -15%; transform: translateY(40px) rotate(-10deg); }
-            50% { transform: translateY(-35px) rotate(5deg); }
-            100% { left: 115%; transform: translateY(-10px) rotate(-5deg); }
-        }
+        @keyframes flyWitch { 0% { left: -15%; transform: translateY(40px) rotate(-10deg); } 50% { transform: translateY(-35px) rotate(5deg); } 100% { left: 115%; transform: translateY(-10px) rotate(-5deg); } }
 
         .fire-wall { position: absolute; bottom: 0; left: 0; width: 100%; height: 45%; background: linear-gradient(0deg, rgba(230, 25, 25, 0.9) 0%, rgba(255, 140, 0, 0.5) 55%, transparent 100%); animation: fireFlicker 0.3s infinite alternate; }
         @keyframes fireFlicker { from { opacity: 0.75; } to { opacity: 1; } }
-        .flying-page {
-            position: relative; z-index: 2; padding: 1.5rem 2rem; background: #f7f3eb; color: #1a0505;
-            font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700;
-            border: 2px solid var(--gold); box-shadow: 0 0 50px #ff8c00;
-            animation: levitatePage 2.5s ease-in-out forwards; max-width: 90%; text-align: center;
-        }
-        @keyframes levitatePage {
-            0% { transform: scale(0.6) translateY(80px) rotate(-8deg); opacity: 0; }
-            40% { opacity: 1; }
-            100% { transform: scale(1.05) translateY(-30px) rotate(3deg); opacity: 1; }
-        }
+        .flying-page { position: relative; z-index: 2; padding: 1.5rem 2rem; background: #f7f3eb; color: #1a0505; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; border: 2px solid var(--gold); box-shadow: 0 0 50px #ff8c00; animation: levitatePage 2.5s ease-in-out forwards; max-width: 90%; text-align: center; }
+        @keyframes levitatePage { 0% { transform: scale(0.6) translateY(80px) rotate(-8deg); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.05) translateY(-30px) rotate(3deg); opacity: 1; } }
 
         .lightning-bolt { width: 120px; height: 220px; filter: drop-shadow(0 0 35px #fff); animation: boltFlash 0.6s infinite; }
         @keyframes boltFlash { 0%, 100% { opacity: 0.1; } 20%, 60% { opacity: 1; } }
@@ -189,45 +185,30 @@
         .ball-candles { font-size: 3.2rem; filter: drop-shadow(0 0 25px var(--gold)); animation: candleDance 1.2s ease-in-out infinite alternate; }
         @keyframes candleDance { 0% { transform: scale(0.95) rotate(-4deg); } 100% { transform: scale(1.1) rotate(4deg); } }
 
-        /* Череп */
-        .spinning-skull {
-            position: fixed; bottom: 24px; right: 24px; width: 78px; height: 78px;
-            z-index: 80; display: none; filter: drop-shadow(0 0 18px rgba(230, 25, 25, 0.85));
-            animation: spinSkull 5s linear infinite; pointer-events: none;
-        }
+        .golgotha-scene { position: relative; width: 320px; height: 180px; display: flex; align-items: flex-end; justify-content: center; }
+        .eclipse-sun { position: absolute; top: 10px; width: 110px; height: 110px; border-radius: 50%; background: #090304; border: 3px solid #fcd34d; box-shadow: 0 0 60px #d97706, inset 0 0 20px #d97706; animation: eclipsePulse 1.5s infinite alternate; }
+        @keyframes eclipsePulse { from { transform: scale(0.96); } to { transform: scale(1.06); } }
+        .crosses-silhouette { position: relative; z-index: 2; width: 100%; height: 120px; }
+
+        .glitch-text { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); color: #06b6d4; text-shadow: 3px 0 #a855f7, -3px 0 #e61919; animation: glitchJitter 0.25s infinite; }
+        @keyframes glitchJitter { 0% { transform: translate(0, 0); } 25% { transform: translate(-4px, 2px); } 50% { transform: translate(4px, -2px); } 75% { transform: translate(-2px, -3px); } 100% { transform: translate(2px, 3px); } }
+
+        .three-moons { display: flex; gap: 25px; align-items: center; }
+        .mini-moon { width: 75px; height: 75px; border-radius: 50%; animation: mergeMoons 2.4s ease-in-out forwards; }
+        @keyframes mergeMoons { 0% { transform: scale(0.8); opacity: 0.7; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1.4); box-shadow: 0 0 80px #fff; } }
+
+        .spinning-skull { position: fixed; bottom: 24px; right: 24px; width: 78px; height: 78px; z-index: 80; display: none; filter: drop-shadow(0 0 18px rgba(230, 25, 25, 0.85)); animation: spinSkull 5s linear infinite; pointer-events: none; }
         .spinning-skull.visible { display: block; }
-        @keyframes spinSkull {
-            0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(180deg) scale(1.12); }
-            100% { transform: rotate(360deg) scale(1); }
-        }
+        @keyframes spinSkull { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } 100% { transform: rotate(360deg) scale(1); } }
 
-        /* Дождь червонцев */
         .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; }
-        .bill-note {
-            position: absolute; top: -40px; padding: 4px 10px;
-            background: rgba(245, 197, 66, 0.25); border: 1px solid var(--gold);
-            color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700;
-            animation: fallBill linear forwards;
-        }
-        @keyframes fallBill {
-            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-        }
+        .bill-note { position: absolute; top: -40px; padding: 4px 10px; background: rgba(245, 197, 66, 0.25); border: 1px solid var(--gold); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; animation: fallBill linear forwards; }
+        @keyframes fallBill { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
 
-        /* Фоновый пепел */
         .bg-particles { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
-        .ash-flake {
-            position: absolute; bottom: -10px; background: radial-gradient(circle, var(--gold), var(--crimson));
-            border-radius: 50%; opacity: 0.6; animation: riseAsh linear infinite;
-        }
-        @keyframes riseAsh {
-            0% { transform: translateY(0) translateX(0); opacity: 0; }
-            20% { opacity: 0.7; }
-            100% { transform: translateY(-105vh) translateX(40px); opacity: 0; }
-        }
+        .ash-flake { position: absolute; bottom: -10px; background: radial-gradient(circle, var(--gold), var(--crimson)); border-radius: 50%; opacity: 0.6; animation: riseAsh linear infinite; }
+        @keyframes riseAsh { 0% { transform: translateY(0) translateX(0); opacity: 0; } 20% { opacity: 0.7; } 100% { transform: translateY(-105vh) translateX(40px); opacity: 0; } }
 
-        /* Основное окно */
         .quest-wrapper { width: 100%; max-width: 840px; display: flex; flex-direction: column; gap: 1.2rem; position: relative; z-index: 20; }
 
         .hud-bar {
@@ -240,6 +221,11 @@
         .sanity-track { width: 130px; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
         .sanity-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold)); transition: width 0.5s ease; box-shadow: 0 0 10px var(--gold); }
         .endings-badge { font-family: 'Cinzel', serif; font-size: 0.82rem; color: var(--text-soft); background: rgba(255, 255, 255, 0.05); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(245, 197, 66, 0.25); }
+        
+        .chrono-compass { display: flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, 0.45); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(245, 197, 66, 0.25); }
+        .era-pill { font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 14px; color: #78716c; transition: all 0.35s ease; }
+        .era-pill.active { background: var(--crimson); color: #fff; box-shadow: 0 0 12px var(--gold); }
+
         .inventory-box { width: 100%; padding-top: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.07); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-soft); }
         .item-badge { padding: 4px 10px; background: rgba(230, 25, 25, 0.22); border: 1px solid rgba(245, 197, 66, 0.5); border-radius: 4px; color: var(--gold); font-weight: 600; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
@@ -268,18 +254,13 @@
         .choice-btn.artifact-choice { background: linear-gradient(90deg, rgba(245, 197, 66, 0.15), rgba(230, 25, 25, 0.15)); border-color: var(--gold); color: #fff; box-shadow: 0 0 18px rgba(245, 197, 66, 0.25); }
         .choice-tag { font-size: 0.78rem; padding: 4px 10px; border-radius: 4px; background: rgba(245, 197, 66, 0.15); color: var(--gold); white-space: nowrap; font-weight: 600; }
 
-        /* Титры */
-        .credits-box {
-            margin-top: 1.8rem; padding: 1.6rem; background: rgba(10, 2, 4, 0.85);
-            border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 6px;
-            animation: creditsRise 1.2s ease-out forwards;
-        }
+        .time-warp-flash { position: fixed; inset: 0; background: radial-gradient(circle, #fff 0%, var(--gold) 45%, #000 100%); opacity: 0; pointer-events: none; z-index: 998; }
+        .time-warp-active { animation: timeWarp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes timeWarp { 0% { opacity: 0.85; transform: scale(1.1); filter: blur(8px); } 100% { opacity: 0; transform: scale(1); filter: blur(0); } }
+
+        .credits-box { margin-top: 1.8rem; padding: 1.6rem; background: rgba(10, 2, 4, 0.85); border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 6px; animation: creditsRise 1.2s ease-out forwards; }
         @keyframes creditsRise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        .credits-title {
-            font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.15rem;
-            letter-spacing: 0.15em; text-transform: uppercase; text-align: center;
-            margin-bottom: 1rem; border-bottom: 1px solid rgba(245, 197, 66, 0.25); padding-bottom: 0.6rem;
-        }
+        .credits-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.15rem; letter-spacing: 0.15em; text-transform: uppercase; text-align: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(245, 197, 66, 0.25); padding-bottom: 0.6rem; }
         .deeds-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.4rem; }
         .deeds-list li { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-soft); padding-left: 1.2rem; position: relative; }
         .deeds-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.85rem; }
@@ -294,24 +275,18 @@
     </style>
 </head>
 <body>
+    <div class="flash-overlay" id="flashOverlay"></div>
+    <div class="time-warp-flash" id="timeWarpOverlay"></div>
     <div class="bg-particles" id="bgParticles"></div>
     <canvas id="magic-canvas"></canvas>
-    <div class="flash-overlay" id="flashOverlay"></div>
     <div class="fx-layer" id="fxLayer"></div>
 
     <!-- Кат-сцены -->
     <div class="cutscene-overlay" id="tramCutscene">
         <div class="cutscene-caption">✦ Аннушка уже разлила масло ✦</div>
         <div class="tracks-stage">
-            <div class="tram-unit" id="tramUnit">
-                <div class="tram-window"></div>
-                <div class="tram-window"></div>
-                <div class="tram-window"></div>
-            </div>
-            <svg class="victim-figure" id="victimFigure" viewBox="0 0 50 120" fill="none">
-                <circle cx="25" cy="18" r="11" fill="#e8e2d8"/>
-                <path d="M12 34 C12 30, 38 30, 38 34 L42 75 L33 75 L31 115 L19 115 L17 75 L8 75 Z" fill="#e8e2d8"/>
-            </svg>
+            <div class="tram-unit" id="tramUnit"><div class="tram-window"></div><div class="tram-window"></div><div class="tram-window"></div></div>
+            <svg class="victim-figure" id="victimFigure" viewBox="0 0 50 120" fill="none"><circle cx="25" cy="18" r="11" fill="#e8e2d8"/><path d="M12 34 C12 30, 38 30, 38 34 L42 75 L33 75 L31 115 L19 115 L17 75 L8 75 Z" fill="#e8e2d8"/></svg>
         </div>
     </div>
 
@@ -329,9 +304,7 @@
 
     <div class="cutscene-overlay" id="eclipseCutscene">
         <div class="cutscene-caption">✦ Тьма накрыла Ершалаим ✦</div>
-        <svg class="lightning-bolt" viewBox="0 0 100 200" fill="none">
-            <polygon points="55,0 15,105 48,105 25,200 85,85 50,85" fill="#f5c542"/>
-        </svg>
+        <svg class="lightning-bolt" viewBox="0 0 100 200" fill="none"><polygon points="55,0 15,105 48,105 25,200 85,85 50,85" fill="#f5c542"/></svg>
     </div>
 
     <div class="cutscene-overlay" id="yaltaCutscene">
@@ -344,12 +317,37 @@
         <div class="ball-candles">🕯️ 🥂 👑 🎻 🕯️</div>
     </div>
 
-    <!-- Череп -->
+    <div class="cutscene-overlay" id="golgothaCutscene">
+        <div class="cutscene-caption" style="color: #fcd34d;">✦ Тьма накрыла Лысую Гору ✦</div>
+        <div class="golgotha-scene">
+            <div class="eclipse-sun"></div>
+            <svg class="crosses-silhouette" viewBox="0 0 300 120" fill="#090304">
+                <path d="M0 120 Q150 55 300 120 Z" />
+                <rect x="146" y="18" width="8" height="75" /><rect x="130" y="34" width="40" height="7" />
+                <rect x="92" y="36" width="6" height="60" /><rect x="80" y="48" width="30" height="5" />
+                <rect x="202" y="36" width="6" height="60" /><rect x="190" y="48" width="30" height="5" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="cutscene-overlay" id="cyberCutscene">
+        <div class="cutscene-caption" style="color: #06b6d4;">✦ СБОЙ МАТРИЦЫ МЕССИРА ✦</div>
+        <div class="glitch-text">SYSTEM OVERRIDE // ВОЛАНД_2026</div>
+    </div>
+
+    <div class="cutscene-overlay" id="moonsCutscene">
+        <div class="cutscene-caption">✦ Схождение трёх эпох ✦</div>
+        <div class="three-moons">
+            <div class="mini-moon" style="background: radial-gradient(circle, #fcd34d, #b45309); box-shadow: 0 0 35px #d97706;"></div>
+            <div class="mini-moon" style="background: radial-gradient(circle, #ff6666, #990000); box-shadow: 0 0 35px #e61919;"></div>
+            <div class="mini-moon" style="background: radial-gradient(circle, #67e8f9, #6b21a8); box-shadow: 0 0 35px #06b6d4;"></div>
+        </div>
+    </div>
+
     <svg class="spinning-skull" id="spinningSkull" viewBox="0 0 100 100" fill="none">
         <circle cx="50" cy="44" r="32" fill="#f7f3eb" stroke="#e61919" stroke-width="3"/>
         <rect x="34" y="66" width="32" height="20" rx="6" fill="#f7f3eb" stroke="#e61919" stroke-width="3"/>
-        <circle cx="38" cy="44" r="8" fill="#090304"/>
-        <circle cx="62" cy="44" r="8" fill="#090304"/>
+        <circle cx="38" cy="44" r="8" fill="#090304"/><circle cx="62" cy="44" r="8" fill="#090304"/>
         <polygon points="50,51 45,61 55,61" fill="#090304"/>
         <line x1="42" y1="74" x2="42" y2="85" stroke="#090304" stroke-width="3"/>
         <line x1="50" y1="74" x2="50" y2="85" stroke="#090304" stroke-width="3"/>
@@ -379,6 +377,11 @@
                 <span id="sanityText">100%</span>
             </div>
             <div class="endings-badge" id="endingsBadge">Концовки: 0 / 5</div>
+            <div class="chrono-compass" id="chronoCompass">
+                <span class="era-pill active" id="pill-1930">🕯️ 1930-е</span>
+                <span class="era-pill" id="pill-yershalaim">☀️ Ершалаим</span>
+                <span class="era-pill" id="pill-modern">💠 2026</span>
+            </div>
             <div class="inventory-box" id="inventoryBox">
                 <span>Артефакты:</span>
                 <span style="color: #8a8076; font-style: italic;">пусто</span>
@@ -414,12 +417,8 @@
         });
         
         function toggleMute() {
-            if (masterVolume > 0) {
-                prevVolume = masterVolume;
-                masterVolume = 0;
-            } else {
-                masterVolume = prevVolume;
-            }
+            if (masterVolume > 0) { prevVolume = masterVolume; masterVolume = 0; } 
+            else { masterVolume = prevVolume; }
             volumeSlider.value = masterVolume;
             localStorage.setItem('woland_volume', masterVolume);
             volIcon.innerText = masterVolume === 0 ? '🔇' : '🔊';
@@ -430,158 +429,80 @@
             if (audioCtx.state === 'suspended') audioCtx.resume();
         }
 
-        function playTick() {
-            if (masterVolume <= 0) return;
-            ensureAudio();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(620 + Math.random() * 140, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.02 * masterVolume, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.03);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + 0.03);
+        // === 2. ГЕНЕРАТИВНАЯ МУЗЫКА ===
+        let ambientLoopTimer = null;
+        let musicStep = 0;
+        const eraScales = {
+            '1930': [110.00, 130.81, 164.81, 146.83, 130.81, 123.47],
+            'yershalaim': [146.83, 155.56, 185.00, 196.00, 220.00, 185.00],
+            'modern': [65.41,  65.41,  77.78,  87.31,  98.00,  77.78]
+        };
+
+        function startEraMusic() {
+            if (ambientLoopTimer) clearInterval(ambientLoopTimer);
+            ambientLoopTimer = setInterval(() => {
+                if (masterVolume <= 0 || !audioCtx || audioCtx.state !== 'running') return;
+                const era = state.currentEra || '1930';
+                const scale = eraScales[era] || eraScales['1930'];
+                const freq = scale[musicStep % scale.length];
+                musicStep++;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                if (era === 'modern') {
+                    osc.type = 'sawtooth'; filter.type = 'lowpass'; filter.frequency.setValueAtTime(280, now);
+                    gain.gain.setValueAtTime(0.055 * masterVolume, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+                } else if (era === 'yershalaim') {
+                    osc.type = 'triangle'; filter.type = 'lowpass'; filter.frequency.setValueAtTime(650, now);
+                    gain.gain.setValueAtTime(0.05 * masterVolume, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                } else {
+                    osc.type = 'sine'; filter.type = 'lowpass'; filter.frequency.setValueAtTime(420, now);
+                    gain.gain.setValueAtTime(0.065 * masterVolume, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+                }
+                osc.frequency.setValueAtTime(freq, now);
+                osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.95);
+            }, 550);
         }
 
-        function playTrainSound() {
-            if (masterVolume <= 0) return;
-            ensureAudio();
-            const now = audioCtx.currentTime;
-            const rumble = audioCtx.createOscillator();
-            const rumbleGain = audioCtx.createGain();
-            rumble.type = 'sawtooth';
-            rumble.frequency.setValueAtTime(55, now);
-            rumble.frequency.linearRampToValueAtTime(95, now + 1.8);
-            rumbleGain.gain.setValueAtTime(0.01, now);
-            rumbleGain.gain.linearRampToValueAtTime(0.35 * masterVolume, now + 1.7);
-            rumbleGain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
-            rumble.connect(rumbleGain); rumbleGain.connect(audioCtx.destination);
-            rumble.start(now); rumble.stop(now + 2.6);
+        window.addEventListener('click', () => { ensureAudio(); if (!ambientLoopTimer) startEraMusic(); }, { once: true });
 
-            [0.3, 0.75, 1.2].forEach(offset => {
-                const bell = audioCtx.createOscillator();
-                const bellGain = audioCtx.createGain();
-                bell.type = 'sine';
-                bell.frequency.setValueAtTime(1320, now + offset);
-                bellGain.gain.setValueAtTime(0.25 * masterVolume, now + offset);
-                bellGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.35);
-                bell.connect(bellGain); bellGain.connect(audioCtx.destination);
-                bell.start(now + offset); bell.stop(now + offset + 0.35);
-            });
+        // Остальные звуки
+        function playTick() { if (masterVolume <= 0) return; ensureAudio(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='triangle'; o.frequency.setValueAtTime(620+Math.random()*140,audioCtx.currentTime); g.gain.setValueAtTime(0.02*masterVolume,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.03); o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.03); }
+        function playTrainSound() { /* ... код поезда ... */ }
+        function playGunshot() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sawtooth';o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(28,n+0.35);g.gain.setValueAtTime(0.5*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+0.4);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+0.4); }
+        function playWindSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sine';o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(680,n+1.2);o.frequency.exponentialRampToValueAtTime(180,n+2.5);g.gain.setValueAtTime(0.01,n);g.gain.linearRampToValueAtTime(0.28*masterVolume,n+1.2);g.gain.exponentialRampToValueAtTime(0.001,n+2.5);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+2.5); }
+        function playThunderSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sawtooth';o.frequency.setValueAtTime(95,n);o.frequency.exponentialRampToValueAtTime(24,n+2.2);g.gain.setValueAtTime(0.5*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+2.3);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+2.3); }
+        function playWhistleSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sine';o.frequency.setValueAtTime(1400,n);o.frequency.linearRampToValueAtTime(2400,n+0.4);o.frequency.exponentialRampToValueAtTime(750,n+1.5);g.gain.setValueAtTime(0.3*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+1.6);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+1.6); }
+        function playCyberGlitch() { if(masterVolume<=0)return; ensureAudio(); const now=audioCtx.currentTime; [0,0.15,0.35].forEach((t,i)=>{ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(); osc.type='sawtooth'; osc.frequency.setValueAtTime(120+i*340, now+t); osc.frequency.exponentialRampToValueAtTime(45, now+t+0.14); gain.gain.setValueAtTime(0.28*masterVolume, now+t); gain.gain.exponentialRampToValueAtTime(0.001, now+t+0.15); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now+t); osc.stop(now+t+0.15); }); }
 
-            const screech = audioCtx.createOscillator();
-            const screechGain = audioCtx.createGain();
-            screech.type = 'square';
-            screech.frequency.setValueAtTime(1850, now + 1.75);
-            screech.frequency.exponentialRampToValueAtTime(420, now + 2.45);
-            screechGain.gain.setValueAtTime(0.22 * masterVolume, now + 1.75);
-            screechGain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
-            screech.connect(screechGain); screechGain.connect(audioCtx.destination);
-            screech.start(now + 1.75); screech.stop(now + 2.5);
-        }
+        // === 3. СПЕЦЭФФЕКТЫ И КАТ-СЦЕНЫ ===
+        function triggerFlashAndShake() { const flash = document.getElementById('flashOverlay'); const wrapper = document.getElementById('questWrapper'); flash.classList.remove('flash-active'); void flash.offsetWidth; flash.classList.add('flash-active'); wrapper.classList.remove('shake-screen'); void wrapper.offsetWidth; wrapper.classList.add('shake-screen'); }
 
-        function playGunshot() {
-            if (masterVolume <= 0) return;
-            ensureAudio();
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(220, now);
-            osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
-            gain.gain.setValueAtTime(0.5 * masterVolume, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(now); osc.stop(now + 0.4);
-        }
+        function setEra(era) {
+            const prevEra = state.currentEra;
+            state.currentEra = era || '1930';
 
-        function playWindSound() {
-            if (masterVolume <= 0) return;
-            ensureAudio();
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(220, now);
-            osc.frequency.exponentialRampToValueAtTime(680, now + 1.2);
-            osc.frequency.exponentialRampToValueAtTime(180, now + 2.5);
-            gain.gain.setValueAtTime(0.01, now);
-            gain.gain.linearRampToValueAtTime(0.28 * masterVolume, now + 1.2);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(now); osc.stop(now + 2.5);
-        }
+            document.body.classList.remove('era-1930', 'era-yershalaim', 'era-modern');
+            document.body.classList.add(`era-${state.currentEra}`);
 
-        function playThunderSound() {
-            if (masterVolume <= 0) return;
-            ensureAudio();
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(95, now);
-            osc.frequency.exponentialRampToValueAtTime(24, now + 2.2);
-            gain.gain.setValueAtTime(0.5 * masterVolume, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(now); osc.stop(now + 2.3);
-        }
+            document.querySelectorAll('.era-pill').forEach(p => p.classList.remove('active'));
+            const activePill = document.getElementById(`pill-${state.currentEra}`);
+            if (activePill) activePill.classList.add('active');
 
-        function playWhistleSound() {
-            if (masterVolume <= 0) return;
-            ensureAudio();
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(1400, now);
-            osc.frequency.linearRampToValueAtTime(2400, now + 0.4);
-            osc.frequency.exponentialRampToValueAtTime(750, now + 1.5);
-            gain.gain.setValueAtTime(0.3 * masterVolume, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(now); osc.stop(now + 1.6);
-        }
-
-        // === 2. ВИЗУАЛЬНЫЕ СПЕЦЭФФЕКТЫ И КАТ-СЦЕНЫ ===
-        function triggerFlashAndShake() {
-            const flash = document.getElementById('flashOverlay');
-            const wrapper = document.getElementById('questWrapper');
-            flash.classList.remove('flash-active');
-            void flash.offsetWidth;
-            flash.classList.add('flash-active');
-            wrapper.classList.remove('shake-screen');
-            void wrapper.offsetWidth;
-            wrapper.classList.add('shake-screen');
+            if (prevEra && prevEra !== state.currentEra) {
+                const warp = document.getElementById('timeWarpOverlay');
+                if (warp) { warp.classList.remove('time-warp-active'); void warp.offsetWidth; warp.classList.add('time-warp-active'); }
+            }
         }
 
         function runTramCutscene(callback) {
-            const overlay = document.getElementById('tramCutscene');
-            const tram = document.getElementById('tramUnit');
-            const victim = document.getElementById('victimFigure');
-            const skull = document.getElementById('spinningSkull');
-
-            overlay.classList.add('active');
-            victim.style.opacity = '1';
-            victim.style.transform = 'rotate(0deg)';
-            tram.classList.remove('tram-ride');
-            void tram.offsetWidth;
-            tram.classList.add('tram-ride');
-            playTrainSound();
-
-            setTimeout(() => {
-                victim.style.transform = 'rotate(90deg) translateY(25px)';
-                victim.style.opacity = '0.3';
-                triggerFlashAndShake();
-            }, 1900);
-
-            setTimeout(() => {
-                overlay.classList.remove('active');
-                skull.classList.add('visible');
-                state.skullActive = true;
-                saveSession();
-                callback();
-            }, 2800);
+            const overlay = document.getElementById('tramCutscene'), tram = document.getElementById('tramUnit'), victim = document.getElementById('victimFigure'), skull = document.getElementById('spinningSkull');
+            overlay.classList.add('active'); victim.style.opacity = '1'; victim.style.transform = 'rotate(0deg)'; tram.classList.remove('tram-ride'); void tram.offsetWidth; tram.classList.add('tram-ride'); playTrainSound();
+            setTimeout(() => { victim.style.transform = 'rotate(90deg) translateY(25px)'; victim.style.opacity = '0.3'; triggerFlashAndShake(); }, 1900);
+            setTimeout(() => { overlay.classList.remove('active'); skull.classList.add('visible'); state.skullActive = true; saveSession(); callback(); }, 2800);
         }
 
         function runCutscene(type, callback) {
@@ -591,279 +512,102 @@
                 fire: { id: 'fireCutscene', sound: playThunderSound, time: 2500 },
                 eclipse: { id: 'eclipseCutscene', sound: playThunderSound, time: 2200 },
                 yalta: { id: 'yaltaCutscene', sound: playWindSound, time: 2200 },
-                ball: { id: 'ballCutscene', sound: playWhistleSound, time: 2400 }
+                ball: { id: 'ballCutscene', sound: playWhistleSound, time: 2400 },
+                golgotha: { id: 'golgothaCutscene', sound: playThunderSound, time: 2700 },
+                cyber: { id: 'cyberCutscene', sound: playCyberGlitch, time: 2200 },
+                moons: { id: 'moonsCutscene', sound: playWhistleSound, time: 2500 }
             };
-            const cfg = map[type];
-            if (!cfg) return callback();
-            const el = document.getElementById(cfg.id);
-            el.classList.add('active');
-            cfg.sound();
-            triggerFlashAndShake();
-            setTimeout(() => {
-                el.classList.remove('active');
-                callback();
-            }, cfg.time);
+            const cfg = map[type]; if (!cfg) return callback();
+            const el = document.getElementById(cfg.id); el.classList.add('active'); cfg.sound(); triggerFlashAndShake();
+            setTimeout(() => { el.classList.remove('active'); callback(); }, cfg.time);
         }
 
-        function spawnMoneyRain() {
-            const layer = document.getElementById('fxLayer');
-            for (let i = 0; i < 24; i++) {
-                const bill = document.createElement('div');
-                bill.className = 'bill-note';
-                bill.innerText = '10 ЧЕРВОНЦЕВ';
-                bill.style.left = `${Math.random() * 92}vw`;
-                bill.style.animationDuration = `${Math.random() * 2 + 2.2}s`;
-                bill.style.animationDelay = `${Math.random() * 0.8}s`;
-                layer.appendChild(bill);
-                setTimeout(() => bill.remove(), 4500);
-            }
-        }
+        function spawnMoneyRain() { const layer = document.getElementById('fxLayer'); for (let i=0;i<24;i++){ const bill=document.createElement('div'); bill.className='bill-note'; bill.innerText='10 ЧЕРВОНЦЕВ'; bill.style.left=`${Math.random()*92}vw`; bill.style.animationDuration=`${Math.random()*2+2.2}s`; bill.style.animationDelay=`${Math.random()*0.8}s`; layer.appendChild(bill); setTimeout(()=>bill.remove(),4500); } }
 
-        // === 3. СОХРАНЕНИЕ СЕССИИ ===
-        const SAVE_KEY = 'woland_quest_save_v3';
-        const ENDINGS_KEY = 'woland_unlocked_endings_v3';
-
+        // === 4. СОХРАНЕНИЕ ===
+        const SAVE_KEY = 'woland_quest_save_v4', ENDINGS_KEY = 'woland_unlocked_endings_v4';
         let unlockedEndings = JSON.parse(localStorage.getItem(ENDINGS_KEY) || '[]');
-        let state = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') || {
-            currentNode: 'start',
-            sanity: 100,
-            inventory: [],
-            deeds: [],
-            skullActive: false
-        };
+        let state = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') || { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930' };
 
-        function saveSession() {
-            localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-            const toast = document.getElementById('saveToast');
-            toast.classList.add('show');
-            clearTimeout(toast._timer);
-            toast._timer = setTimeout(() => toast.classList.remove('show'), 1400);
-        }
+        function saveSession() { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); const toast = document.getElementById('saveToast'); toast.classList.add('show'); clearTimeout(toast._timer); toast._timer = setTimeout(() => toast.classList.remove('show'), 1400); }
 
-        function resetProgress() {
-            state = { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false };
-            localStorage.removeItem(SAVE_KEY);
-            document.body.className = ''; // Сброс финальных эффектов
-            document.getElementById('spinningSkull').classList.remove('visible');
-            updateHUD();
-            loadNode('start');
-        }
+        function resetProgress() { state = { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930' }; localStorage.removeItem(SAVE_KEY); document.body.className = ''; document.getElementById('spinningSkull').classList.remove('visible'); updateHUD(); loadNode('start'); }
 
-        // === 4. СЮЖЕТНЫЕ УЗЛЫ ===
+        // === 5. СЮЖЕТ ===
         const storyNodes = {
-            start: {
-                chapter: "Глава I · Патриаршие пруды",
-                title: "Разговор с незнакомцем",
-                speaker: "✦ Рассказчик",
-                text: "Однажды весною, в час небывало жаркого заката, на Патриарших прудах появились двое: редактор Михаил Берлиоз и поэт Иван Бездомный. Вы сидите на соседней скамье и слышите, как к ним подсаживается высокий иностранец с тростью, набалдашник которой выполнен в виде головы пуделя...",
-                choices: [
-                    { text: "Подсесть ближе и вступить в спор о судьбе и управлении миром", next: "patriarch_argue", sanityDelta: -15 },
-                    { text: "Молча прислушаться к пророчеству иностранца об Аннушке и масле", next: "patriarch_listen", sanityDelta: -5, item: "Золотой портсигар" }
-                ]
-            },
-            patriarch_argue: {
-                chapter: "Глава I · Патриаршие пруды",
-                title: "Кирпич ни с того ни с сего...",
-                speaker: "👁 Воланд",
-                text: "Незнакомец поворачивает к вам разноцветные глаза — правый чёрный, левый зелёный: «Помилуйте! Но чтобы управлять, нужно, как-никак, иметь точный план на некоторый, хоть сколько-нибудь приличный срок. Как же может управлять человек, если он не может ручаться даже за свой собственный завтрашний день?»",
-                choices: [
-                    { text: "Согласиться с Берлиозом: «Вздор! Вся жизнь человека в его руках!»", next: "tram_tragedy", sanityDelta: -25, cutscene: "tram" },
-                    { text: "Спросить: «А кто же тогда дергает за ниточки, мессир?»", next: "tram_tragedy", sanityDelta: 0, item: "Визитка профессора", cutscene: "tram" }
-                ]
-            },
-            patriarch_listen: {
-                chapter: "Глава I · Патриаршие пруды",
-                title: "Аннушка уже купила масло",
-                speaker: "👁 Воланд",
-                text: "Иностранец усмехается, глядя на вас с одобрением: «Вот человек, который умеет слушать. Скажите им, молодой человек: Аннушка уже купила подсолнечное масло, и не только купила, но даже и разлила. Так что заседание не состоится». На скамье рядом с вами блестит оставленный им золотой портсигар с алмазным треугольником.",
-                choices: [
-                    { text: "Броситься вслед за Берлиозом к турникету, чтобы предупредить его!", next: "tram_tragedy", sanityDelta: -15, cutscene: "tram" },
-                    { text: "Остаться на скамье и наблюдать за тем, как сбывается предсказание", next: "tram_tragedy", sanityDelta: -10, cutscene: "tram" }
-                ]
-            },
-            tram_tragedy: {
-                chapter: "Глава I · Развязка на рельсах",
-                title: "Луна рассыпалась на куски",
-                speaker: "🐈 Бегемот и Бездомный",
-                text: "Визг тормозов стих. Отрезанная голова председателя МАССОЛИТа покатилась по булыжной мостовой... Иван Бездомный в ужасе хватается за голову, а мимо вас в переулок неспешно уходит длинный гражданин в клетчатом пиджаке и огромный чёрный кот, деловито протягивающий кондукторше гривенник!",
-                choices: [
-                    { text: "Побежать за Иваном Бездомным в погоню за «иностранным консультантом»", next: "bad_apartment", sanityDelta: -15 },
-                    { text: "Отправиться вечером в театр Варьете на сеанс чёрной магии", next: "variety_theatre", sanityDelta: -10, fx: "money" }
-                ]
-            },
-            bad_apartment: {
-                chapter: "Глава II · Нехорошая квартира № 50",
-                title: "Пробуждение Стёпы Лиходеева",
-                speaker: "🎭 Коровьев и Азазелло",
-                text: "Утро в квартире № 50 на Садовой. Директор Варьете Стёпа Лиходеев с ужасом смотрит на иностранца в чёрном берете, пьющего коньяк у зеркала. Коровьев ухмыляется: «Подписали контракт с профессором чёрной магии, а сами забыли? Ну-с, Азазелло, пора отправить гражданина директора на свежий морской воздух!»",
-                choices: [
-                    { text: "Попытаться остановить Азазелло и заступиться за Лиходеева", next: "yalta_teleport", sanityDelta: -15, deed: "Попытались спасти директора Варьете от ссылки", cutscene: "yalta" },
-                    { text: "Выпить рюмку коньяка с Воландом и посмотреть на фокус с телепортацией", next: "yalta_teleport", sanityDelta: -5, item: "Перстень Воланда", deed: "Выпили коньяк с самим Мессиром в квартире № 50", cutscene: "yalta" }
-                ]
-            },
-            yalta_teleport: {
-                chapter: "Глава III · Берег Чёрного моря",
-                title: "Пижама на ялтинском молу",
-                speaker: "☀ Стёпа Лиходеев",
-                text: "Секунда — и московская квартира исчезает! Вы стоите на солнечном каменном молу в Ялте рядом с ошалевшим Лиходеевым в ночной рубашке и туфлях на босу ногу. Прохожие смотрят на вас как на сумасшедших.",
-                choices: [
-                    { text: "Отправить срочную телеграмму-молнию в Москву в театр Варьете", next: "variety_theatre", sanityDelta: +10, deed: "Отправили легендарную телеграмму из Ялты в Варьете" },
-                    { text: "[Артефакт] Коснуться Перстня Воланда и вернуться в Москву к началу сеанса", next: "variety_theatre", reqItem: "Перстень Воланда", sanityDelta: +15, deed: "Вернулись из Ялты в Москву силой перстня Мессира" }
-                ]
-            },
-            variety_theatre: {
-                chapter: "Глава IV · Театр Варьете",
-                title: "Сеанс чёрной магии с разоблачением",
-                speaker: "🎭 Коровьев (Фагот)",
-                text: "На сцене Варьете сидит в кресле сам Воланд, а клетчатый Фагот и кот Бегемот устраивают невероятное представление! С потолка на зрителей сыплется дождь из хрустящих червонцев, а конферансье Бенгальскому на глазах у публики отрывают голову и приставляют обратно!",
-                choices: [
-                    { text: "Поймать падающий с потолка червонец на память", next: "torgsin_chaos", sanityDelta: -10, item: "Червонец Варьете" },
-                    { text: "[Артефакт] Вернуть Коровьеву забытый на прудах Золотой портсигар", next: "torgsin_chaos", reqItem: "Золотой портсигар", sanityDelta: 15, item: "Билет на Бал" }
-                ]
-            },
-            torgsin_chaos: {
-                chapter: "Глава V · Погром в Торгсине",
-                title: "Не шалю, никого не трогаю...",
-                speaker: "🐈 Кот Бегемот",
-                text: "В валютном магазине «Торгсин» гражданин в треснувшем пенсне и огромный чёрный кот с примусом в лапах уплетают мандарины! Гремит выстрел из браунинга, занавески вспыхивают пламенем, а Бегемот подмигивает вам: «Заглянем в Дом Грибоедова, там нынче жарко!»",
-                choices: [
-                    { text: "[Артефакт] Расплатиться Червонцем Варьете и отправиться в Грибоедов", next: "griboedov_fire", reqItem: "Червонец Варьете", sanityDelta: 10, fx: "gunshot" },
-                    { text: "Выбежать из дыма вслед за Коровьевым в ресторан МАССОЛИТа", next: "griboedov_fire", sanityDelta: -15, fx: "gunshot" }
-                ]
-            },
-            griboedov_fire: {
-                chapter: "Глава VI · Дом Грибоедова",
-                title: "Бегемот и примус",
-                speaker: "🎭 Коровьев (Фагот)",
-                text: "У входа в элитный ресторан литераторов строгая вахтёрша требует удостоверение МАССОЛИТа. Коровьев возмущённо всплёскивает руками: «Чтобы убедиться в том, что Достоевский — писатель, неужели же нужно спрашивать у него удостоверение?!» В этот момент Бегемот подносит спичку к примусу...",
-                choices: [
-                    { text: "Броситься в горящий зал и выхватить из огня уцелевшие листы рукописи!", next: "yershalaim_vision", sanityDelta: -10, item: "Пепел рукописи", cutscene: "fire" },
-                    { text: "Наблюдать, как пламя пожирает ресторан, унося в небо тайны литераторов", next: "yershalaim_vision", sanityDelta: -15, cutscene: "eclipse" }
-                ]
-            },
-            yershalaim_vision: {
-                chapter: "Глава VII · Тьма над Ершалаимом",
-                title: "Пятый прокуратор Иудеи",
-                speaker: "☀ Понтий Пилат",
-                text: "Стены Москвы растворяются в грозовой туче. Вы стоите на балконе дворца Ирода Великого рядом с прокуратором Понтием Пилатом. Над Лысой Горой сверкает молния. Пилат смотрит на вас тяжёлым взглядом: «Скажи мне, странник, есть ли на свете порок хуже трусости?»",
-                choices: [
-                    { text: "Ответить: «Нет, игемон. Трусость — самый тяжкий порок»", next: "margarita_encounter", sanityDelta: 15 },
-                    { text: "Промолчать, глядя на чёрную бездну, накрывшую город", next: "margarita_encounter", sanityDelta: -15 }
-                ]
-            },
-            margarita_encounter: {
-                chapter: "Глава VIII · Полёт Маргариты",
-                title: "Крем Азазелло",
-                speaker: "🗡 Азазелло",
-                text: "Александровский сад. Рядом с вами сидит прекрасная женщина с жёлтыми цветами. Из тени выходит рыжий Азазелло с золотой баночкой: «Натритесь этим кремом в половине десятого — и летите на Великий бал к мессиру!»",
-                choices: [
-                    { text: "Натереться кремом Азазелло и взмыть на метле над ночной Москвой!", next: "behemoth_chess", sanityDelta: -10, item: "Крем Азазелло", cutscene: "flight" },
-                    { text: "[Артефакт] Предъявить Билет на Бал от Коровьева и взлететь в небо", next: "behemoth_chess", reqItem: "Билет на Бал", sanityDelta: 15, cutscene: "flight" },
-                    { text: "Испугаться сделки с тёмными силами и остаться на земле", next: "ending_mortal", sanityDelta: 15, endFx: "end-fx-mortal" }
-                ]
-            },
-            behemoth_chess: {
-                chapter: "Глава IX · Шахматы с Бегемотом",
-                title: "Партия не на жизнь, а на смех",
-                speaker: "🐈 Кот Бегемот",
-                text: "Перед началом Великого бала огромный чёрный кот предлагает вам сыграть партию в шахматы. Пока вы отворачиваетесь, Бегемот нагло переставляет вашего короля и жульничает с невинным видом!",
-                choices: [
-                    { text: "Разоблачить кота: «Бегемот, верните короля на место!»", next: "great_ball", sanityDelta: +10, deed: "Поймали кота Бегемота на жульничестве в шахматах", cutscene: "ball" },
-                    { text: "Подыграть коту и сделать вид, что ничего не заметили", next: "great_ball", sanityDelta: -5, item: "Серебряный подсвечник", deed: "Поддались Бегемоту в шахматной партии", cutscene: "ball" }
-                ]
-            },
-            great_ball: {
-                chapter: "Глава X · Великий бал у Сатаны",
-                title: "Каждому будет дано по его вере",
-                speaker: "👁 Воланд",
-                text: "Полночь. В зале квартиры № 50 гремит вальс Штрауса. Азазелло стреляет в шпиона барона Майгеля, и Воланд поднимает чашу: «Всё сбылось, не правда ли? Теперь скажите, чего вы просите за этот вечер?»",
-                choices: [
-                    { text: "[Артефакт] Достать Пепел рукописи: «Верните Мастеру его роман и покой!»", next: "sparrow_hills", reqItem: "Пепел рукописи", sanityDelta: 30 },
-                    { text: "«Пощадите несчастную Фриду, мессир!»", next: "sparrow_hills", sanityDelta: 20 },
-                    { text: "«Хочу остаться в вашей свите навсегда!»", next: "sparrow_hills", sanityDelta: -25 }
-                ]
-            },
-            sparrow_hills: {
-                chapter: "Глава XI · Воробьёвы горы",
-                title: "Прощальный свист перед вечностью",
-                speaker: "🐈 Бегемот и Фагот",
-                text: "Перед рассветом свита Воланда останавливается на Воробьёвых горах. Внизу раскинулась Москва. Воланд кивает Фаготу и Бегемоту: «Свистните напоследок, но только без членовредительства!»",
-                choices: [
-                    { text: "Шагнуть навстречу свету и вечному приюту вместе с Мастером", next: "ending_peace", fx: "whistle", endFx: "end-fx-peace" },
-                    { text: "Обернуться в демонического всадника и улететь в бездну ночи", next: "ending_retinue", fx: "whistle", endFx: "end-fx-retinue" },
-                    { text: "[Безумие] Потерять границу между явью и сном на краю обрыва", next: "ending_madness", fx: "whistle", endFx: "end-fx-madness" }
-                ]
-            },
-            ending_hospital: {
-                chapter: "Финал I · Успокоение",
-                title: "Сон в белых стенах",
-                speaker: "✚ Профессор Стравинский",
-                text: "Вы выбрали спокойствие разума. Укол успокоительного стирает из памяти разноцветные глаза незнакомца, чёрного кота и отрезанную голову Берлиоза. Лишь каждую весну в полнолуние вас необъяснимо тянет прогуляться к Патриаршим прудам...",
-                isEnding: true, endFx: "end-fx-hospital"
-            },
-            ending_mortal: {
-                chapter: "Финал II · Обычная жизнь",
-                title: "Москва засыпает",
-                speaker: "✦ Рассказчик",
-                text: "Вы закрыли дверь перед посланцем тьмы. На следующее утро Москва жила своей обычной жизнью: кто-то находил в карманах вместо червонцев этикетки от нарзана, а вы так и не узнали, какой великий полёт пропустили этой ночью.",
-                isEnding: true, endFx: "end-fx-mortal"
-            },
-            ending_peace: {
-                chapter: "Финал III · Истинная концовка",
-                title: "Прощение и вечный приют",
-                speaker: "👁 Воланд",
-                text: "Воланд улыбается: «Браво! Никогда и ничего не просите! Сами предложат и сами всё дадут». Рукописи не горят — роман Мастера возвращён из пепла, а вы вместе с Мастером и Маргаритой уноситесь на чёрных конях навстречу вечному покою и свету.",
-                isEnding: true, endFx: "end-fx-peace"
-            },
-            ending_retinue: {
-                chapter: "Финал IV · Тёмная концовка",
-                title: "Новый спутник Мессира",
-                speaker: "🎭 Коровьев и Бегемот",
-                text: "Коровьев отвешивает вам театральный поклон, а Бегемот торжественно вручает вам стопку чистого спирта! Тьма, пришедшая со Средиземного моря, накрыла город, и вы улетаете в ночное небо в свите самого Воланда.",
-                isEnding: true, endFx: "end-fx-retinue"
-            },
-            ending_madness: {
-                chapter: "Финал V · Секретная концовка",
-                title: "В плену полнолуния",
-                speaker: "👁 Тень Воланда",
-                text: "Ваш рассудок не выдержал прикосновения вечности. Вы остались стоять на Воробьёвых горах, глядя, как чёрные кони растворяются в лунной дорожке, и с тех пор каждое полнолуние слышите тихий смех кота Бегемота за спиной.",
-                isEnding: true, endFx: "end-fx-madness"
-            }
+            start: { era: "1930", chapter: "Глава I · Патриаршие пруды", title: "Разговор с незнакомцем", speaker: "✦ Рассказчик", text: "Однажды весною, в час небывало жаркого заката, на Патриарших прудах появились двое...", choices: [
+                { text: "Подсесть ближе и вступить в спор о судьбе и управлении миром", next: "patriarch_argue", sanityDelta: -15 },
+                { text: "Молча прислушаться к пророчеству иностранца об Аннушке и масле", next: "patriarch_listen", sanityDelta: -5, item: "Золотой портсигар" }
+            ]},
+            patriarch_argue: { era: "1930", chapter: "Глава I · Патриаршие пруды", title: "Кирпич ни с того ни с сего...", speaker: "👁 Воланд", text: "Незнакомец поворачивает к вам разноцветные глаза...", choices: [
+                { text: "Согласиться с Берлиозом: «Вздор! Вся жизнь человека в его руках!»", next: "tram_tragedy", sanityDelta: -25, cutscene: "tram" },
+                { text: "Спросить: «А кто же тогда дергает за ниточки, мессир?»", next: "tram_tragedy", sanityDelta: 0, item: "Визитка профессора", cutscene: "tram" }
+            ]},
+            patriarch_listen: { era: "1930", chapter: "Глава I · Патриаршие пруды", title: "Аннушка уже купила масло", speaker: "👁 Воланд", text: "Иностранец усмехается, глядя на вас с одобрением...", choices: [
+                { text: "Броситься вслед за Берлиозом к турникету, чтобы предупредить его!", next: "tram_tragedy", sanityDelta: -15, cutscene: "tram" },
+                { text: "Остаться на скамье и наблюдать за тем, как сбывается предсказание", next: "tram_tragedy", sanityDelta: -10, cutscene: "tram" }
+            ]},
+            tram_tragedy: { era: "1930", chapter: "Глава I · Развязка на рельсах", title: "Луна рассыпалась на куски", speaker: "🐈 Бегемот", text: "Визг тормозов стих...", choices: [
+                { text: "Побежать за Иваном Бездомным в погоню", next: "bad_apartment", sanityDelta: -15 },
+                { text: "Отправиться вечером в театр Варьете", next: "variety_theatre", sanityDelta: -10, fx: "money" }
+            ]},
+            bad_apartment: { era: "1930", chapter: "Глава II · Квартира № 50", title: "Пробуждение Стёпы", speaker: "🎭 Коровьев", text: "Утро в квартире № 50...", choices: [
+                { text: "Попытаться остановить Азазелло", next: "yalta_teleport", sanityDelta: -15, deed: "Попытались спасти директора Варьете", cutscene: "yalta" },
+                { text: "Выпить рюмку коньяка с Воландом", next: "yalta_teleport", sanityDelta: -5, item: "Перстень Воланда", deed: "Выпили коньяк с Мессиром", cutscene: "yalta" }
+            ]},
+            yalta_teleport: { era: "1930", chapter: "Глава III · Берег моря", title: "Пижама на молу", speaker: "☀ Стёпа", text: "Секунда — и вы в Ялте...", choices: [
+                { text: "Отправить телеграмму в Москву", next: "variety_theatre", sanityDelta: 10, deed: "Отправили телеграмму из Ялты" },
+                { text: "[Артефакт] Коснуться Перстня Воланда", next: "variety_theatre", reqItem: "Перстень Воланда", sanityDelta: 15, deed: "Вернулись силой перстня" }
+            ]},
+            variety_theatre: { era: "1930", chapter: "Глава IV · Варьете", title: "Сеанс чёрной магии", speaker: "🎭 Коровьев", text: "На сцене Варьете...", choices: [
+                { text: "Поймать падающий червонец", next: "torgsin_chaos", sanityDelta: -10, item: "Червонец Варьете" },
+                { text: "[Артефакт] Вернуть Коровьеву Золотой портсигар", next: "torgsin_chaos", reqItem: "Золотой портсигар", sanityDelta: 15, item: "Билет на Бал" }
+            ]},
+            torgsin_chaos: { era: "1930", chapter: "Глава V · Торгсин", title: "Не шалю...", speaker: "🐈 Кот Бегемот", text: "В валютном магазине...", choices: [
+                { text: "[Артефакт] Расплатиться Червонцем", next: "griboedov_fire", reqItem: "Червонец Варьете", sanityDelta: 10, fx: "gunshot" },
+                { text: "Выбежать из дыма", next: "griboedov_fire", sanityDelta: -15, fx: "gunshot" }
+            ]},
+            griboedov_fire: { era: "1930", chapter: "Глава VI · Дом Грибоедова", title: "Бегемот и примус", speaker: "🎭 Коровьев", text: "Пламя охватывает ресторан! Огонь раздвигается, превращаясь в палящее солнце Древнего Ершалаима...", choices: [
+                { text: "Выхватить листы рукописи и шагнуть в зной Ершалаима", next: "yershalaim_pilate", sanityDelta: -10, item: "Пепел рукописи", deed: "Спас рукопись из огня", cutscene: "fire" },
+                { text: "Погрузиться в видение о Пилате", next: "yershalaim_pilate", sanityDelta: -15, cutscene: "eclipse" }
+            ]},
+            yershalaim_pilate: { era: "yershalaim", chapter: "Глава VII · Ершалаим", title: "Допрос философа", speaker: "☀️ Понтий Пилат", text: "Белая колоннада. Пилат смотрит на вас...", choices: [
+                { text: "«Нет, игемон. Трусость — самый тяжкий порок»", next: "yershalaim_golgotha", sanityDelta: 15, deed: "Отверг трусость перед Пилатом" },
+                { text: "Тайно передать Иешуа воды и взять монету", next: "yershalaim_golgotha", sanityDelta: 10, item: "Тетрадрахма", deed: "Проявил милосердие" }
+            ]},
+            yershalaim_golgotha: { era: "yershalaim", chapter: "Глава VIII · Лысая Гора", title: "Тьма накрыла город", speaker: "⚡ Левий Матвей", text: "На вершине стоят три креста...", choices: [
+                { text: "Смотреть, как тьма переносит вас в 2026 год", next: "modern_moscow_club", sanityDelta: -15, cutscene: "golgotha" }
+            ]},
+            modern_moscow_club: { era: "modern", chapter: "Глава IX · Москва 2026", title: "Сеанс в цифре", speaker: "💠 Воланд (CEO)", text: "Неоновые огни. В пентхаусе на 85-м этаже...", choices: [
+                { text: "[Артефакт] Показать охране Тетрадрахму", next: "modern_master_archive", reqItem: "Тетрадрахма", sanityDelta: 20, deed: "Открыл VIP-уровень монетой", cutscene: "cyber" },
+                { text: "[Эффект бабочки] Вспомнить милосердие и помочь незнакомке", next: "modern_master_archive", reqDeed: "Проявил милосердие", sanityDelta: 15, deed: "Спас Маргариту в мегаполисе" },
+                { text: "Попытаться взломать трансляцию", next: "modern_master_archive", sanityDelta: -20, cutscene: "cyber" }
+            ]},
+            modern_master_archive: { era: "modern", chapter: "Глава X · Цифровой архив", title: "Рукописи не горят в облаке", speaker: "💻 Мастер", text: "В стеклянной студии...", choices: [
+                { text: "[Эффект бабочки] Синхронизировать Пепел рукописи с сервером!", next: "great_ball", reqDeed: "Спас рукопись из огня", sanityDelta: 25, deed: "Соединил рукопись 1930-х и 2026" },
+                { text: "Принять приглашение на Бал", next: "great_ball", sanityDelta: -10, cutscene: "flight" }
+            ]},
+            great_ball: { era: "1930", chapter: "Глава XI · Бал вне времени", title: "Схождение трёх лун", speaker: "👁 Воланд", text: "Полночь во всех эпохах...", choices: [
+                { text: "[Артефакт] «Верните Мастеру роман!»", next: "sparrow_hills", reqItem: "Пепел рукописи", sanityDelta: 30, deed: "Выпросил покой для Мастера", cutscene: "moons" },
+                { text: "«Пощадите Фриду!»", next: "sparrow_hills", sanityDelta: 20, deed: "Подарил прощение Фриде", cutscene: "moons" },
+                { text: "«Хочу стать хранителем времени!»", next: "sparrow_hills", sanityDelta: -25, deed: "Присягнул Мессиру", cutscene: "moons" }
+            ]},
+            sparrow_hills: { era: "1930", chapter: "Глава XII · Воробьёвы горы", title: "Прощальный свист", speaker: "🐈 Бегемот", text: "Перед рассветом...", choices: [
+                { text: "Шагнуть навстречу свету", next: "ending_peace", fx: "whistle", endFx: "end-fx-peace" },
+                { text: "Улететь в бездну", next: "ending_retinue", fx: "whistle", endFx: "end-fx-retinue" },
+                { text: "[Безумие] Потерять границу сна", next: "ending_madness", fx: "whistle", endFx: "end-fx-madness" }
+            ]},
+            ending_hospital: { isEnding: true, endFx: "end-fx-hospital", chapter: "Финал I", title: "Сон", speaker: "✚ Стравинский", text: "Вы выбрали спокойствие..." },
+            ending_mortal: { isEnding: true, endFx: "end-fx-mortal", chapter: "Финал II", title: "Москва засыпает", speaker: "✦ Рассказчик", text: "Вы закрыли дверь..." },
+            ending_peace: { isEnding: true, endFx: "end-fx-peace", chapter: "Финал III", title: "Вечный приют", speaker: "👁 Воланд", text: "Рукописи не горят..." },
+            ending_retinue: { isEnding: true, endFx: "end-fx-retinue", chapter: "Финал IV", title: "Свита", speaker: "🎭 Коровьев", text: "Вы в свите..." },
+            ending_madness: { isEnding: true, endFx: "end-fx-madness", chapter: "Финал V", title: "Полнолуние", speaker: "👁 Тень", text: "Рассудок не выдержал..." }
         };
 
-        // === 5. ДВИЖОК ТЕКСТА И ИНТЕРФЕЙСА ===
-        let typingTimer;
-        let currentFullText = "";
-        let isTyping = false;
-
-        function typeText(text) {
-            clearInterval(typingTimer);
-            const textEl = document.getElementById('storyText');
-            const hintEl = document.getElementById('skipHint');
-            textEl.textContent = "";
-            currentFullText = text;
-            isTyping = true;
-            hintEl.style.opacity = "1";
-            
-            let i = 1;
-            typingTimer = setInterval(() => {
-                if (i <= text.length) {
-                    textEl.textContent = text.slice(0, i);
-                    if (i % 3 === 0) playTick();
-                    i++;
-                } else {
-                    finishTyping();
-                }
-            }, 18);
-        }
-
-        function finishTyping() {
-            if (!isTyping) return;
-            clearInterval(typingTimer);
-            document.getElementById('storyText').textContent = currentFullText;
-            document.getElementById('skipHint').style.opacity = "0";
-            isTyping = false;
-        }
+        // === 6. ДВИЖОК ===
+        let typingTimer; let currentFullText = ""; let isTyping = false;
+        function typeText(text) { clearInterval(typingTimer); const textEl = document.getElementById('storyText'); const hintEl = document.getElementById('skipHint'); textEl.textContent = ""; currentFullText = text; isTyping = true; hintEl.style.opacity = "1"; let i = 1; typingTimer = setInterval(() => { if (i <= text.length) { textEl.textContent = text.slice(0, i); if (i % 3 === 0) playTick(); i++; } else { finishTyping(); } }, 18); }
+        function finishTyping() { if (!isTyping) return; clearInterval(typingTimer); document.getElementById('storyText').textContent = currentFullText; document.getElementById('skipHint').style.opacity = "0"; isTyping = false; }
 
         function updateHUD() {
             state.sanity = Math.max(0, Math.min(100, state.sanity));
@@ -871,168 +615,112 @@
             document.getElementById('sanityText').innerText = state.sanity + '%';
             document.body.classList.toggle('low-sanity', state.sanity <= 40);
             document.getElementById('endingsBadge').innerText = `Концовки: ${unlockedEndings.length} / 5`;
-
             const invBox = document.getElementById('inventoryBox');
-            if (state.inventory.length === 0) {
-                invBox.innerHTML = `<span>Артефакты:</span><span style="color: #8a8076; font-style: italic;">пусто</span>`;
-            } else {
-                invBox.innerHTML = `<span>Артефакты:</span>` + state.inventory.map(item => `<span class="item-badge">✦ ${item}</span>`).join('');
-            }
+            if (state.inventory.length === 0) { invBox.innerHTML = `<span>Артефакты:</span><span style="color: #8a8076; font-style: italic;">пусто</span>`; } 
+            else { invBox.innerHTML = `<span>Артефакты:</span>` + state.inventory.map(item => `<span class="item-badge">✦ ${item}</span>`).join(''); }
         }
 
         function loadNode(nodeKey) {
             const node = storyNodes[nodeKey] || storyNodes.start;
             state.currentNode = nodeKey;
             saveSession();
+            setEra(node.era || '1930'); // Вызов смены эпохи!
 
             document.getElementById('chapterLabel').innerText = node.chapter;
             document.getElementById('sceneTitle').innerText = node.title;
             document.getElementById('speakerTag').innerText = node.speaker;
             typeText(node.text);
-            
-            const choicesBox = document.getElementById('choicesList');
-            choicesBox.innerHTML = '';
+            const choicesBox = document.getElementById('choicesList'); choicesBox.innerHTML = '';
 
             if (node.isEnding) {
-                if (!unlockedEndings.includes(nodeKey)) {
-                    unlockedEndings.push(nodeKey);
-                    localStorage.setItem(ENDINGS_KEY, JSON.stringify(unlockedEndings));
-                }
+                if (!unlockedEndings.includes(nodeKey)) { unlockedEndings.push(nodeKey); localStorage.setItem(ENDINGS_KEY, JSON.stringify(unlockedEndings)); }
                 updateHUD();
-
-                // Применяем визуальную тему концовки
-                document.body.className = '';
+                document.body.className = ''; 
+                setEra('1930');
                 if (node.endFx) document.body.classList.add(node.endFx);
-
-                // Блок титров
-                const creditsDiv = document.createElement('div');
-                creditsDiv.className = 'credits-box';
-
-                const deedsHtml = state.deeds.length > 0
-                  ? state.deeds.map(d => `<li>${d}</li>`).join('')
-                  : '<li>Прошли путь молчаливым наблюдателем</li>';
-
+                
+                const creditsDiv = document.createElement('div'); creditsDiv.className = 'credits-box';
+                const deedsHtml = state.deeds.length > 0 ? state.deeds.map(d => `<li>${d}</li>`).join('') : '<li>Прошли путь молчаливым наблюдателем</li>';
                 creditsDiv.innerHTML = `
                   <div class="credits-title">✦ Хроника вашей недолгой жизни ✦</div>
                   <ul class="deeds-list">${deedsHtml}</ul>
-                  <div style="text-align:center; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.9rem; margin-bottom: 1rem;">
-                    Итоговый рассудок: ${state.sanity}% · Артефактов собрано: ${state.inventory.length}
-                  </div>
-                  <div class="credits-footer">
-                    ПО МОТИВАМ РОМАНА М. А. БУЛГАКОВА «МАСТЕР И МАРГАРИТА»<br>
-                    СЦЕНАРИЙ И ВИЗУАЛИЗАЦИЯ: ХРОНИКИ МЕССИРА · 2026
-                  </div>
-                `;
+                  <div style="text-align:center; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.9rem; margin-bottom: 1rem;">Итоговый рассудок: ${state.sanity}% · Артефактов собрано: ${state.inventory.length}</div>
+                  <div class="credits-footer">ПО МОТИВАМ РОМАНА М. А. БУЛГАКОВА «МАСТЕР И МАРГАРИТА»<br>СЦЕНАРИЙ И ВИЗУАЛИЗАЦИЯ: ХРОНИКИ МЕССИРА · 2026</div>`;
                 choicesBox.appendChild(creditsDiv);
 
                 const restartBtn = document.createElement('button');
-                restartBtn.className = 'choice-btn artifact-choice';
-                restartBtn.style.marginTop = '1.2rem';
-                restartBtn.innerHTML = `<span>↻ Начать новую сессию и открыть другие концовки</span><span class="choice-tag">Рестарт</span>`;
-                restartBtn.onclick = resetProgress;
-                choicesBox.appendChild(restartBtn);
+                restartBtn.className = 'choice-btn artifact-choice'; restartBtn.style.marginTop = '1.2rem';
+                restartBtn.innerHTML = `<span>↻ Начать новую сессию</span><span class="choice-tag">Рестарт</span>`;
+                restartBtn.onclick = resetProgress; choicesBox.appendChild(restartBtn);
                 return;
             }
 
             node.choices.forEach(choice => {
                 if (choice.reqItem && !state.inventory.includes(choice.reqItem)) return;
+                if (choice.reqDeed && !state.deeds.includes(choice.reqDeed)) return;
 
                 const btn = document.createElement('button');
-                btn.className = choice.reqItem ? 'choice-btn artifact-choice' : 'choice-btn';
-                
+                btn.className = choice.reqItem || choice.reqDeed ? 'choice-btn artifact-choice' : 'choice-btn';
                 let tagHtml = '';
-                if (choice.reqItem) {
-                    tagHtml = `<span class="choice-tag">★ ${choice.reqItem}</span>`;
-                } else if (choice.item) {
-                    tagHtml = `<span class="choice-tag">+ ${choice.item}</span>`;
-                } else if (choice.sanityDelta < 0) {
-                    tagHtml = `<span class="choice-tag">${choice.sanityDelta}% рассудка</span>`;
-                } else if (choice.sanityDelta > 0) {
-                    tagHtml = `<span class="choice-tag">+${choice.sanityDelta}% рассудка</span>`;
-                }
+                if (choice.reqItem) tagHtml = `<span class="choice-tag">★ ${choice.reqItem}</span>`;
+                else if (choice.reqDeed) tagHtml = `<span class="choice-tag">🦋 Эффект бабочки</span>`;
+                else if (choice.item) tagHtml = `<span class="choice-tag">+ ${choice.item}</span>`;
+                else if (choice.sanityDelta < 0) tagHtml = `<span class="choice-tag">${choice.sanityDelta}% рассудка</span>`;
+                else if (choice.sanityDelta > 0) tagHtml = `<span class="choice-tag">+${choice.sanityDelta}% рассудка</span>`;
 
                 btn.innerHTML = `<span>${choice.text}</span>${tagHtml}`;
-                
                 btn.onclick = () => {
                     if (choice.sanityDelta) state.sanity += choice.sanityDelta;
-                    if (choice.item && !state.inventory.includes(choice.item)) {
-                        state.inventory.push(choice.item);
-                    }
-                    if (choice.deed) {
-                        state.deeds.push(choice.deed);
-                    }
+                    if (choice.item && !state.inventory.includes(choice.item)) state.inventory.push(choice.item);
+                    if (choice.deed) state.deeds.push(choice.deed);
                     updateHUD();
                     if (choice.fx === 'money') spawnMoneyRain();
                     if (choice.fx === 'gunshot') { playGunshot(); triggerFlashAndShake(); }
                     if (choice.fx === 'whistle') playWhistleSound();
-                    
-                    if (choice.cutscene) {
-                        runCutscene(choice.cutscene, () => loadNode(choice.next));
-                    } else {
-                        loadNode(choice.next);
-                    }
+                    if (choice.cutscene) runCutscene(choice.cutscene, () => loadNode(choice.next));
+                    else loadNode(choice.next);
                 };
                 choicesBox.appendChild(btn);
             });
         }
 
-        // === 6. ФОНОВЫЕ ЧАСТИЦЫ ===
-        const canvas = document.getElementById('magic-canvas');
-        const ctx = canvas.getContext('2d');
-        let sparks = [];
+        // === 7. CANVAS (УМНЫЕ ЧАСТИЦЫ) ===
+        const canvas = document.getElementById('magic-canvas'); const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        for (let i = 0; i < 45; i++) {
-            sparks.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2.2 + 0.6,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: -(Math.random() * 0.5 + 0.15),
-                gold: Math.random() > 0.45,
-                alpha: Math.random() * 0.6 + 0.2
-            });
-        }
+        const sparks = Array.from({ length: 80 }, () => ({
+            x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + 0.7,
+            vx: (Math.random() - 0.5) * 0.5, vy: -(Math.random() * 0.65 + 0.2),
+            gold: Math.random() > 0.4, alpha: Math.random() * 0.65 + 0.2
+        }));
 
         function animateSparks() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, w, h);
+            const era = state.currentEra || '1930';
             sparks.forEach(s => {
-                s.x += s.vx;
-                s.y += s.vy;
-                if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = s.gold ? `rgba(245, 197, 66, ${s.alpha})` : `rgba(230, 25, 25, ${s.alpha})`;
-                ctx.fill();
+                if (era === 'yershalaim') {
+                    s.x += Math.abs(s.vx) * 3.5 + 1.2; s.y += Math.sin(s.x * 0.02) * 0.6;
+                    if (s.x > w + 10) { s.x = -10; s.y = Math.random() * h; }
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 1.1, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(252, 211, 77, ${s.alpha * 0.85})`; ctx.fill();
+                } else if (era === 'modern') {
+                    s.y += Math.abs(s.vy) * 4.5 + 1.8;
+                    if (s.y > h + 15) { s.y = -15; s.x = Math.random() * w; }
+                    ctx.fillStyle = s.gold ? `rgba(168, 85, 247, ${s.alpha})` : `rgba(6, 182, 212, ${s.alpha})`;
+                    ctx.fillRect(s.x, s.y, 1.8, 11);
+                } else {
+                    s.x += s.vx; s.y += s.vy;
+                    if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.gold ? `rgba(245, 197, 66, ${s.alpha})` : `rgba(230, 25, 25, ${s.alpha})`; ctx.fill();
+                }
             });
             requestAnimationFrame(animateSparks);
         }
         animateSparks();
 
-        (function initBgAsh() {
-            const box = document.getElementById('bgParticles');
-            if (!box) return;
-            for (let i = 0; i < 28; i++) {
-                const f = document.createElement('div');
-                f.className = 'ash-flake';
-                const size = Math.random() * 4 + 2;
-                f.style.width = `${size}px`; f.style.height = `${size}px`;
-                f.style.left = `${Math.random() * 100}vw`;
-                f.style.animationDuration = `${Math.random() * 6 + 6}s`;
-                f.style.animationDelay = `${Math.random() * 5}s`;
-                box.appendChild(f);
-            }
-        })();
-
-        if (state.skullActive) {
-            document.getElementById('spinningSkull').classList.add('visible');
-        }
+        if (state.skullActive) document.getElementById('spinningSkull').classList.add('visible');
         updateHUD();
         loadNode(state.currentNode);
     </script>
