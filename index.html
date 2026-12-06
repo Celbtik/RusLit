@@ -31,43 +31,30 @@
             transition: background 1s ease;
         }
 
-        /* Стиль "Ад 3000": стальной прицел */
+        /* Кастомный курсор */
         .custom-cursor {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 24px; height: 24px;
-            border: 2px solid var(--gold);
-            border-radius: 50%;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 9999;
+            border: 2px solid var(--gold); border-radius: 50%;
+            pointer-events: none; transform: translate(-50%, -50%); z-index: 9999;
             transition: width 0.2s, height 0.2s, border-color 0.2s, box-shadow 0.2s;
             box-shadow: 0 0 10px var(--gold), inset 0 0 10px var(--crimson);
             background: radial-gradient(circle, rgba(230,25,25,0.3) 0%, transparent 70%);
         }
-        .custom-cursor::before, .custom-cursor::after {
-            content: ''; position: absolute; background: var(--gold);
-        }
+        .custom-cursor::before, .custom-cursor::after { content: ''; position: absolute; background: var(--gold); }
         .custom-cursor::before { top: 50%; left: -5px; width: 34px; height: 1px; transform: translateY(-50%); }
         .custom-cursor::after { left: 50%; top: -5px; height: 34px; width: 1px; transform: translateX(-50%); }
-        
         .custom-cursor.hovering {
-            width: 36px; height: 36px;
-            border-color: var(--crimson);
+            width: 36px; height: 36px; border-color: var(--crimson);
             box-shadow: 0 0 20px var(--crimson), inset 0 0 15px var(--gold);
         }
 
         .top-nav-btn {
-            position: fixed; top: 20px;
-            padding: 10px 24px;
-            background: var(--metal);
-            border: 1px solid var(--gold);
-            color: var(--gold); 
+            position: fixed; top: 20px; left: 20px; padding: 10px 24px;
+            background: var(--metal); border: 1px solid var(--gold); color: var(--gold); 
             font-family: 'Roboto Mono', monospace; font-size: 0.85rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2px;
-            cursor: none; z-index: 60;
-            transition: all 0.3s ease;
-            text-decoration: none;
+            text-transform: uppercase; letter-spacing: 2px; cursor: none; z-index: 60;
+            transition: all 0.3s ease; text-decoration: none;
             clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
             box-shadow: 0 0 15px rgba(0,0,0,0.8), inset 0 0 10px rgba(245, 197, 66, 0.1);
         }
@@ -78,7 +65,6 @@
 
         .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
 
-        /* Кровавая луна / Черная дыра */
         .moon {
             position: absolute; top: 8%; right: 12%; width: 220px; height: 220px;
             border-radius: 50%;
@@ -91,24 +77,20 @@
             100% { transform: scale(1.05); box-shadow: 0 0 150px 50px rgba(230, 25, 25, 0.6); }
         }
 
-        /* Индустриальная сетка на фоне */
         .bg-grid {
             position: absolute; inset: 0;
             background-image: 
                 linear-gradient(rgba(245, 197, 66, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(245, 197, 66, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            perspective: 500px;
-            transform: rotateX(20deg) scale(1.5);
-            transform-origin: top;
+            background-size: 60px 60px; perspective: 500px;
+            transform: rotateX(20deg) scale(1.5); transform-origin: top;
         }
 
         .blood-fog {
             position: absolute; inset: -20%;
             background: radial-gradient(ellipse at 25% 60%, rgba(160, 15, 25, 0.5), transparent 60%),
                         radial-gradient(ellipse at 75% 30%, rgba(220, 30, 30, 0.3), transparent 60%);
-            filter: blur(45px);
-            animation: fogDrift 12s ease-in-out infinite alternate;
+            filter: blur(45px); animation: fogDrift 12s ease-in-out infinite alternate;
         }
         @keyframes fogDrift {
             0% { transform: scale(1) translate(0, 0); }
@@ -121,17 +103,23 @@
         }
 
         .stage {
-            height: 100vh;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 2rem 1.5rem; text-align: center;
-            position: relative; z-index: 10;
+            height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 2rem 1.5rem; text-align: center; position: relative; z-index: 10;
             transition: transform 1s cubic-bezier(0.8, 0, 0.2, 1), opacity 0.8s ease, filter 0.8s ease;
         }
 
-        .cat-badge {
-            font-size: 2.5rem; margin-bottom: 1rem;
-            filter: drop-shadow(0 0 15px var(--gold));
+        /* Векторный Бегемот */
+        .behemoth-svg {
+            width: 80px; height: 80px; margin-bottom: 0.6rem;
+            filter: drop-shadow(0 0 18px rgba(245, 197, 66, 0.45));
             animation: floatCat 4s ease-in-out infinite alternate;
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+        .behemoth-svg:hover { transform: scale(1.15) rotate(-4deg); filter: drop-shadow(0 0 28px rgba(230, 25, 25, 0.9)); }
+        .cat-eye { animation: eyeGlow 2.5s infinite alternate; }
+        @keyframes eyeGlow {
+            0% { fill: #f5c542; filter: drop-shadow(0 0 4px #f5c542); }
+            100% { fill: #ff2a2a; filter: drop-shadow(0 0 10px #ff2a2a); }
         }
         @keyframes floatCat {
             0% { transform: translateY(0); }
@@ -142,25 +130,21 @@
             font-family: 'Cinzel', serif; font-size: clamp(3rem, 9vw, 6.8rem);
             text-transform: uppercase; color: #fff;
             text-shadow: 0 0 15px var(--crimson), 0 0 40px var(--crimson-glow), 0 0 80px #000;
-            user-select: none; cursor: none;
-            position: relative;
+            user-select: none; cursor: none; position: relative;
+            transition: text-shadow 0.1s ease;
         }
 
         .subtitle {
             margin-top: 1rem; font-family: 'Cormorant Garamond', serif;
             font-style: italic; color: var(--gold); font-size: 1.4rem;
-            letter-spacing: 1px;
-            text-shadow: 0 0 10px var(--gold-glow);
-            background: rgba(0,0,0,0.5);
-            padding: 5px 20px;
-            border-left: 2px solid var(--crimson);
-            border-right: 2px solid var(--crimson);
+            letter-spacing: 1px; text-shadow: 0 0 10px var(--gold-glow);
+            background: rgba(0,0,0,0.5); padding: 5px 20px;
+            border-left: 2px solid var(--crimson); border-right: 2px solid var(--crimson);
         }
 
         .quote-box {
             position: relative; margin-top: 3rem; max-width: 700px;
-            padding: 3rem;
-            background: var(--glass);
+            padding: 3rem; background: var(--glass);
             border: 1px solid var(--gold);
             box-shadow: 0 0 30px rgba(245, 197, 66, 0.15), inset 0 0 20px rgba(230, 25, 25, 0.2);
             backdrop-filter: blur(12px);
@@ -173,30 +157,33 @@
         .quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 5rem; color: var(--gold); opacity: 0.4; top: 0.5rem; left: 1rem; text-shadow: 0 0 10px var(--gold); }
         .quote-mark.closing { top: auto; left: auto; bottom: 0.5rem; right: 1rem; }
 
+        .quote-accent {
+            background: linear-gradient(90deg, #f5c542, #ff6b35, #f5c542);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            animation: goldShimmer 4s linear infinite;
+        }
+        @keyframes goldShimmer { to { background-position: 200% center; } }
+
         .start-btn {
             margin-top: 3rem; padding: 1.2rem 4rem;
             background: linear-gradient(90deg, rgba(230, 25, 25, 0.2), rgba(40, 40, 40, 0.9));
-            color: var(--gold);
-            border: 1px solid var(--gold); 
+            color: var(--gold); border: 1px solid var(--gold); 
             font-family: 'Roboto Mono', monospace; font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
             cursor: none; transition: all 0.3s ease;
             box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 15px rgba(245, 197, 66, 0.2);
             clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
             position: relative;
         }
-        .start-btn:hover { 
-            background: var(--crimson); color: #fff; 
-            border-color: var(--crimson);
-            box-shadow: 0 0 40px var(--crimson-glow); 
-        }
+        .start-btn:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); box-shadow: 0 0 40px var(--crimson-glow); }
 
         body.satanic-mode .stage {
-            transform: scale(1.2);
-            opacity: 0; filter: blur(20px);
-            pointer-events: none;
+            transform: scale(1.2); opacity: 0; filter: blur(20px); pointer-events: none;
         }
 
-        /* КАРТОЧКИ (Ад 3000) */
+        /* КАРТОЧКИ */
         .floating-blocks {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
             z-index: 20; pointer-events: none; opacity: 0; transition: opacity 0.8s ease;
@@ -204,31 +191,42 @@
         body.satanic-mode .floating-blocks { opacity: 1; }
 
         .float-card {
-            position: absolute;
-            width: 340px; padding: 2rem;
-            background: var(--glass);
-            border: 1px solid rgba(245, 197, 66, 0.4);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(230, 25, 25, 0.1);
-            pointer-events: auto; 
-            cursor: none;
-            transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: absolute; width: 340px; padding: 2rem;
+            background: linear-gradient(160deg, rgba(32, 8, 12, 0.88) 0%, rgba(12, 3, 5, 0.96) 100%) !important;
+            border: 1px solid rgba(245, 197, 66, 0.22) !important;
+            border-top: 2px solid var(--gold) !important;
+            border-radius: 10px !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 30px rgba(230, 25, 25, 0.18) !important;
+            pointer-events: auto; cursor: none;
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease;
             clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px); overflow: hidden;
+        }
+
+        .float-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+            background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 197, 66, 0.95), rgba(230, 25, 25, 0.6) 40%, transparent 75%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+        }
+        body.satanic-mode .float-card::after { opacity: 1; }
+
+        .card-watermark {
+            position: absolute; top: 12px; right: 16px;
+            font-family: 'Cinzel', serif; font-size: 1.4rem;
+            color: rgba(245, 197, 66, 0.14); pointer-events: none; user-select: none;
         }
 
         .corner-tl { top: 12%; left: 6%; }
         .corner-tr { top: 12%; right: 6%; }
         .corner-bl { bottom: 12%; left: 6%; }
         .corner-br { bottom: 12%; right: 6%; }
-        
         .corner-center {
             top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 420px; padding: 2.5rem;
-            border-color: var(--crimson);
+            width: 420px; padding: 2.5rem; border-color: var(--crimson);
             box-shadow: 0 0 30px rgba(230, 25, 25, 0.25), inset 0 0 20px rgba(230, 25, 25, 0.15);
-            z-index: 30; text-align: center;
-            background: rgba(15, 2, 4, 0.9);
-            border-top: 2px solid var(--gold);
+            z-index: 30; text-align: center; background: rgba(15, 2, 4, 0.9); border-top: 2px solid var(--gold);
         }
 
         .float-card:hover {
@@ -250,25 +248,38 @@
         }
         .corner-center h3 { color: var(--crimson); border-color: rgba(230, 25, 25, 0.4); text-shadow: 0 0 10px var(--crimson-glow); }
 
-        .float-card p {
-            font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.5; color: var(--text-soft);
-        }
+        .float-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.5; color: var(--text-soft); }
 
         .ghost-btn {
             display: block; text-align: center; text-decoration: none;
             margin-top: 1.5rem; padding: 0.9rem 1.2rem; width: 100%;
             background: rgba(0,0,0,0.5); border: 1px solid var(--gold); color: var(--gold);
             font-family: 'Roboto Mono', monospace; font-size: 0.9rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2px;
-            cursor: none; transition: all 0.3s ease;
+            text-transform: uppercase; letter-spacing: 2px; cursor: none; transition: all 0.3s ease;
             clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
         }
         .ghost-btn:hover { background: var(--gold); color: var(--bg); box-shadow: 0 0 20px var(--gold-glow); }
 
-        .corner-center .ghost-btn {
-            border-color: var(--crimson); color: var(--crimson);
-        }
+        .corner-center .ghost-btn { border-color: var(--crimson); color: var(--crimson); }
         .corner-center .ghost-btn:hover { background: var(--crimson); color: #fff; box-shadow: 0 0 25px var(--crimson-glow); }
+
+        /* КАСКАДНОЕ ПОЯВЛЕНИЕ */
+        body:not(.satanic-mode) .float-card { opacity: 0; transform: scale(0.85) translateY(25px); }
+        
+        body.satanic-mode .corner-center { animation: cardRevealCenter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards !important; }
+        body.satanic-mode .corner-tl { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s backwards, flyAround 14s infinite ease-in-out alternate 1.1s !important; }
+        body.satanic-mode .corner-tr { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s backwards, flyAround 14s infinite ease-in-out alternate 1.25s !important; }
+        body.satanic-mode .corner-bl { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards, flyAround 14s infinite ease-in-out alternate 1.4s !important; }
+        body.satanic-mode .corner-br { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s backwards, flyAround 14s infinite ease-in-out alternate 1.55s !important; }
+
+        @keyframes cardReveal { from { opacity: 0; filter: blur(10px); scale: 0.85; } to { opacity: 1; filter: blur(0); scale: 1; } }
+        @keyframes cardRevealCenter { from { opacity: 0; filter: blur(12px); transform: translate(-50%, -45%) scale(0.85); } to { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); } }
+        @keyframes flyAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(10px, -8px) rotate(0.5deg); }
+            66% { transform: translate(-8px, 12px) rotate(-0.5deg); }
+            100% { transform: translate(12px, 6px) rotate(0.4deg); }
+        }
 
         /* Эффект перехода */
         .eclipse-shockwave {
@@ -300,11 +311,13 @@
             top: 50% !important; right: auto !important; left: 50% !important;
             width: 220px !important; height: 220px !important;
             transform: translate(-50%, -50%) scale(1.5) !important;
-            background: #000 !important;
-            border: 4px solid var(--crimson);
+            background: #000 !important; border: 4px solid var(--crimson);
             box-shadow: 0 0 100px 30px var(--crimson-glow), inset 0 0 50px var(--gold) !important;
             transition: all 0.8s ease-in !important;
         }
+
+        /* Скрываем дублирующую кнопку "В квест" */
+        a[href="quest.html"].top-nav-btn { display: none !important; }
 
         @media (max-width: 1120px) {
             body { overflow-y: auto; cursor: auto; }
@@ -330,8 +343,7 @@
     <div class="portal-whiteout"></div>
     <canvas id="vortex-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;"></canvas>
 
-    <a href="index.html" class="top-nav-btn" style="left: 20px;">← На главную</a>
-    <a href="quest.html" class="top-nav-btn" style="left: auto; right: 20px;">🕯️ В квест</a>
+    <a href="index.html" class="top-nav-btn">← На главную</a>
 
     <div class="bg">
         <div class="moon"></div>
@@ -341,14 +353,26 @@
     </div>
 
     <main class="stage" id="stage">
-        <div class="cat-badge">🐈‍⬛</div>
+        <!-- Векторный силуэт Бегемота с горящими глазами -->
+        <svg class="behemoth-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25 38L20 12L42 26C47 25 53 25 58 26L80 12L75 38C82 46 84 58 79 70C73 83 60 88 50 88C40 88 27 83 21 70C16 58 18 46 25 38Z" fill="#140507" stroke="#f5c542" stroke-width="2.5"/>
+            <ellipse class="cat-eye" cx="38" cy="52" rx="5" ry="3.5" transform="rotate(-12 38 52)"/>
+            <ellipse class="cat-eye" cx="62" cy="52" rx="5" ry="3.5" transform="rotate(12 62 52)"/>
+            <polygon points="47,63 53,63 50,67" fill="#e61919"/>
+            <path d="M42 72Q50 77 58 72" stroke="#f5c542" stroke-width="2" stroke-linecap="round"/>
+            <line x1="10" y1="60" x2="28" y2="63" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
+            <line x1="12" y1="68" x2="28" y2="67" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
+            <line x1="90" y1="60" x2="72" y2="63" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
+            <line x1="88" y1="68" x2="72" y2="67" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
+        </svg>
+
         <h1 class="title" id="mainTitle">Воланд</h1>
         <p class="subtitle">— часть той силы, что вечно хочет зла и вечно совершает благо —</p>
 
-        <div class="quote-box">
+        <div class="quote-box" id="quoteBox">
             <span class="quote-mark">«</span>
             <blockquote>
-                Что бы делало твоё добро, если бы не существовало зла, и как бы выглядела земля, если бы с неё исчезли тени?
+                Что бы делало твоё <span class="quote-accent">добро</span>, если бы не существовало <span class="quote-accent">зла</span>, и как бы выглядела земля, если бы с неё исчезли <span class="quote-accent">тени</span>?
             </blockquote>
             <span class="quote-mark closing">»</span>
         </div>
@@ -358,7 +382,6 @@
 
     <div class="floating-blocks" id="floatingBlocks">
         
-        <!-- Центральная карточка -->
         <div class="float-card corner-center">
             <h3 style="font-size: 1.8rem;">🕯️ Хроники Мессира</h3>
             <p>Погрузитесь в интерактивную историю. От ваших решений зависит рассудок и судьба. Сможете ли вы дойти до Великого бала?</p>
@@ -406,12 +429,104 @@
 
         // ЛОГИКА ГЛАВНОГО ЭКРАНА
         const startBtn = document.getElementById('startBtn');
-        
         if (startBtn) {
             startBtn.addEventListener('click', () => {
                 document.body.classList.add('satanic-mode');
             });
         }
+
+        // ЗВУКИ (Web Audio API)
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playCardHover() {
+            try {
+                ensureAudio();
+                if (audioCtx.state !== 'running') return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(580, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+                gain.gain.setValueAtTime(0.045, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.18);
+            } catch (e) {}
+        }
+
+        function playButtonClick() {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.exponentialRampToValueAtTime(65, now + 0.22);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.24);
+            } catch (e) {}
+        }
+
+        function playEclipsePortal() {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(75, now);
+                osc.frequency.linearRampToValueAtTime(190, now + 0.8);
+                osc.frequency.exponentialRampToValueAtTime(35, now + 1.5);
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(550, now);
+                gain.gain.setValueAtTime(0.02, now);
+                gain.gain.linearRampToValueAtTime(0.3, now + 0.7);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+                osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 1.55);
+            } catch (e) {}
+        }
+
+        // Добавляем водяные знаки и подсветку
+        const watermarks = ['I', 'II', 'III', 'IV', 'V'];
+        const floatCards = document.querySelectorAll('.float-card');
+
+        floatCards.forEach((card, idx) => {
+            const wm = document.createElement('span');
+            wm.className = 'card-watermark';
+            wm.innerText = watermarks[idx] || '✦';
+            card.appendChild(wm);
+            card.addEventListener('mouseenter', playCardHover);
+        });
+
+        const mainTitle = document.getElementById('mainTitle');
+        window.addEventListener('mousemove', (e) => {
+            floatCards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            });
+
+            if (mainTitle && !document.body.classList.contains('satanic-mode')) {
+                const dx = (window.innerWidth / 2 - e.clientX) * 0.03;
+                const dy = (window.innerHeight / 2 - e.clientY) * 0.03;
+                mainTitle.style.textShadow = `${dx}px ${dy}px 35px rgba(230, 25, 25, 0.75), 0 0 70px rgba(245, 197, 66, 0.25)`;
+            }
+        });
+
+        document.querySelectorAll('button, .ghost-btn, .top-nav-btn').forEach(btn => {
+            btn.addEventListener('click', playButtonClick);
+        });
 
         // ЭПИЧНЫЙ ПЕРЕХОД
         let isTransitioning = false;
@@ -425,6 +540,7 @@
                 e.preventDefault();
                 isTransitioning = true;
                 window.portalVortexActive = true;
+                playEclipsePortal();
                 document.body.classList.add('portal-transition');
 
                 setTimeout(() => { document.body.classList.add('portal-flash'); }, 1000);
@@ -449,7 +565,7 @@
             r: Math.random() * 2 + 0.5,
             vx: (Math.random() - 0.5) * 0.8,
             vy: (Math.random() - 0.5) * 0.8,
-            color: Math.random() > 0.6 ? '245, 197, 66' : '230, 25, 25', // Золото или кровь
+            color: Math.random() > 0.6 ? '245, 197, 66' : '230, 25, 25',
             alpha: Math.random() * 0.6 + 0.2
         }));
 
