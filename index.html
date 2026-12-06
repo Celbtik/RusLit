@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CYBER · Мастер и Маргарита</title>
+    <title>Воланд · Мастер и Маргарита</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #05020a;
-            --cyan: #00ffff;
-            --magenta: #ff00ff;
-            --crimson: #ff003c;
+            --bg: #080102;
+            --crimson: #e61919;
+            --crimson-glow: rgba(230, 25, 25, 0.7);
             --gold: #f5c542;
-            --text: #e0e0e0;
-            --text-soft: #8a8a8a;
-            --glass: rgba(10, 5, 20, 0.7);
+            --gold-glow: rgba(245, 197, 66, 0.6);
+            --text: #f7f3eb;
+            --text-soft: #a39c94;
+            --glass: rgba(20, 5, 8, 0.75);
+            --metal: rgba(40, 40, 40, 0.9);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,147 +28,175 @@
             font-family: 'Inter', sans-serif;
             overflow: hidden;
             cursor: none;
-            background-image: 
-                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 50px 50px;
-            transition: background 0.5s ease;
+            transition: background 1s ease;
         }
 
-        /* Киберпанк-курсор */
+        /* Стиль "Ад 3000": стальной прицел */
         .custom-cursor {
             position: fixed;
             top: 0; left: 0;
-            width: 20px; height: 20px;
-            border: 2px solid var(--cyan);
-            background: rgba(0, 255, 255, 0.2);
+            width: 24px; height: 24px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
             pointer-events: none;
-            transform: translate(-50%, -50%) rotate(45deg);
+            transform: translate(-50%, -50%);
             z-index: 9999;
             transition: width 0.2s, height 0.2s, border-color 0.2s, box-shadow 0.2s;
-            box-shadow: 0 0 10px var(--cyan);
+            box-shadow: 0 0 10px var(--gold), inset 0 0 10px var(--crimson);
+            background: radial-gradient(circle, rgba(230,25,25,0.3) 0%, transparent 70%);
         }
+        .custom-cursor::before, .custom-cursor::after {
+            content: ''; position: absolute; background: var(--gold);
+        }
+        .custom-cursor::before { top: 50%; left: -5px; width: 34px; height: 1px; transform: translateY(-50%); }
+        .custom-cursor::after { left: 50%; top: -5px; height: 34px; width: 1px; transform: translateX(-50%); }
+        
         .custom-cursor.hovering {
-            width: 30px; height: 30px;
-            border-color: var(--magenta);
-            background: rgba(255, 0, 255, 0.3);
-            box-shadow: 0 0 20px var(--magenta);
+            width: 36px; height: 36px;
+            border-color: var(--crimson);
+            box-shadow: 0 0 20px var(--crimson), inset 0 0 15px var(--gold);
         }
 
-        /* Верхние кнопки */
         .top-nav-btn {
-            position: fixed; top: 20px; 
+            position: fixed; top: 20px;
             padding: 10px 24px;
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid var(--cyan);
-            color: var(--cyan); 
-            font-family: 'Roboto Mono', monospace; font-size: 0.9rem; font-weight: 700;
+            background: var(--metal);
+            border: 1px solid var(--gold);
+            color: var(--gold); 
+            font-family: 'Roboto Mono', monospace; font-size: 0.85rem; font-weight: 700;
             text-transform: uppercase; letter-spacing: 2px;
             cursor: none; z-index: 60;
             transition: all 0.3s ease;
             text-decoration: none;
-            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+            box-shadow: 0 0 15px rgba(0,0,0,0.8), inset 0 0 10px rgba(245, 197, 66, 0.1);
         }
         .top-nav-btn:hover {
-            background: var(--cyan); color: var(--bg);
-            box-shadow: 0 0 25px var(--cyan);
+            background: var(--crimson); color: #fff; border-color: var(--crimson);
+            box-shadow: 0 0 25px var(--crimson-glow);
         }
 
         .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
 
-        /* Сатанинское солнце */
+        /* Кровавая луна / Черная дыра */
         .moon {
-            position: absolute; top: 5%; right: 10%; width: 250px; height: 250px;
+            position: absolute; top: 8%; right: 12%; width: 220px; height: 220px;
             border-radius: 50%;
-            background: radial-gradient(circle, #ff003c, #400010);
-            box-shadow: 0 0 100px 30px rgba(255, 0, 60, 0.4), inset 0 0 50px #000;
-            border: 2px solid var(--crimson);
+            background: radial-gradient(circle at 30% 30%, #ff6666, #b30000 40%, #3d0000 80%, #000 100%);
+            box-shadow: 0 0 100px 30px rgba(230, 25, 25, 0.4), inset 0 0 40px #000;
             animation: pulseSun 4s infinite alternate;
         }
         @keyframes pulseSun {
-            0% { transform: scale(1); box-shadow: 0 0 80px 20px rgba(255, 0, 60, 0.3); }
-            100% { transform: scale(1.05); box-shadow: 0 0 150px 50px rgba(255, 0, 60, 0.6); }
+            0% { transform: scale(1); box-shadow: 0 0 80px 20px rgba(230, 25, 25, 0.3); }
+            100% { transform: scale(1.05); box-shadow: 0 0 150px 50px rgba(230, 25, 25, 0.6); }
+        }
+
+        /* Индустриальная сетка на фоне */
+        .bg-grid {
+            position: absolute; inset: 0;
+            background-image: 
+                linear-gradient(rgba(245, 197, 66, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 197, 66, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            perspective: 500px;
+            transform: rotateX(20deg) scale(1.5);
+            transform-origin: top;
+        }
+
+        .blood-fog {
+            position: absolute; inset: -20%;
+            background: radial-gradient(ellipse at 25% 60%, rgba(160, 15, 25, 0.5), transparent 60%),
+                        radial-gradient(ellipse at 75% 30%, rgba(220, 30, 30, 0.3), transparent 60%);
+            filter: blur(45px);
+            animation: fogDrift 12s ease-in-out infinite alternate;
+        }
+        @keyframes fogDrift {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.08) translate(-2%, 2%); }
         }
 
         .vignette {
             position: absolute; inset: 0;
-            background: radial-gradient(ellipse at center, transparent 30%, rgba(5, 2, 10, 0.95) 100%);
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(5, 1, 2, 0.95) 100%);
         }
 
         .stage {
             height: 100vh;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 2rem; text-align: center; position: relative; z-index: 10;
+            padding: 2rem 1.5rem; text-align: center;
+            position: relative; z-index: 10;
             transition: transform 1s cubic-bezier(0.8, 0, 0.2, 1), opacity 0.8s ease, filter 0.8s ease;
         }
 
         .cat-badge {
             font-size: 2.5rem; margin-bottom: 1rem;
-            filter: drop-shadow(0 0 15px var(--cyan));
-            animation: glitchCat 3s infinite;
+            filter: drop-shadow(0 0 15px var(--gold));
+            animation: floatCat 4s ease-in-out infinite alternate;
         }
-        @keyframes glitchCat {
-            0%, 100% { transform: translate(0, 0); }
-            33% { transform: translate(-2px, 2px); }
-            66% { transform: translate(2px, -2px); }
+        @keyframes floatCat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
         }
 
         .title {
-            font-family: 'Cinzel', serif; font-size: clamp(3rem, 10vw, 7rem);
+            font-family: 'Cinzel', serif; font-size: clamp(3rem, 9vw, 6.8rem);
             text-transform: uppercase; color: #fff;
-            text-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan), 0 0 40px var(--magenta);
+            text-shadow: 0 0 15px var(--crimson), 0 0 40px var(--crimson-glow), 0 0 80px #000;
             user-select: none; cursor: none;
             position: relative;
         }
 
         .subtitle {
-            margin-top: 1rem; font-family: 'Roboto Mono', monospace;
-            color: var(--gold); font-size: 1.1rem;
-            letter-spacing: 2px;
-            text-shadow: 0 0 8px var(--gold);
-            background: rgba(0,0,0,0.6);
-            padding: 5px 15px;
-            border-left: 3px solid var(--crimson);
+            margin-top: 1rem; font-family: 'Cormorant Garamond', serif;
+            font-style: italic; color: var(--gold); font-size: 1.4rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px var(--gold-glow);
+            background: rgba(0,0,0,0.5);
+            padding: 5px 20px;
+            border-left: 2px solid var(--crimson);
+            border-right: 2px solid var(--crimson);
         }
 
         .quote-box {
             position: relative; margin-top: 3rem; max-width: 700px;
             padding: 3rem;
             background: var(--glass);
-            border: 1px solid var(--magenta);
-            box-shadow: 0 0 30px rgba(255, 0, 255, 0.2), inset 0 0 20px rgba(255, 0, 255, 0.1);
-            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 30px rgba(245, 197, 66, 0.15), inset 0 0 20px rgba(230, 25, 25, 0.2);
+            backdrop-filter: blur(12px);
+            clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
         }
         .quote-box blockquote {
             font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
             line-height: 1.6; font-style: italic; color: var(--text);
         }
-        .quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 5rem; color: var(--cyan); opacity: 0.3; top: 0.5rem; left: 1rem; text-shadow: 0 0 10px var(--cyan); }
+        .quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 5rem; color: var(--gold); opacity: 0.4; top: 0.5rem; left: 1rem; text-shadow: 0 0 10px var(--gold); }
         .quote-mark.closing { top: auto; left: auto; bottom: 0.5rem; right: 1rem; }
 
         .start-btn {
             margin-top: 3rem; padding: 1.2rem 4rem;
-            background: transparent; color: var(--crimson);
-            border: 2px solid var(--crimson); 
-            font-family: 'Roboto Mono', monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+            background: linear-gradient(90deg, rgba(230, 25, 25, 0.2), rgba(40, 40, 40, 0.9));
+            color: var(--gold);
+            border: 1px solid var(--gold); 
+            font-family: 'Roboto Mono', monospace; font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
             cursor: none; transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4), inset 0 0 15px rgba(255, 0, 60, 0.2);
+            box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 15px rgba(245, 197, 66, 0.2);
             clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
             position: relative;
         }
         .start-btn:hover { 
-            background: var(--crimson); color: var(--bg); 
-            box-shadow: 0 0 40px var(--crimson); 
+            background: var(--crimson); color: #fff; 
+            border-color: var(--crimson);
+            box-shadow: 0 0 40px var(--crimson-glow); 
         }
 
         body.satanic-mode .stage {
-            transform: scale(1.5);
+            transform: scale(1.2);
             opacity: 0; filter: blur(20px);
             pointer-events: none;
         }
 
-        /* Карточки */
+        /* КАРТОЧКИ (Ад 3000) */
         .floating-blocks {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
             z-index: 20; pointer-events: none; opacity: 0; transition: opacity 0.8s ease;
@@ -178,31 +207,33 @@
             position: absolute;
             width: 340px; padding: 2rem;
             background: var(--glass);
-            border: 1px solid var(--cyan);
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.15), inset 0 0 15px rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(245, 197, 66, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(230, 25, 25, 0.1);
             pointer-events: auto; 
             cursor: none;
             transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+            backdrop-filter: blur(10px);
         }
 
-        .corner-tl { top: 15%; left: 8%; }
-        .corner-tr { top: 15%; right: 8%; }
-        .corner-bl { bottom: 15%; left: 8%; }
-        .corner-br { bottom: 15%; right: 8%; }
+        .corner-tl { top: 12%; left: 6%; }
+        .corner-tr { top: 12%; right: 6%; }
+        .corner-bl { bottom: 12%; left: 6%; }
+        .corner-br { bottom: 12%; right: 6%; }
         
         .corner-center {
             top: 50%; left: 50%; transform: translate(-50%, -50%);
             width: 420px; padding: 2.5rem;
             border-color: var(--crimson);
-            box-shadow: 0 0 30px rgba(255, 0, 60, 0.3), inset 0 0 20px rgba(255, 0, 60, 0.1);
+            box-shadow: 0 0 30px rgba(230, 25, 25, 0.25), inset 0 0 20px rgba(230, 25, 25, 0.15);
             z-index: 30; text-align: center;
-            background: rgba(20, 0, 5, 0.85);
+            background: rgba(15, 2, 4, 0.9);
+            border-top: 2px solid var(--gold);
         }
 
         .float-card:hover {
-            border-color: var(--magenta);
-            box-shadow: 0 0 40px rgba(255, 0, 255, 0.4), inset 0 0 25px rgba(255, 0, 255, 0.2);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(245, 197, 66, 0.3), inset 0 0 25px rgba(245, 197, 66, 0.15);
             transform: translateY(-5px) scale(1.02);
         }
         .corner-center:hover {
@@ -212,37 +243,38 @@
         }
 
         .float-card h3 {
-            font-family: 'Roboto Mono', monospace; color: var(--cyan);
+            font-family: 'Roboto Mono', monospace; color: var(--gold);
             font-size: 1.3rem; margin-bottom: 1rem; text-transform: uppercase;
-            letter-spacing: 1px; border-bottom: 1px solid rgba(0, 255, 255, 0.3); padding-bottom: 0.5rem;
+            letter-spacing: 1px; border-bottom: 1px dashed rgba(245, 197, 66, 0.4); padding-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(245, 197, 66, 0.3);
         }
-        .corner-center h3 { color: var(--gold); border-color: rgba(245, 197, 66, 0.3); }
+        .corner-center h3 { color: var(--crimson); border-color: rgba(230, 25, 25, 0.4); text-shadow: 0 0 10px var(--crimson-glow); }
 
         .float-card p {
-            font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.6; color: var(--text-soft);
+            font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.5; color: var(--text-soft);
         }
 
         .ghost-btn {
             display: block; text-align: center; text-decoration: none;
             margin-top: 1.5rem; padding: 0.9rem 1.2rem; width: 100%;
-            background: transparent; border: 1px solid var(--cyan); color: var(--cyan);
+            background: rgba(0,0,0,0.5); border: 1px solid var(--gold); color: var(--gold);
             font-family: 'Roboto Mono', monospace; font-size: 0.9rem; font-weight: 700;
             text-transform: uppercase; letter-spacing: 2px;
             cursor: none; transition: all 0.3s ease;
             clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
         }
-        .ghost-btn:hover { background: var(--cyan); color: var(--bg); box-shadow: 0 0 20px var(--cyan); }
+        .ghost-btn:hover { background: var(--gold); color: var(--bg); box-shadow: 0 0 20px var(--gold-glow); }
 
         .corner-center .ghost-btn {
-            border-color: var(--gold); color: var(--gold); font-size: 1.1rem;
+            border-color: var(--crimson); color: var(--crimson);
         }
-        .corner-center .ghost-btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 25px var(--gold); }
+        .corner-center .ghost-btn:hover { background: var(--crimson); color: #fff; box-shadow: 0 0 25px var(--crimson-glow); }
 
-        /* Эффект перехода (Затмение) */
+        /* Эффект перехода */
         .eclipse-shockwave {
             position: fixed; top: 50%; left: 50%; width: 20px; height: 20px;
-            border-radius: 50%; border: 3px solid var(--cyan);
-            box-shadow: 0 0 50px var(--magenta), inset 0 0 30px var(--cyan);
+            border-radius: 50%; border: 3px solid var(--gold);
+            box-shadow: 0 0 50px var(--crimson), inset 0 0 30px var(--gold);
             transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; z-index: 95;
         }
         body.portal-transition .eclipse-shockwave { animation: shockwaveExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
@@ -252,7 +284,7 @@
         }
 
         .portal-whiteout {
-            position: fixed; inset: 0; background: var(--cyan);
+            position: fixed; inset: 0; background: radial-gradient(circle, #fff8dc 0%, #e61919 60%, #090304 100%);
             opacity: 0; pointer-events: none; z-index: 999; transition: opacity 0.4s ease;
         }
         body.portal-flash .portal-whiteout { opacity: 1; }
@@ -266,11 +298,11 @@
 
         body.portal-transition .moon {
             top: 50% !important; right: auto !important; left: 50% !important;
-            width: 200px !important; height: 200px !important;
+            width: 220px !important; height: 220px !important;
             transform: translate(-50%, -50%) scale(1.5) !important;
             background: #000 !important;
-            border: 5px solid var(--cyan);
-            box-shadow: 0 0 100px 30px var(--magenta), inset 0 0 50px var(--cyan) !important;
+            border: 4px solid var(--crimson);
+            box-shadow: 0 0 100px 30px var(--crimson-glow), inset 0 0 50px var(--gold) !important;
             transition: all 0.8s ease-in !important;
         }
 
@@ -303,6 +335,8 @@
 
     <div class="bg">
         <div class="moon"></div>
+        <div class="bg-grid"></div>
+        <div class="blood-fog"></div>
         <div class="vignette"></div>
     </div>
 
@@ -415,7 +449,7 @@
             r: Math.random() * 2 + 0.5,
             vx: (Math.random() - 0.5) * 0.8,
             vy: (Math.random() - 0.5) * 0.8,
-            color: Math.random() > 0.5 ? '0, 255, 255' : '255, 0, 255', // Циан или Магента
+            color: Math.random() > 0.6 ? '245, 197, 66' : '230, 25, 25', // Золото или кровь
             alpha: Math.random() * 0.6 + 0.2
         }));
 
