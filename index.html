@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="be">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Майстар і Маргарыта - Галоўнае меню</title>
+    <title>Мастер и Маргарита</title>
     <style>
         :root {
             --bg-base: #0f171e;
@@ -52,7 +52,7 @@
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
         }
 
-        /* --- СЕКРЕТНАЯ КНОПКА --- */
+        /* --- СЕКРЕТНАЯ КНОПКА (ВОЛАНД) --- */
         .secret-trigger {
             position: fixed;
             bottom: 20px; right: 20px;
@@ -124,7 +124,6 @@
         }
         .close-modal:hover { color: #e74c3c; }
 
-        /* Стили для Воланда */
         .voland-header {
             text-align: center;
             margin-bottom: 25px;
@@ -147,7 +146,6 @@
             text-align: center;
         }
 
-        /* Мини-квест */
         .quest-box {
             background: rgba(0,0,0,0.2);
             border-radius: 15px;
@@ -229,7 +227,6 @@
         }
         .menu-card:hover::before { opacity: 1; }
         
-        /* Стили для карточек (перекрашены под Мастера и Маргариту) */
         .menu-card.master { border-top: 4px solid #9b59b6; }
         .menu-card.voland { border-top: 4px solid #e74c3c; }
         .menu-card.master::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(192, 132, 252, 0.3), transparent 60%); }
@@ -284,18 +281,18 @@
             </div>
             
             <div style="text-align: center; margin-bottom: 20px;">
-                <button class="btn-control" onclick="nextQuote()" style="margin: 0 auto;">Наступная цытата</button>
+                <button class="btn-control" onclick="nextQuote()" style="margin: 0 auto;">Следующая цитата</button>
             </div>
 
             <div class="quest-box">
-                <h3>🔍 Мини-квест: "Таямніца"</h3>
+                <h3>🔍 Мини-квест: "Тайна"</h3>
                 <p style="font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 10px;">
-                    Каб атрымаць пасхалку, адгадайце загадку:<br>
-                    "Што можна разбіць, не дакранаючыся да яго?"
+                    Чтобы получить пасхалку, отгадайте загадку:<br>
+                    "Что можно разбить, не докасаясь до него?"
                 </p>
                 <div class="quest-input">
-                    <input type="text" id="quest-answer" placeholder="Ваш адказ...">
-                    <button onclick="checkQuest()">Праверыць</button>
+                    <input type="text" id="quest-answer" placeholder="Ваш ответ...">
+                    <button onclick="checkQuest()">Проверить</button>
                 </div>
                 <div id="quest-result" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
             </div>
@@ -305,38 +302,37 @@
     <!-- ГЛАВНОЕ МЕНЮ -->
     <div class="header">
         <button class="btn-control" onclick="toggleTheme()">
-            <span id="theme-icon">🌙</span> Тэма
+            <span id="theme-icon">🌙</span> Тема
         </button>
-        <button class="btn-control" onclick="toggleMainLanguage()">RU / BY</button>
     </div>
 
-    <h1 id="main-title">Майстар і Маргарыта</h1>
-    <p class="subtitle" id="main-subtitle">Абери раздзел для вывучэння</p>
+    <h1>Мастер и Маргарита</h1>
+    <p class="subtitle">Выбери раздел для изучения</p>
     
     <div class="menu-container" id="menu-container">
         <!-- Карточка 1 -->
         <div class="menu-card master" data-hover-color="155, 89, 182">
-            <h2>Майстар</h2>
-            <p class="desc">Гісторыя кахання і трагедыі</p>
-            <div class="hint">Навядзі, каб адкрыць</div>
+            <h2>Мастер</h2>
+            <p class="desc">История любви и трагедии</p>
+            <div class="hint">Наведи, чтобы открыть</div>
             <div class="submenu">
-                <a href="master-personazhy.html"><span>Персанажы</span><span class="icon">👥</span></a>
+                <a href="master-personazhy.html"><span>Персонажи</span><span class="icon">👥</span></a>
                 <a href="master-fakty.html"><span>Факты</span><span class="icon">📖</span></a>
-                <a href="master-kratka.html"><span>Кароткі змест</span><span class="icon">🎬</span></a>
-                <a href="master-test.html"><span>Тэст</span><span class="icon">🧠</span></a>
+                <a href="master-kratka.html"><span>Краткое содержание</span><span class="icon">🎬</span></a>
+                <a href="master-test.html"><span>Тест</span><span class="icon">🧠</span></a>
             </div>
         </div>
 
         <!-- Карточка 2 -->
         <div class="menu-card voland" data-hover-color="231, 76, 60">
             <h2>Воланд</h2>
-            <p class="desc">Містыка і філасофія</p>
-            <div class="hint">Навядзі, каб адкрыць</div>
+            <p class="desc">Мистика и философия</p>
+            <div class="hint">Наведи, чтобы открыть</div>
             <div class="submenu">
-                <a href="voland-personazhy.html"><span>Персанажы</span><span class="icon">👥</span></a>
+                <a href="voland-personazhy.html"><span>Персонажи</span><span class="icon">👥</span></a>
                 <a href="voland-fakty.html"><span>Факты</span><span class="icon">📖</span></a>
-                <a href="voland-kratka.html"><span>Кароткі змест</span><span class="icon">🎬</span></a>
-                <a href="voland-test.html"><span>Тэст</span><span class="icon">🧠</span></a>
+                <a href="voland-kratka.html"><span>Краткое содержание</span><span class="icon">🎬</span></a>
+                <a href="voland-test.html"><span>Тест</span><span class="icon">🧠</span></a>
             </div>
         </div>
     </div>
@@ -372,7 +368,7 @@
             
             if (answer === 'тишину' || answer === 'тишина') {
                 resultDiv.style.color = '#2ecc71';
-                resultDiv.innerHTML = '🎉 Дакладна! "Аннушка ўжо купіла алей..."';
+                resultDiv.innerHTML = '🎉 Точно! "Аннушка уже купила масло..."';
                 
                 // Конфетти
                 for(let i=0; i<20; i++) {
@@ -380,7 +376,7 @@
                 }
             } else {
                 resultDiv.style.color = '#e74c3c';
-                resultDiv.innerHTML = '❌ Няправільна. Воланд незадаволены...';
+                resultDiv.innerHTML = '❌ Неправильно. Воланд недоволен...';
             }
         }
 
@@ -404,7 +400,7 @@
             setTimeout(() => el.remove(), 2000);
         }
 
-        // --- ТЕМА И ЯЗЫК ---
+        // --- ТЕМА ---
         let currentTheme = localStorage.getItem('siteTheme') || 'dark';
         function applyTheme() {
             if (currentTheme === 'light') document.body.classList.add('light-theme');
@@ -415,11 +411,6 @@
             currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
             localStorage.setItem('siteTheme', currentTheme);
             applyTheme();
-        }
-
-        function toggleMainLanguage() {
-            // Временная заглушка для языка (если понадобится, допишем перевод карточек)
-            alert("Переклад будзе дададзены пазней!");
         }
 
         // --- ЧАСТИЦЫ И 3D НАКЛОН ---
