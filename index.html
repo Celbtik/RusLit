@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Беларуская літаратура - Галоўнае меню</title>
+    <title>Майстар і Маргарыта - Галоўнае меню</title>
     <style>
         :root {
             --bg-base: #0f171e;
@@ -108,6 +108,7 @@
             transform: translateY(30px) scale(0.95);
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            backdrop-filter: var(--glass-blur);
         }
         .modal-overlay.active .modal-content {
             transform: translateY(0) scale(1);
@@ -186,7 +187,7 @@
         }
         .quest-input button:hover { background: #c084fc; }
 
-        /* Стили для остального (главное меню) */
+        /* --- ОСНОВНОЕ МЕНЮ --- */
         .header {
             width: 100%; max-width: 1000px; display: flex; justify-content: flex-end; gap: 15px;
             position: absolute; top: 20px; right: 20px; z-index: 10;
@@ -227,14 +228,16 @@
             opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 0;
         }
         .menu-card:hover::before { opacity: 1; }
-        .menu-card.zamak { border-top: 4px solid #9b59b6; }
-        .menu-card.znak { border-top: 4px solid #e74c3c; }
-        .menu-card.zamak::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(192, 132, 252, 0.3), transparent 60%); }
-        .menu-card.znak::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(248, 113, 113, 0.3), transparent 60%); }
+        
+        /* Стили для карточек (перекрашены под Мастера и Маргариту) */
+        .menu-card.master { border-top: 4px solid #9b59b6; }
+        .menu-card.voland { border-top: 4px solid #e74c3c; }
+        .menu-card.master::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(192, 132, 252, 0.3), transparent 60%); }
+        .menu-card.voland::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(248, 113, 113, 0.3), transparent 60%); }
 
         .menu-card h2 { margin-bottom: 10px; font-size: 1.8em; text-align: center; transition: all 0.3s ease; z-index: 1; transform: translateZ(20px); }
-        .menu-card.zamak h2 { color: #9b59b6; }
-        .menu-card.znak h2 { color: #e74c3c; }
+        .menu-card.master h2 { color: #9b59b6; }
+        .menu-card.voland h2 { color: #e74c3c; }
         .menu-card:hover h2 { font-weight: 900; color: var(--text-main); text-shadow: 0 0 15px currentColor; }
 
         .menu-card p.desc { font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 20px; transition: font-weight 0.3s; z-index: 1; transform: translateZ(10px); }
@@ -254,8 +257,8 @@
             opacity: 1; transform: translateY(0); transition-delay: 0.1s;
         }
         .submenu a:hover { background: var(--submenu-hover); font-weight: 800; transform: scale(1.03) translateX(5px) !important; }
-        .zamak .submenu a:hover { border-left-color: #9b59b6; }
-        .znak .submenu a:hover { border-left-color: #e74c3c; }
+        .master .submenu a:hover { border-left-color: #9b59b6; }
+        .voland .submenu a:hover { border-left-color: #e74c3c; }
         
         @media (max-width: 768px) {
             .menu-card:hover .submenu { max-height: 0; opacity: 0; margin-top: 0; }
@@ -268,10 +271,10 @@
 
     <canvas id="particle-canvas"></canvas>
 
-    <!-- СЕКРЕТНАЯ КНОПКА -->
+    <!-- СЕКРЕТНАЯ КНОПКА (Воланд) -->
     <div class="secret-trigger" onclick="openVoland()" title="???"></div>
 
-    <!-- МОДАЛЬНОЕ ОКНО С ВОЛАНДОМ -->
+    <!-- МОДАЛЬНОЕ ОКНО (Воланд) -->
     <div class="modal-overlay" id="voland-modal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeVoland()">&times;</span>
@@ -285,9 +288,9 @@
             </div>
 
             <div class="quest-box">
-                <h3>🔍 Мини-квест: "Таямніца Майстра"</h3>
+                <h3>🔍 Мини-квест: "Таямніца"</h3>
                 <p style="font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 10px;">
-                    Каб атрымаць пасхалку, адгадайце загадку Воланда:<br>
+                    Каб атрымаць пасхалку, адгадайце загадку:<br>
                     "Што можна разбіць, не дакранаючыся да яго?"
                 </p>
                 <div class="quest-input">
@@ -302,36 +305,38 @@
     <!-- ГЛАВНОЕ МЕНЮ -->
     <div class="header">
         <button class="btn-control" onclick="toggleTheme()">
-            <span id="theme-icon">🌙</span> <span data-be="Тэма" data-ru="Тема">Тэма</span>
+            <span id="theme-icon">🌙</span> Тэма
         </button>
         <button class="btn-control" onclick="toggleMainLanguage()">RU / BY</button>
     </div>
 
-    <h1 id="main-title" data-be="Беларуская літаратура" data-ru="Белорусская литература">Беларуская літаратура</h1>
-    <p class="subtitle" id="main-subtitle" data-be="Выберы твор для вывучэння" data-ru="Выбери произведение для изучения">Выберы твор для вывучэння</p>
+    <h1 id="main-title">Майстар і Маргарыта</h1>
+    <p class="subtitle" id="main-subtitle">Абери раздзел для вывучэння</p>
     
     <div class="menu-container" id="menu-container">
-        <div class="menu-card zamak" id="card-zamak" data-hover-color="155, 89, 182">
-            <h2 data-be="Замак Альшанскі" data-ru="Замок Ольшанский">Замак Альшанскі</h2>
-            <p class="desc" data-be="Твор Уладзіміра Караткевіча" data-ru="Произведение Владимира Короткевича">Твор Уладзіміра Караткевіча</p>
-            <div class="hint" data-be="Навядзі, каб адкрыць" data-ru="Наведи, чтобы открыть">Навядзі, каб адкрыць</div>
+        <!-- Карточка 1 -->
+        <div class="menu-card master" data-hover-color="155, 89, 182">
+            <h2>Майстар</h2>
+            <p class="desc">Гісторыя кахання і трагедыі</p>
+            <div class="hint">Навядзі, каб адкрыць</div>
             <div class="submenu">
-                <a href="zamak-personazhy.html" class="link-item"><span data-be="Персанажы" data-ru="Персонажи">Персанажы</span><span class="icon">👥</span></a>
-                <a href="zamak-fakty.html" class="link-item"><span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span><span class="icon">📖</span></a>
-                <a href="zamak-kratka.html" class="link-item"><span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span><span class="icon">🎬</span></a>
-                <a href="zamak-test.html" class="link-item"><span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span><span class="icon">🧠</span></a>
+                <a href="master-personazhy.html"><span>Персанажы</span><span class="icon">👥</span></a>
+                <a href="master-fakty.html"><span>Факты</span><span class="icon">📖</span></a>
+                <a href="master-kratka.html"><span>Кароткі змест</span><span class="icon">🎬</span></a>
+                <a href="master-test.html"><span>Тэст</span><span class="icon">🧠</span></a>
             </div>
         </div>
 
-        <div class="menu-card znak" id="card-znak" data-hover-color="231, 76, 60">
-            <h2 data-be="Знак Бяды" data-ru="Знак Беды">Знак Бяды</h2>
-            <p class="desc" data-be="Твор Васіля Быкава" data-ru="Произведение Василя Быкова">Твор Васіля Быкава</p>
-            <div class="hint" data-be="Навядзі, каб адкрыць" data-ru="Наведи, чтобы открыть">Навядзі, каб адкрыць</div>
+        <!-- Карточка 2 -->
+        <div class="menu-card voland" data-hover-color="231, 76, 60">
+            <h2>Воланд</h2>
+            <p class="desc">Містыка і філасофія</p>
+            <div class="hint">Навядзі, каб адкрыць</div>
             <div class="submenu">
-                <a href="znak-personazhy.html" class="link-item"><span data-be="Персанажы" data-ru="Персонажи">Персанажы</span><span class="icon">👥</span></a>
-                <a href="znak-fakty.html" class="link-item"><span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span><span class="icon">📖</span></a>
-                <a href="znak-kratka.html" class="link-item"><span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span><span class="icon">🎬</span></a>
-                <a href="znak-test.html" class="link-item"><span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span><span class="icon">🧠</span></a>
+                <a href="voland-personazhy.html"><span>Персанажы</span><span class="icon">👥</span></a>
+                <a href="voland-fakty.html"><span>Факты</span><span class="icon">📖</span></a>
+                <a href="voland-kratka.html"><span>Кароткі змест</span><span class="icon">🎬</span></a>
+                <a href="voland-test.html"><span>Тэст</span><span class="icon">🧠</span></a>
             </div>
         </div>
     </div>
@@ -352,7 +357,6 @@
 
         function closeVoland() {
             document.getElementById('voland-modal').classList.remove('active');
-            // Сброс квеста при закрытии
             document.getElementById('quest-answer').value = '';
             document.getElementById('quest-result').innerHTML = '';
         }
@@ -366,18 +370,17 @@
             const answer = document.getElementById('quest-answer').value.trim().toLowerCase();
             const resultDiv = document.getElementById('quest-result');
             
-            // Правильный ответ: "тишину" (или "тишина")
             if (answer === 'тишину' || answer === 'тишина') {
                 resultDiv.style.color = '#2ecc71';
-                resultDiv.innerHTML = '🎉 Дакладна! Вы знайшлі пасхалку! "Аннушка ўжо купіла алей..."';
+                resultDiv.innerHTML = '🎉 Дакладна! "Аннушка ўжо купіла алей..."';
                 
-                // Можно добавить эффект конфетти
+                // Конфетти
                 for(let i=0; i<20; i++) {
                     createConfetti();
                 }
             } else {
                 resultDiv.style.color = '#e74c3c';
-                resultDiv.innerHTML = '❌ Няправільна. Воланд незадаволены... Паспрабуйце яшчэ раз.';
+                resultDiv.innerHTML = '❌ Няправільна. Воланд незадаволены...';
             }
         }
 
@@ -401,39 +404,22 @@
             setTimeout(() => el.remove(), 2000);
         }
 
-        // --- ЛОГИКА ЯЗЫКА ---
-        let currentLang = localStorage.getItem('siteLang') || 'be';
-        function updateMainText() {
-            document.querySelectorAll('[data-be]').forEach(el => {
-                el.innerHTML = el.getAttribute(`data-${currentLang}`);
-            });
-            document.querySelectorAll('.link-item').forEach(link => {
-                let baseUrl = link.getAttribute('href').split('?')[0];
-                link.setAttribute('href', `${baseUrl}?lang=${currentLang}`);
-            });
-        }
-        function toggleMainLanguage() {
-            currentLang = currentLang === 'be' ? 'ru' : 'be';
-            localStorage.setItem('siteLang', currentLang);
-            updateMainText();
-        }
-
-        // --- ЛОГИКА ТЕМЫ ---
+        // --- ТЕМА И ЯЗЫК ---
         let currentTheme = localStorage.getItem('siteTheme') || 'dark';
-        const themeIcon = document.getElementById('theme-icon');
         function applyTheme() {
-            if (currentTheme === 'light') {
-                document.body.classList.add('light-theme');
-                themeIcon.innerText = '☀️';
-            } else {
-                document.body.classList.remove('light-theme');
-                themeIcon.innerText = '🌙';
-            }
+            if (currentTheme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+            document.getElementById('theme-icon').innerText = currentTheme === 'light' ? '☀️' : '🌙';
         }
         function toggleTheme() {
             currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
             localStorage.setItem('siteTheme', currentTheme);
             applyTheme();
+        }
+
+        function toggleMainLanguage() {
+            // Временная заглушка для языка (если понадобится, допишем перевод карточек)
+            alert("Переклад будзе дададзены пазней!");
         }
 
         // --- ЧАСТИЦЫ И 3D НАКЛОН ---
@@ -478,7 +464,6 @@
             requestAnimationFrame(animateParticles);
         }
 
-        // Инициализация наведения
         const cards = document.querySelectorAll('.menu-card');
         document.addEventListener('DOMContentLoaded', () => {
             cards.forEach(card => {
@@ -507,22 +492,7 @@
             });
         });
 
-        // Переход по ссылкам
-        document.addEventListener('DOMContentLoaded', () => {
-            const links = document.querySelectorAll('a'); 
-            links.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    let href = this.getAttribute('href');
-                    if (href && !href.startsWith('#') && !href.startsWith('javascript')) {
-                        e.preventDefault();
-                        window.location.href = `loading.html?to=${encodeURIComponent(href)}`;
-                    }
-                });
-            });
-        });
-
         window.onload = function() {
-            updateMainText();
             applyTheme();
             initParticles();
             animateParticles();
