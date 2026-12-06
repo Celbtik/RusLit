@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тайны и факты — Мастер и Маргарита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090304;
+            --crimson: #e61919;
+            --gold: #f5c542;
+            --text: #f7f3eb;
+            --text-soft: #d4cbc0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at 50% 10%, #24060a 0%, #090304 80%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 5.5rem 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .top-nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 16px 24px; display: flex; justify-content: space-between;
+            z-index: 50; pointer-events: none;
+        }
+        .nav-btn {
+            pointer-events: auto; text-decoration: none;
+            color: var(--gold); font-family: 'Cinzel', serif;
+            font-size: 0.85rem; font-weight: 700; padding: 10px 20px;
+            background: rgba(20, 6, 8, 0.88);
+            border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 30px;
+            backdrop-filter: blur(8px); transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: var(--crimson); color: #fff; border-color: var(--crimson);
+            box-shadow: 0 0 22px rgba(230, 25, 25, 0.6);
+        }
+
+        header {
+            text-align: center; max-width: 780px; margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease;
+        }
+        .tag {
+            font-family: 'Cinzel', serif; color: var(--crimson);
+            letter-spacing: 0.25em; font-size: 0.85rem; text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+        h1 {
+            font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--gold); text-shadow: 0 0 25px rgba(245, 197, 66, 0.35);
+            margin-bottom: 0.8rem;
+        }
+        .lead {
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.35rem; color: var(--text-soft);
+        }
+
+        .container {
+            width: 100%; max-width: 960px;
+            display: flex; flex-direction: column; gap: 3rem;
+        }
+
+        /* Интерактивные карточки-перевёртыши */
+        .cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; perspective: 1000px;
+        }
+
+        .flip-card {
+            height: 270px; cursor: pointer; position: relative;
+        }
+        .flip-inner {
+            width: 100%; height: 100%; position: relative;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+        .flip-front, .flip-back {
+            position: absolute; inset: 0; backface-visibility: hidden;
+            border-radius: 8px; padding: 2rem 1.6rem;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center;
+            border: 1px solid rgba(230, 25, 25, 0.5);
+        }
+        .flip-front {
+            background: linear-gradient(155deg, rgba(38, 10, 14, 0.94), rgba(16, 4, 6, 0.98));
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+        }
+        .flip-front .icon { font-size: 2.6rem; margin-bottom: 1rem; }
+        .flip-front h3 {
+            font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 0.6rem;
+        }
+        .flip-front span {
+            font-size: 0.8rem; color: var(--crimson); letter-spacing: 0.12em; text-transform: uppercase;
+        }
+
+        .flip-back {
+            background: linear-gradient(155deg, rgba(50, 14, 10, 0.96), rgba(20, 5, 5, 0.98));
+            border-color: var(--gold);
+            transform: rotateY(180deg);
+        }
+        .flip-back p {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.55; color: var(--text);
+        }
+
+        /* Хронология создания романа */
+        .timeline-box {
+            background: linear-gradient(155deg, rgba(32, 8, 12, 0.92), rgba(14, 3, 5, 0.96));
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            border-radius: 8px; padding: 2.5rem 2.2rem;
+        }
+        .timeline-box h2 {
+            font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.6rem;
+            margin-bottom: 1.8rem; text-align: center;
+        }
+        .timeline {
+            border-left: 2px solid var(--crimson); padding-left: 1.8rem;
+            display: flex; flex-direction: column; gap: 1.8rem;
+        }
+        .t-item { position: relative; }
+        .t-item::before {
+            content: '✦'; position: absolute; left: -2.35rem; top: 0;
+            color: var(--gold); background: var(--bg); padding: 2px 0;
+        }
+        .t-year {
+            font-family: 'Cinzel', serif; color: var(--gold); font-weight: 700; font-size: 1.05rem;
+        }
+        .t-item p {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; line-height: 1.55;
+            color: var(--text-soft); margin-top: 0.3rem;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-btn">← К Мессиру</a>
+        <a href="quest.html" class="nav-btn">🕯️ В квест</a>
+    </nav>
+
+    <header>
+        <div class="tag">✦ Архив Воланда ✦</div>
+        <h1>Тайны «Закатного романа»</h1>
+        <p class="lead">Нажмите на любую карту, чтобы открыть скрытую историю создания шедевра</p>
+    </header>
+
+    <main class="container">
+        <section class="cards-grid">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div class="icon">👁️</div>
+                        <h3>Имя «Воланд»</h3>
+                        <span>Нажмите, чтобы перевернуть</span>
+                    </div>
+                    <div class="flip-back">
+                        <p>В немецкой поэме Гёте «Фауст» Мефистофель один раз называет себя «Юнкер Воланд» (нем. Faland — обманщик, дьявол). Булгаков специально убрал это имя из оперных либретто, сохранив его для своего главного героя.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div class="icon">🔥</div>
+                        <h3>Первая сожжённая редакция</h3>
+                        <span>Нажмите, чтобы перевернуть</span>
+                    </div>
+                    <div class="flip-back">
+                        <p>В 1930 году, после запрета пьесы «Кабала святош», отчаявшийся Булгаков собственноручно бросил в печь первые черновики романа о дьяволе — точно так же, как это сделал Мастер.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div class="icon">🐈‍⬛</div>
+                        <h3>Прототип Бегемота</h3>
+                        <span>Нажмите, чтобы перевернуть</span>
+                    </div>
+                    <div class="flip-back">
+                        <p>Прообразом обаятельного кота-оборотня стал огромный домашний кот Булгаковых по кличке Флюшка, а имя «Бегемот» писатель взял из старинной демонологической книги о морском чудовище чревоугодия.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div class="icon">🏛️</div>
+                        <h3>Нехорошая квартира № 50</h3>
+                        <span>Нажмите, чтобы перевернуть</span>
+                    </div>
+                    <div class="flip-back">
+                        <p>Реальный адрес в Москве — Большая Садовая, 10. В 1920-х годах сам Михаил Булгаков жил в этом доме в коммунальной квартире № 50, откуда и списал всех колоритных соседей.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline-box">
+            <h2>Хронология создания романа</h2>
+            <div class="timeline">
+                <div class="t-item">
+                    <div class="t-year">1928–1929 годы</div>
+                    <p>Замысел «романа о дьяволе» с рабочими названиями «Чёрный маг», «Копыто инженера» и «Жонглёр с копытом». В первых версиях ещё не было ни Мастера, ни Маргариты.</p>
+                </div>
+                <div class="t-item">
+                    <div class="t-year">1932–1936 годы</div>
+                    <p>Восстановление романа по памяти после сожжения. В сюжете появляются Мастер и его возлюбленная Маргарита, прототипом которой стала третья жена писателя Елена Сергеевна.</p>
+                </div>
+                <div class="t-item">
+                    <div class="t-year">13 февраля 1940 года</div>
+                    <p>Буквально за месяц до смерти тяжелобольной Булгаков диктует жене последние правки. Последней фразой в рукописи становятся слова Маргариты: «Так это, стало быть, литераторы за гробом идут?»</p>
+                </div>
+                <div class="t-item">
+                    <div class="t-year">1966–1967 годы</div>
+                    <p>Спустя 26 лет после смерти автора роман впервые публикуется в журнале «Москва» (с цензурными сокращениями) и мгновенно становится мировой сенсацией.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+3. Новая страница master-kratka.html
+Страница с кратким содержанием и композицией романа.
+
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Рукописи не горят · Сюжет — Мастер и Маргарита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090304;
+            --crimson: #e61919;
+            --gold: #f5c542;
+            --text: #f7f3eb;
+            --text-soft: #d4cbc0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at 50% 15%, #260708 0%, #090304 80%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 5.5rem 1.5rem 4rem;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .top-nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 16px 24px; display: flex; justify-content: space-between;
+            z-index: 50; pointer-events: none;
+        }
+        .nav-btn {
+            pointer-events: auto; text-decoration: none;
+            color: var(--gold); font-family: 'Cinzel', serif;
+            font-size: 0.85rem; font-weight: 700; padding: 10px 20px;
+            background: rgba(20, 6, 8, 0.88);
+            border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 30px;
+            backdrop-filter: blur(8px); transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: var(--crimson); color: #fff; border-color: var(--crimson);
+            box-shadow: 0 0 22px rgba(230, 25, 25, 0.6);
+        }
+        header { text-align: center; max-width: 780px; margin-bottom: 2.5rem; }
+        h1 {
+            font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--gold); text-shadow: 0 0 25px rgba(255, 140, 0, 0.45);
+            margin-bottom: 0.6rem;
+        }
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.35rem; color: var(--text-soft);
+        }
+        .container {
+            width: 100%; max-width: 860px;
+            display: flex; flex-direction: column; gap: 1.8rem;
+        }
+        .world-card {
+            background: linear-gradient(155deg, rgba(36, 9, 13, 0.94), rgba(14, 3, 5, 0.97));
+            border: 1px solid rgba(230, 25, 25, 0.5);
+            border-left: 4px solid var(--gold);
+            border-radius: 8px; padding: 2rem 2.2rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85);
+        }
+        .world-tag {
+            font-family: 'Cinzel', serif; color: var(--crimson);
+            font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .world-card h2 {
+            font-family: 'Cinzel', serif; color: var(--gold);
+            font-size: 1.5rem; margin-bottom: 0.9rem;
+        }
+        .world-card p {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+            line-height: 1.6; color: var(--text-soft);
+        }
+        .cta-panel {
+            text-align: center; padding: 2.2rem;
+            background: linear-gradient(135deg, rgba(230, 25, 25, 0.16), rgba(245, 197, 66, 0.1));
+            border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 8px;
+        }
+        .cta-panel h3 {
+            font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 0.8rem;
+        }
+        .cta-btn {
+            display: inline-block; margin-top: 0.6rem; padding: 1rem 2.4rem;
+            background: var(--crimson); color: #fff; text-decoration: none;
+            font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.15em;
+            border-radius: 4px; box-shadow: 0 0 25px rgba(230, 25, 25, 0.5);
+            transition: 0.3s;
+        }
+        .cta-btn:hover { background: var(--gold); color: #090304; box-shadow: 0 0 35px rgba(245, 197, 66, 0.8); }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-btn">← К Мессиру</a>
+        <a href="test.html" class="nav-btn">🎭 Тест свиты</a>
+    </nav>
+
+    <header>
+        <h1>Три мира романа</h1>
+        <p class="subtitle">«Рукописи не горят» — композиция и главный смысл произведения</p>
+    </header>
+
+    <main class="container">
+        <article class="world-card">
+            <div class="world-tag">Мир I · Реальность</div>
+            <h2>Москва 1930-х годов</h2>
+            <p>Сатирический мир бюрократов, квартирного вопроса и литературного лицемерия МАССОЛИТа. Именно сюда прибывает Воланд со своей свитой, чтобы проверить, изменились ли москвичи внутренне, и устроить знаменитый сеанс чёрной магии в театре Варьете.</p>
+        </article>
+
+        <article class="world-card">
+            <div class="world-tag">Мир II · Вечность</div>
+            <h2>Древний Ершалаим</h2>
+            <p>Роман внутри романа, написанный Мастером. История прокуратора Иудеи Понтия Пилата и бродячего философа Иешуа Га-Ноцри поднимает главные вопросы о совести, милосердии и трусости, которую Пилат называет самым тяжким пороком.</p>
+        </article>
+
+        <article class="world-card">
+            <div class="world-tag">Мир III · Мистика</div>
+            <h2>Потусторонний мир Воланда</h2>
+            <p>Пространство высшей справедливости, где каждый получает по своей вере. Здесь Маргарита становится королевой Великого бала у Сатаны ради спасения возлюбленного, а сам Мессир возвращает Мастеру сожжённую рукопись и дарует вечный покой.</p>
+        </article>
+
+        <section class="cta-panel">
+            <h3>Проживите эту историю сами</h3>
+            <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--text-soft); margin-bottom: 1rem;">
+                Пройдите путь от Патриарших прудов до Великого бала и проверьте, выдержит ли ваш рассудок встречу с Мессиром.
+            </p>
+            <a href="quest.html" class="cta-btn">🕯️ Начать квест</a>
+        </section>
+    </main>
+</body>
+</html>
