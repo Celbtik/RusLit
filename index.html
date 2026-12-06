@@ -1,85 +1,532 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="be">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Воланд · Мастер и Маргарита</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Беларуская літаратура - Галоўнае меню</title>
+    <style>
+        :root {
+            --bg-base: #0f171e;
+            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 50%),
+                           radial-gradient(circle at 85% 30%, rgba(15, 118, 110, 0.15), transparent 50%);
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ecf0f1;
+            --text-muted: #94a3b8;
+            --submenu-bg: rgba(255, 255, 255, 0.03);
+            --submenu-hover: rgba(255, 255, 255, 0.1);
+            --glass-blur: blur(16px);
+        }
+
+        body.light-theme {
+            --bg-base: #e2e8f0;
+            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(167, 139, 250, 0.2), transparent 50%),
+                           radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.2), transparent 50%);
+            --card-bg: rgba(255, 255, 255, 0.5);
+            --card-border: rgba(255, 255, 255, 0.6);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --submenu-bg: rgba(0, 0, 0, 0.03);
+            --submenu-hover: rgba(0, 0, 0, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-base);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            padding-top: 100px;
+            overflow-x: hidden;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        #particle-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+        }
+
+        /* --- СЕКРЕТНАЯ КНОПКА --- */
+        .secret-trigger {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            width: 40px; height: 40px;
+            background: radial-gradient(circle, #9b59b6, #4c1d95);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(155, 89, 182, 0.6);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+            animation: pulseSecret 2s infinite;
+        }
+        .secret-trigger:hover {
+            transform: scale(1.2) rotate(90deg);
+            box-shadow: 0 0 30px rgba(155, 89, 182, 0.9);
+        }
+        @keyframes pulseSecret {
+            0% { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(155, 89, 182, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0); }
+        }
+
+        /* --- МОДАЛЬНОЕ ОКНО (ВОЛАНД) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 7, 10, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-top: 4px solid #9b59b6;
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 2em;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-modal:hover { color: #e74c3c; }
+
+        /* Стили для Воланда */
+        .voland-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .voland-header h2 {
+            color: #c084fc;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+        }
+        .voland-quote {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Мини-квест */
+        .quest-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .quest-box h3 {
+            color: #f1c40f;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .quest-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .quest-input input {
+            flex: 1;
+            padding: 12px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 1em;
+            outline: none;
+        }
+        .quest-input button {
+            padding: 12px 20px;
+            background: #9b59b6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .quest-input button:hover { background: #c084fc; }
+
+        /* Стили для остального (главное меню) */
+        .header {
+            width: 100%; max-width: 1000px; display: flex; justify-content: flex-end; gap: 15px;
+            position: absolute; top: 20px; right: 20px; z-index: 10;
+        }
+        .btn-control {
+            padding: 10px 20px; background: var(--card-bg); color: var(--text-main);
+            border: 1px solid var(--card-border); border-radius: 30px; font-weight: bold;
+            font-size: 0.95em; cursor: pointer; backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur); transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-control:hover { transform: scale(1.05); background: var(--submenu-hover); }
+
+        h1 { color: var(--text-main); font-size: 3.5em; font-weight: 900; margin-bottom: 5px; text-align: center; text-transform: uppercase; letter-spacing: 2px;
+            background: linear-gradient(90deg, #9b59b6, #e74c3c, #f1c40f, #9b59b6); background-size: 300% 100%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientText 4s linear infinite; }
+        @keyframes gradientText { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+        .subtitle { color: var(--text-muted); font-size: 1.2em; margin-bottom: 50px; text-align: center; font-family: 'Courier New', monospace; letter-spacing: 3px; }
+
+        .menu-container {
+            display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+            align-items: flex-start; max-width: 1200px; perspective: 1000px;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 1; width: 100%;
+        }
+
+        .menu-card {
+            background: var(--card-bg); border-radius: 24px; padding: 35px 30px; width: 340px;
+            border: 1px solid var(--card-border); display: flex; flex-direction: column;
+            backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            transition: transform 0.15s ease-out, box-shadow 0.4s ease, width 0.6s, margin 0.6s;
+            position: relative; overflow: hidden; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d; cursor: pointer;
+        }
+        .menu-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.15) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 0;
+        }
+        .menu-card:hover::before { opacity: 1; }
+        .menu-card.zamak { border-top: 4px solid #9b59b6; }
+        .menu-card.znak { border-top: 4px solid #e74c3c; }
+        .menu-card.zamak::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(192, 132, 252, 0.3), transparent 60%); }
+        .menu-card.znak::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(248, 113, 113, 0.3), transparent 60%); }
+
+        .menu-card h2 { margin-bottom: 10px; font-size: 1.8em; text-align: center; transition: all 0.3s ease; z-index: 1; transform: translateZ(20px); }
+        .menu-card.zamak h2 { color: #9b59b6; }
+        .menu-card.znak h2 { color: #e74c3c; }
+        .menu-card:hover h2 { font-weight: 900; color: var(--text-main); text-shadow: 0 0 15px currentColor; }
+
+        .menu-card p.desc { font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 20px; transition: font-weight 0.3s; z-index: 1; transform: translateZ(10px); }
+        .hint { text-align: center; font-size: 0.85em; color: var(--text-muted); margin-top: 10px; z-index: 1; }
+
+        .submenu { max-height: 0; opacity: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; transition: max-height 0.5s, opacity 0.4s; z-index: 1; transform: translateZ(30px); width: 100%; }
+        .menu-card:hover .submenu, .menu-card:focus-within .submenu, .menu-card.active-mobile .submenu { max-height: 400px; opacity: 1; margin-top: 15px; }
+
+        .submenu a {
+            text-decoration: none; color: var(--text-main); background: var(--submenu-bg);
+            padding: 14px 18px; border-radius: 12px; font-size: 0.95em; font-weight: 500;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 3px solid transparent; opacity: 0; transform: translateY(-10px);
+            transition: background 0.2s, font-weight 0.2s, transform 0.2s;
+        }
+        .menu-card:hover .submenu a, .menu-card:focus-within .submenu a, .menu-card.active-mobile .submenu a {
+            opacity: 1; transform: translateY(0); transition-delay: 0.1s;
+        }
+        .submenu a:hover { background: var(--submenu-hover); font-weight: 800; transform: scale(1.03) translateX(5px) !important; }
+        .zamak .submenu a:hover { border-left-color: #9b59b6; }
+        .znak .submenu a:hover { border-left-color: #e74c3c; }
+        
+        @media (max-width: 768px) {
+            .menu-card:hover .submenu { max-height: 0; opacity: 0; margin-top: 0; }
+            .menu-card.active-mobile .submenu { max-height: 400px; opacity: 1; margin-top: 15px; }
+            .menu-card:hover { transform: none !important; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Факел за мышкой -->
-  <div class="cursor-light" id="cursorLight"></div>
+    <canvas id="particle-canvas"></canvas>
 
-  <!-- КРОВАВАЯ ВСПЫШКА -->
-  <div class="blood-flash"></div>
+    <!-- СЕКРЕТНАЯ КНОПКА -->
+    <div class="secret-trigger" onclick="openVoland()" title="???"></div>
 
-  <!-- ФОН -->
-  <div class="bg">
-    <div class="moon"></div>
-    <div class="blood-fog"></div>
-    <div class="grain"></div> <!-- Шум пленки -->
-    <div class="vignette"></div>
-  </div>
+    <!-- МОДАЛЬНОЕ ОКНО С ВОЛАНДОМ -->
+    <div class="modal-overlay" id="voland-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeVoland()">&times;</span>
+            <div class="voland-header">
+                <h2>Воланд</h2>
+                <div class="voland-quote" id="voland-quote">"Рукописи не горят..."</div>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <button class="btn-control" onclick="nextQuote()" style="margin: 0 auto;">Наступная цытата</button>
+            </div>
 
-  <!-- ПАСХАЛКА: БЕГЕМОТ -->
-  <div class="easter-egg" id="easterEgg">🐈‍⬛</div>
+            <div class="quest-box">
+                <h3>🔍 Мини-квест: "Таямніца Майстра"</h3>
+                <p style="font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 10px;">
+                    Каб атрымаць пасхалку, адгадайце загадку Воланда:<br>
+                    "Што можна разбіць, не дакранаючыся да яго?"
+                </p>
+                <div class="quest-input">
+                    <input type="text" id="quest-answer" placeholder="Ваш адказ...">
+                    <button onclick="checkQuest()">Праверыць</button>
+                </div>
+                <div id="quest-result" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+            </div>
+        </div>
+    </div>
 
-  <!-- ЧАСТИЦЫ -->
-  <div class="particles" id="particles"></div>
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <div class="header">
+        <button class="btn-control" onclick="toggleTheme()">
+            <span id="theme-icon">🌙</span> <span data-be="Тэма" data-ru="Тема">Тэма</span>
+        </button>
+        <button class="btn-control" onclick="toggleMainLanguage()">RU / BY</button>
+    </div>
 
-  <!-- ГЛАВНЫЙ ЭКРАН -->
-  <main class="stage" id="mainStage">
-    <h1 class="title" id="mainTitle">Воланд</h1>
-    <p class="subtitle">— часть той силы, что вечно хочет зла и вечно совершает благо —</p>
-
-    <section class="quote-box">
-      <span class="quote-mark">«</span>
-      <blockquote>
-        Что бы делало твоё добро, если бы не существовало зла,
-        и как бы выглядела земля, если бы с неё исчезли тени?
-      </blockquote>
-      <span class="quote-mark closing">»</span>
-      <div class="quote-ornament" id="starOrnament">✦</div>
-    </section>
-
-    <button class="start-btn magnetic" id="startBtn">
-      <span class="btn-text">Начать изучение</span>
-    </button>
-  </main>
-
-  <!-- БЛУЖДАЮЩИЕ БЛОКИ -->
-  <div class="floating-blocks" id="floatingBlocks">
+    <h1 id="main-title" data-be="Беларуская літаратура" data-ru="Белорусская литература">Беларуская літаратура</h1>
+    <p class="subtitle" id="main-subtitle" data-be="Выберы твор для вывучэння" data-ru="Выбери произведение для изучения">Выберы твор для вывучэння</p>
     
-    <div class="float-card corner-tl">
-      <h3>Михаил Булгаков</h3>
-      <p>Над романом писатель работал вплоть до своей смерти в 1940 году. Произведение было опубликовано только спустя 26 лет.</p>
+    <div class="menu-container" id="menu-container">
+        <div class="menu-card zamak" id="card-zamak" data-hover-color="155, 89, 182">
+            <h2 data-be="Замак Альшанскі" data-ru="Замок Ольшанский">Замак Альшанскі</h2>
+            <p class="desc" data-be="Твор Уладзіміра Караткевіча" data-ru="Произведение Владимира Короткевича">Твор Уладзіміра Караткевіча</p>
+            <div class="hint" data-be="Навядзі, каб адкрыць" data-ru="Наведи, чтобы открыть">Навядзі, каб адкрыць</div>
+            <div class="submenu">
+                <a href="zamak-personazhy.html" class="link-item"><span data-be="Персанажы" data-ru="Персонажи">Персанажы</span><span class="icon">👥</span></a>
+                <a href="zamak-fakty.html" class="link-item"><span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span><span class="icon">📖</span></a>
+                <a href="zamak-kratka.html" class="link-item"><span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span><span class="icon">🎬</span></a>
+                <a href="zamak-test.html" class="link-item"><span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span><span class="icon">🧠</span></a>
+            </div>
+        </div>
+
+        <div class="menu-card znak" id="card-znak" data-hover-color="231, 76, 60">
+            <h2 data-be="Знак Бяды" data-ru="Знак Беды">Знак Бяды</h2>
+            <p class="desc" data-be="Твор Васіля Быкава" data-ru="Произведение Василя Быкова">Твор Васіля Быкава</p>
+            <div class="hint" data-be="Навядзі, каб адкрыць" data-ru="Наведи, чтобы открыть">Навядзі, каб адкрыць</div>
+            <div class="submenu">
+                <a href="znak-personazhy.html" class="link-item"><span data-be="Персанажы" data-ru="Персонажи">Персанажы</span><span class="icon">👥</span></a>
+                <a href="znak-fakty.html" class="link-item"><span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span><span class="icon">📖</span></a>
+                <a href="znak-kratka.html" class="link-item"><span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span><span class="icon">🎬</span></a>
+                <a href="znak-test.html" class="link-item"><span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span><span class="icon">🧠</span></a>
+            </div>
+        </div>
     </div>
 
-    <div class="float-card corner-tr">
-      <h3>Имя «Воланд»</h3>
-      <p>Взято из поэмы Гёте «Фауст», где оно принадлежит дьяволу. Булгаков выбрал его, чтобы подчеркнуть связь с Мефистофелем.</p>
-    </div>
+    <script>
+        // --- ЛОГИКА ВОЛАНДА ---
+        const volandQuotes = [
+            '"Рукописи не горят..."',
+            '"Никогда и ничего не просите! Никогда и ничего, и в особенности у тех, кто сильнее вас."',
+            '"Кирпич ни с того ни с сего никому и никогда на голову не свалится."',
+            '"Вторая свежесть — вот что вздор! Свежесть бывает только одна — первая..."'
+        ];
+        let currentQuoteIndex = 0;
 
-    <div class="float-card corner-bl">
-      <h3>Кто вы из свиты?</h3>
-      <p>Пройдите тест и узнайте, кто вы: Коровьев, Бегемот или сам Мессир?</p>
-      <button class="ghost-btn magnetic">Пройти тест</button>
-    </div>
+        function openVoland() {
+            document.getElementById('voland-modal').classList.add('active');
+        }
 
-    <!-- Особенная карточка с эффектом огня -->
-    <div class="float-card corner-br card-fire">
-      <div class="fire-border"></div>
-      <h3>Цитата</h3>
-      <p>«Рукописи не горят» — одна из самых известных фраз, которую Воланд произносит Мастеру.</p>
-      <div class="ash-particles"></div>
-    </div>
+        function closeVoland() {
+            document.getElementById('voland-modal').classList.remove('active');
+            // Сброс квеста при закрытии
+            document.getElementById('quest-answer').value = '';
+            document.getElementById('quest-result').innerHTML = '';
+        }
 
-  </div>
+        function nextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % volandQuotes.length;
+            document.getElementById('voland-quote').innerText = volandQuotes[currentQuoteIndex];
+        }
 
-  <script src="script.js"></script>
+        function checkQuest() {
+            const answer = document.getElementById('quest-answer').value.trim().toLowerCase();
+            const resultDiv = document.getElementById('quest-result');
+            
+            // Правильный ответ: "тишину" (или "тишина")
+            if (answer === 'тишину' || answer === 'тишина') {
+                resultDiv.style.color = '#2ecc71';
+                resultDiv.innerHTML = '🎉 Дакладна! Вы знайшлі пасхалку! "Аннушка ўжо купіла алей..."';
+                
+                // Можно добавить эффект конфетти
+                for(let i=0; i<20; i++) {
+                    createConfetti();
+                }
+            } else {
+                resultDiv.style.color = '#e74c3c';
+                resultDiv.innerHTML = '❌ Няправільна. Воланд незадаволены... Паспрабуйце яшчэ раз.';
+            }
+        }
+
+        function createConfetti() {
+            const el = document.createElement('div');
+            el.innerText = '✨';
+            el.style.position = 'fixed';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = '-20px';
+            el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            el.style.zIndex = '2000';
+            el.style.pointerEvents = 'none';
+            el.style.transition = 'transform 2s linear, opacity 2s linear';
+            document.body.appendChild(el);
+            
+            setTimeout(() => {
+                el.style.transform = `translateY(${window.innerHeight + 50}px) rotate(${Math.random() * 360}deg)`;
+                el.style.opacity = '0';
+            }, 50);
+            
+            setTimeout(() => el.remove(), 2000);
+        }
+
+        // --- ЛОГИКА ЯЗЫКА ---
+        let currentLang = localStorage.getItem('siteLang') || 'be';
+        function updateMainText() {
+            document.querySelectorAll('[data-be]').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+            document.querySelectorAll('.link-item').forEach(link => {
+                let baseUrl = link.getAttribute('href').split('?')[0];
+                link.setAttribute('href', `${baseUrl}?lang=${currentLang}`);
+            });
+        }
+        function toggleMainLanguage() {
+            currentLang = currentLang === 'be' ? 'ru' : 'be';
+            localStorage.setItem('siteLang', currentLang);
+            updateMainText();
+        }
+
+        // --- ЛОГИКА ТЕМЫ ---
+        let currentTheme = localStorage.getItem('siteTheme') || 'dark';
+        const themeIcon = document.getElementById('theme-icon');
+        function applyTheme() {
+            if (currentTheme === 'light') {
+                document.body.classList.add('light-theme');
+                themeIcon.innerText = '☀️';
+            } else {
+                document.body.classList.remove('light-theme');
+                themeIcon.innerText = '🌙';
+            }
+        }
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('siteTheme', currentTheme);
+            applyTheme();
+        }
+
+        // --- ЧАСТИЦЫ И 3D НАКЛОН ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let globalHoverColor = null;
+
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.speedY = Math.random() * 0.8 - 0.4;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                let baseColor = document.body.classList.contains('light-theme') ? `155, 89, 182` : `192, 132, 252`;
+                if (globalHoverColor) baseColor = globalHoverColor;
+                ctx.fillStyle = `rgba(${baseColor}, ${this.opacity})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.floor((canvas.width * canvas.height) / 12000);
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Инициализация наведения
+        const cards = document.querySelectorAll('.menu-card');
+        document.addEventListener('DOMContentLoaded', () => {
+            cards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    if (window.innerWidth <= 768) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+                    globalHoverColor = null;
+                });
+
+                card.addEventListener('mouseenter', () => {
+                    globalHoverColor = card.getAttribute('data-hover-color');
+                });
+            });
+        });
+
+        // Переход по ссылкам
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('a'); 
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    let href = this.getAttribute('href');
+                    if (href && !href.startsWith('#') && !href.startsWith('javascript')) {
+                        e.preventDefault();
+                        window.location.href = `loading.html?to=${encodeURIComponent(href)}`;
+                    }
+                });
+            });
+        });
+
+        window.onload = function() {
+            updateMainText();
+            applyTheme();
+            initParticles();
+            animateParticles();
+        };
+    </script>
 </body>
 </html>
