@@ -33,48 +33,24 @@
             cursor: auto;
         }
 
-        /* Кнопка "Назад" (верхний левый угол) */
-        .back-btn {
+        /* Единая кнопка навигации/возврата в верхнем левом углу */
+        .top-nav-btn {
             position: fixed; top: 20px; left: 20px;
-            padding: 0.6rem 1.5rem;
-            background: rgba(16, 4, 6, 0.85);
-            border: 1px solid rgba(245, 197, 66, 0.35);
+            padding: 0.65rem 1.5rem;
+            background: rgba(16, 4, 6, 0.88);
+            border: 1px solid rgba(245, 197, 66, 0.4);
             color: var(--gold); border-radius: 30px;
-            font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.12em;
-            cursor: pointer; z-index: 50;
+            font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            cursor: pointer; z-index: 60;
+            backdrop-filter: blur(8px);
             transition: all 0.3s ease;
             text-decoration: none;
         }
-        .back-btn:hover {
+        .top-nav-btn:hover {
             background: var(--crimson); color: #fff; border-color: var(--crimson);
-            box-shadow: 0 0 20px var(--crimson-glow);
+            box-shadow: 0 0 22px var(--crimson-glow);
         }
-
-        /* Центральная кнопка в печати */
-        .center-return-btn {
-            position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 140px; height: 140px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(35, 8, 12, 0.9) 0%, rgba(12, 2, 4, 0.95) 100%);
-            border: 1px solid rgba(245, 197, 66, 0.5);
-            color: var(--gold);
-            font-family: 'Cinzel', serif;
-            font-size: 0.85rem; font-weight: 700;
-            letter-spacing: 0.12em; text-transform: uppercase;
-            cursor: pointer; pointer-events: auto;
-            box-shadow: 0 0 35px rgba(230, 25, 25, 0.35), inset 0 0 20px rgba(245, 197, 66, 0.15);
-            transition: all 0.35s ease;
-            z-index: 25;
-            display: none; /* Скрыта по умолчанию */
-        }
-        .center-return-btn:hover {
-            background: var(--crimson); color: #fff; border-color: var(--gold);
-            box-shadow: 0 0 50px rgba(230, 25, 25, 0.8), 0 0 80px rgba(245, 197, 66, 0.4);
-            transform: translate(-50%, -50%) scale(1.08);
-        }
-        body.satanic-mode .center-return-btn { display: block; }
 
         .cursor-light {
             position: fixed; top: 0; left: 0; width: 650px; height: 650px;
@@ -216,6 +192,23 @@
             box-shadow: 0 0 140px 50px rgba(255, 30, 30, 0.55);
         }
 
+        /* Декоративный магический круг позади центральной карточки */
+        .floating-blocks::before {
+            content: '';
+            position: fixed; top: 50%; left: 50%;
+            width: 470px; height: 470px;
+            transform: translate(-50%, -50%);
+            border: 1px dashed rgba(245, 197, 66, 0.25);
+            border-radius: 50%;
+            box-shadow: 0 0 80px rgba(230, 25, 25, 0.2), inset 0 0 60px rgba(245, 197, 66, 0.08);
+            animation: spinSeal 45s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes spinSeal {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
         /* --- ЛЕТАЮЩИЕ КАРТОЧКИ --- */
         .floating-blocks {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
@@ -225,8 +218,8 @@
 
         .float-card {
             position: absolute;
-            width: 340px; padding: 2rem 1.8rem;
-            background: linear-gradient(155deg, rgba(38, 10, 14, 0.92) 0%, rgba(16, 4, 6, 0.96) 100%);
+            width: 315px; padding: 1.45rem 1.4rem;
+            background: linear-gradient(155deg, rgba(38, 10, 14, 0.94) 0%, rgba(16, 4, 6, 0.97) 100%);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(230, 25, 25, 0.65);
             border-top: 2px solid var(--gold);
@@ -237,44 +230,47 @@
             transition: scale 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .float-card:active { cursor: grabbing; }
-        .corner-tl { top: 7%; left: 5%; animation-delay: 0s; }
-        .corner-tr { top: 7%; right: 5%; animation-delay: -3.5s; }
-        .corner-bl { bottom: 6%; left: 5%; animation-delay: -7s; }
-        .corner-br { bottom: 6%; right: 5%; animation-delay: -10.5s; }
-        .corner-center { 
+        
+        /* Разнесены ближе к углам, чтобы не накладываться на ноутбуках */
+        .corner-tl { top: 8%; left: 3.5%; animation-delay: 0s; }
+        .corner-tr { top: 8%; right: 3.5%; animation-delay: -3.5s; }
+        .corner-bl { bottom: 4%; left: 3.5%; animation-delay: -7s; }
+        .corner-br { bottom: 4%; right: 3.5%; animation-delay: -10.5s; }
+        .corner-center {
             top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 400px;
-            animation: none; /* Она не летает, а стоит в центре */
+            width: 380px; padding: 2rem 1.8rem;
+            text-align: center;
+            animation: none;
+            cursor: default;
             z-index: 30;
         }
-        
         @keyframes flyAround {
             0% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(18px, -14px) rotate(1deg); }
-            66% { transform: translate(-14px, 20px) rotate(-1deg); }
-            100% { transform: translate(20px, 10px) rotate(0.8deg); }
+            33% { transform: translate(12px, -10px) rotate(0.8deg); }
+            66% { transform: translate(-10px, 14px) rotate(-0.8deg); }
+            100% { transform: translate(14px, 8px) rotate(0.6deg); }
         }
         .float-card:hover {
             animation-play-state: paused; border-color: var(--gold);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 40px rgba(245, 197, 66, 0.45), inset 0 0 25px rgba(245, 197, 66, 0.15);
-            scale: 1.05; z-index: 40;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 40px rgba(245, 197, 66, 0.5), inset 0 0 25px rgba(245, 197, 66, 0.15);
+            scale: 1.04; z-index: 50;
         }
         .float-card h3 {
             font-family: 'Cinzel', serif; color: var(--gold);
-            font-size: 1.4rem; margin-bottom: 0.85rem;
+            font-size: 1.3rem; margin-bottom: 0.65rem;
             text-shadow: 0 0 15px rgba(245, 197, 66, 0.45);
         }
         .float-card p {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.22rem; line-height: 1.55; color: var(--text-soft);
+            font-size: 1.15rem; line-height: 1.48; color: var(--text-soft);
         }
 
         .ghost-btn {
             display: inline-block; text-align: center; text-decoration: none;
-            margin-top: 1.3rem; padding: 0.8rem 1.4rem; width: 100%;
+            margin-top: 1.1rem; padding: 0.72rem 1.2rem; width: 100%;
             background: linear-gradient(90deg, rgba(230, 25, 25, 0.22), rgba(245, 197, 66, 0.15));
             border: 1px solid var(--gold); color: var(--gold);
-            font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700;
+            font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700;
             letter-spacing: 0.12em; text-transform: uppercase;
             border-radius: 4px; cursor: pointer; transition: all 0.3s ease;
             box-shadow: 0 0 20px rgba(245, 197, 66, 0.25);
@@ -285,7 +281,7 @@
         }
 
         .card-fire {
-            background: linear-gradient(155deg, rgba(48, 16, 6, 0.94) 0%, rgba(20, 6, 2, 0.98) 100%);
+            background: linear-gradient(155deg, rgba(48, 16, 6, 0.95) 0%, rgba(20, 6, 2, 0.98) 100%);
             border-color: rgba(255, 140, 0, 0.75);
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 110, 0, 0.3);
         }
@@ -304,6 +300,23 @@
             100% { background-position: 300% 50%; }
         }
 
+        /* Стили для частиц-углей */
+        .ember-spark {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        body.satanic-mode .ember-spark {
+            animation: floatSpark var(--duration) ease-in-out infinite;
+        }
+        @keyframes floatSpark {
+            0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 0.9; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+        }
+
         .easter-egg {
             position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
             font-size: 9rem; z-index: 1000; pointer-events: none; opacity: 0;
@@ -311,34 +324,28 @@
         }
         .easter-egg.active { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1120px) {
             body { overflow-y: auto; cursor: auto; }
             .cursor-light { display: none; }
             .start-btn { cursor: pointer; }
             body.satanic-mode .stage { display: none; }
+            .floating-blocks::before { display: none; }
             .floating-blocks {
                 position: relative; width: 100%; height: auto;
                 display: flex; flex-direction: column; align-items: center;
-                gap: 1.5rem; padding: 4.5rem 1.2rem 3rem;
-                opacity: 1; pointer-events: auto;
+                gap: 1.5rem; padding: 5rem 1.2rem 3rem;
             }
             .float-card {
                 position: relative; top: auto; left: auto; right: auto; bottom: auto;
-                width: 100%; max-width: 400px; animation: none; cursor: default; scale: 1 !important;
+                width: 100%; max-width: 420px; animation: none; cursor: default; scale: 1 !important;
             }
-            .corner-center { transform: none; width: 100%; max-width: 400px; }
-            .center-return-btn {
-                position: relative; top: auto; left: auto;
-                transform: none; width: auto; height: auto;
-                border-radius: 6px; padding: 0.9rem 2rem; margin-bottom: 1rem;
-            }
-            .center-return-btn:hover { transform: scale(1.03); }
+            .corner-center { transform: none; width: 100%; max-width: 420px; }
         }
     </style>
 </head>
 <body>
 
-    <a href="index.html" class="back-btn">← На главную</a>
+    <button class="top-nav-btn" id="navBtn">← На главную</button>
 
     <div class="cursor-light" id="cursorLight"></div>
 
@@ -347,9 +354,6 @@
         <div class="moon"></div>
         <div class="vignette"></div>
     </div>
-
-    <!-- Кнопка в печати -->
-    <button class="center-return-btn" id="returnBtn">✦ Назад</button>
 
     <!-- Главный экран -->
     <main class="stage" id="stage">
@@ -372,7 +376,6 @@
     <!-- Летающие карточки -->
     <div class="floating-blocks" id="floatingBlocks">
         
-        <!-- НОВАЯ КАРТОЧКА: КВЕСТ -->
         <div class="float-card corner-center card-fire" style="border-top: 3px solid #ff4500;">
             <h3 style="font-size: 1.6rem; color: #ffa500;">🕯️ Хроники Мессира</h3>
             <p>Погрузитесь в интерактивную историю. От ваших решений зависит рассудок и судьба. Сможете ли вы дойти до Великого бала?</p>
@@ -417,7 +420,7 @@
         const bloodFog = document.querySelector('.blood-fog');
         const quoteBox = document.querySelector('.quote-box');
         const fireCard = document.querySelectorAll('.card-fire');
-        const returnBtn = document.getElementById('returnBtn');
+        const navBtn = document.getElementById('navBtn');
 
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
@@ -427,7 +430,7 @@
         window.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-            if (window.innerWidth > 900) {
+            if (window.innerWidth > 1120) {
                 const normX = (mouseX / window.innerWidth - 0.5) * 2;
                 const normY = (mouseY / window.innerHeight - 0.5) * 2;
                 if (moon) moon.style.transform = `translate(${-normX * 22}px, ${-normY * 22}px)`;
@@ -451,7 +454,7 @@
 
         magneticBtns.forEach(btn => {
             btn.addEventListener('mousemove', (e) => {
-                if (window.innerWidth <= 900) return;
+                if (window.innerWidth <= 1120) return;
                 const rect = btn.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;
@@ -483,13 +486,19 @@
         if (startBtn) {
             startBtn.addEventListener('click', () => {
                 document.body.classList.add('satanic-mode');
+                if (navBtn) navBtn.innerText = '✦ К Мессиру';
                 createParticles();
             });
         }
 
-        if (returnBtn) {
-            returnBtn.addEventListener('click', () => {
-                document.body.classList.remove('satanic-mode');
+        if (navBtn) {
+            navBtn.addEventListener('click', () => {
+                if (document.body.classList.contains('satanic-mode')) {
+                    document.body.classList.remove('satanic-mode');
+                    navBtn.innerText = '← На главную';
+                } else {
+                    window.location.href = 'index.html';
+                }
             });
         }
 
@@ -520,11 +529,11 @@
             }
         }
 
-        let topZIndex = 30;
+        let topZIndex = 35;
         cards.forEach(card => {
             let isDragging = false; let startX, startY, initialLeft, initialTop;
             card.addEventListener('mousedown', (e) => {
-                if (window.innerWidth <= 900 || e.target.closest('button, a')) return;
+                if (window.innerWidth <= 1120 || e.target.closest('button, a')) return;
                 if (card.classList.contains('corner-center')) return; // Центральную карточку не таскаем
                 
                 isDragging = true; topZIndex++; card.style.zIndex = topZIndex; card.style.animation = 'none';
