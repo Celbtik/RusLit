@@ -1,632 +1,747 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Воланд · Мастер и Маргарита</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Хроники Мессира: Интерактивный квест — Мастер и Маргарита</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #080102;
+            --bg: #070203;
             --crimson: #e61919;
-            --crimson-glow: rgba(230, 25, 25, 0.7);
             --gold: #f5c542;
-            --gold-glow: rgba(245, 197, 66, 0.6);
             --text: #f7f3eb;
-            --text-soft: #a39c94;
-            --glass: rgba(20, 5, 8, 0.75);
-            --metal: rgba(40, 40, 40, 0.9);
+            --text-soft: #d4cbc0;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: var(--bg);
+            background: radial-gradient(circle at 50% 15%, #2a060c 0%, #070203 85%);
             color: var(--text);
             font-family: 'Inter', sans-serif;
-            overflow: hidden;
-            cursor: none;
-            transition: background 1s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* Уменьшенные отступы, чтобы всё влезало на экран */
+            padding: 4.5rem 1.2rem 1.5rem !important;
+            overflow-x: hidden;
+            transition: background 1s ease, box-shadow 1s ease;
         }
 
-        .custom-cursor {
-            position: fixed; top: 0; left: 0;
-            width: 24px; height: 24px;
-            border: 2px solid var(--gold); border-radius: 50%;
-            pointer-events: none; transform: translate(-50%, -50%); z-index: 9999;
-            transition: width 0.2s, height 0.2s, border-color 0.2s, box-shadow 0.2s;
-            box-shadow: 0 0 10px var(--gold), inset 0 0 10px var(--crimson);
-            background: radial-gradient(circle, rgba(230,25,25,0.3) 0%, transparent 70%);
+        body.low-sanity::after {
+            content: ''; position: fixed; inset: 0;
+            box-shadow: inset 0 0 150px 50px rgba(180, 0, 0, 0.6);
+            pointer-events: none; z-index: 900;
+            animation: pulseDarkness 1.5s infinite alternate;
         }
-        .custom-cursor::before, .custom-cursor::after { content: ''; position: absolute; background: var(--gold); }
-        .custom-cursor::before { top: 50%; left: -5px; width: 34px; height: 1px; transform: translateY(-50%); }
-        .custom-cursor::after { left: 50%; top: -5px; height: 34px; width: 1px; transform: translateX(-50%); }
-        .custom-cursor.hovering {
-            width: 36px; height: 36px; border-color: var(--crimson);
-            box-shadow: 0 0 20px var(--crimson), inset 0 0 15px var(--gold);
+        @keyframes pulseDarkness {
+            0% { opacity: 0.4; }
+            100% { opacity: 0.9; }
         }
 
-        .top-nav-btn {
-            position: fixed; top: 20px; right: 20px; padding: 10px 24px;
-            background: var(--metal); border: 1px solid var(--gold); color: var(--gold); 
-            font-family: 'Roboto Mono', monospace; font-size: 0.85rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2px; cursor: none; z-index: 60;
-            transition: all 0.3s ease; text-decoration: none;
-            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-            box-shadow: 0 0 15px rgba(0,0,0,0.8), inset 0 0 10px rgba(245, 197, 66, 0.1);
-        }
-        .top-nav-btn:hover {
-            background: var(--crimson); color: #fff; border-color: var(--crimson);
-            box-shadow: 0 0 25px var(--crimson-glow);
-        }
+        /* === СТИЛИ ДЛЯ ТРЕХ ЭПОХ === */
+        body.era-1930 .scene-card { border-radius: 6px; border-top: 3px solid #f5c542; border-bottom: 2px solid #e61919; background-image: radial-gradient(circle at top right, rgba(230, 25, 25, 0.15), transparent 60%); }
+        body.era-1930 .scene-card::before { content: '✦ 1930 ✦'; position: absolute; top: 14px; right: 18px; font-family: 'Cinzel', serif; font-size: 0.75rem; color: rgba(245, 197, 66, 0.25); letter-spacing: 0.2em; }
 
-        .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+        body.era-yershalaim { --crimson: #d97706; --gold: #fcd34d; background: radial-gradient(circle at 50% 15%, #3b1c08 0%, #0d0602 85%) !important; }
+        body.era-yershalaim .scene-card { border-radius: 2px; border: 1px solid rgba(252, 211, 77, 0.45); border-left: 6px double #fcd34d; border-right: 6px double #fcd34d; background: linear-gradient(160deg, rgba(58, 28, 10, 0.95), rgba(22, 10, 4, 0.98)) !important; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 50px rgba(217, 119, 6, 0.3) !important; }
+        body.era-yershalaim .scene-card::before { content: '☀ I ВЕК · ЕРШАЛАИМ ☀'; position: absolute; top: 14px; right: 18px; font-family: 'Cinzel', serif; font-size: 0.75rem; color: rgba(252, 211, 77, 0.35); letter-spacing: 0.18em; }
+        body.era-yershalaim .story-text { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.02em; color: #fef3c7 !important; }
 
-        .moon {
-            position: absolute; top: 8%; right: 12%; width: 220px; height: 220px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #ff6666, #b30000 40%, #3d0000 80%, #000 100%);
-            box-shadow: 0 0 100px 30px rgba(230, 25, 25, 0.4), inset 0 0 40px #000;
-            animation: pulseSun 4s infinite alternate;
-        }
-        @keyframes pulseSun {
-            0% { transform: scale(1); box-shadow: 0 0 80px 20px rgba(230, 25, 25, 0.3); }
-            100% { transform: scale(1.05); box-shadow: 0 0 150px 50px rgba(230, 25, 25, 0.6); }
-        }
+        body.era-modern { --crimson: #06b6d4; --gold: #a855f7; background: radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important; background-image: linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px), radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important; background-size: 40px 40px, 40px 40px, 100% 100% !important; }
+        body.era-modern .scene-card { border-radius: 16px; border: 1px solid rgba(6, 182, 212, 0.65); border-top: 3px solid #06b6d4; border-bottom: 3px solid #a855f7; background: linear-gradient(155deg, rgba(13, 22, 46, 0.92), rgba(4, 7, 18, 0.97)) !important; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 45px rgba(6, 182, 212, 0.25), inset 0 0 25px rgba(168, 85, 247, 0.15) !important; }
+        body.era-modern .scene-card::before { content: '💠 SYS // 2026.MSK'; position: absolute; top: 14px; right: 18px; font-family: 'Inter', monospace; font-size: 0.72rem; font-weight: 600; color: rgba(6, 182, 212, 0.55); letter-spacing: 0.15em; }
+        body.era-modern .choice-btn { border-radius: 8px; border-color: rgba(6, 182, 212, 0.35); }
+        body.era-modern .choice-btn:hover { background: rgba(6, 182, 212, 0.18); border-color: #a855f7; box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); }
 
-        .bg-grid {
-            position: absolute; inset: 0;
-            background-image: 
-                linear-gradient(rgba(245, 197, 66, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(245, 197, 66, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px; perspective: 500px;
-            transform: rotateX(20deg) scale(1.5); transform-origin: top;
-        }
+        /* Остальные стили */
+        #magic-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-        .blood-fog {
-            position: absolute; inset: -20%;
-            background: radial-gradient(ellipse at 25% 60%, rgba(160, 15, 25, 0.5), transparent 60%),
-                        radial-gradient(ellipse at 75% 30%, rgba(220, 30, 30, 0.3), transparent 60%);
-            filter: blur(45px); animation: fogDrift 12s ease-in-out infinite alternate;
-        }
-        @keyframes fogDrift {
-            0% { transform: scale(1) translate(0, 0); }
-            100% { transform: scale(1.08) translate(-2%, 2%); }
-        }
+        .top-nav { position: fixed; top: 0; left: 0; width: 100%; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; z-index: 60; background: linear-gradient(180deg, rgba(7, 2, 3, 0.9) 0%, transparent 100%); }
+        .nav-group { display: flex; align-items: center; gap: 10px; }
+        .nav-btn { text-decoration: none; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; padding: 9px 16px; background: rgba(24, 6, 9, 0.88); border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 30px; backdrop-filter: blur(8px); cursor: pointer; transition: 0.25s ease; }
+        .nav-btn:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); box-shadow: 0 0 20px rgba(230, 25, 25, 0.6); }
 
-        .vignette {
-            position: absolute; inset: 0;
-            background: radial-gradient(ellipse at center, transparent 30%, rgba(5, 1, 2, 0.95) 100%);
-        }
+        .volume-control { display: flex; align-items: center; gap: 8px; background: rgba(24, 6, 9, 0.88); border: 1px solid rgba(245, 197, 66, 0.4); padding: 6px 14px; border-radius: 30px; backdrop-filter: blur(8px); }
+        .volume-control input[type="range"] { width: 75px; accent-color: var(--gold); cursor: pointer; }
 
-        .stage {
-            height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 2rem 1.5rem; text-align: center; position: relative; z-index: 10;
-            transition: transform 1s cubic-bezier(0.8, 0, 0.2, 1), opacity 0.8s ease, filter 0.8s ease;
-        }
+        .save-toast { position: fixed; bottom: 20px; left: 24px; font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold); background: rgba(20, 5, 7, 0.9); border: 1px solid rgba(245, 197, 66, 0.4); padding: 8px 14px; border-radius: 20px; opacity: 0; transform: translateY(10px); transition: 0.35s ease; z-index: 70; pointer-events: none; }
+        .save-toast.show { opacity: 1; transform: translateY(0); }
 
-        .behemoth-svg {
-            width: 80px; height: 80px; margin-bottom: 0.6rem;
-            filter: drop-shadow(0 0 18px rgba(245, 197, 66, 0.45));
-            animation: floatCat 4s ease-in-out infinite alternate;
-            transition: transform 0.4s ease, filter 0.4s ease;
-            cursor: pointer;
-        }
-        .behemoth-svg:hover { transform: scale(1.15) rotate(-4deg); filter: drop-shadow(0 0 28px rgba(230, 25, 25, 0.9)); }
-        .cat-eye { animation: eyeGlow 2.5s infinite alternate; }
-        @keyframes eyeGlow {
-            0% { fill: #f5c542; filter: drop-shadow(0 0 4px #f5c542); }
-            100% { fill: #ff2a2a; filter: drop-shadow(0 0 10px #ff2a2a); }
-        }
-        @keyframes floatCat {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-10px); }
-        }
+        .flash-overlay { position: fixed; inset: 0; background: #ff0000; opacity: 0; pointer-events: none; z-index: 999; }
+        .flash-active { animation: bloodFlash 1.1s ease-out forwards; }
+        @keyframes bloodFlash { 0% { opacity: 0.9; background: #fff; } 25% { opacity: 0.85; background: #b30000; } 100% { opacity: 0; } }
 
-        .title {
-            font-family: 'Cinzel', serif; font-size: clamp(3rem, 9vw, 6.8rem);
-            text-transform: uppercase; 
-            background: linear-gradient(180deg, #ffffff 15%, #f5c542 65%, #b82929 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 28px rgba(230, 25, 25, 0.65));
-            user-select: none; cursor: pointer; position: relative;
-            transition: filter 0.1s ease;
-        }
+        .shake-screen { animation: shake 0.5s ease; }
+        @keyframes shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-10px, 6px); } 40% { transform: translate(10px, -6px); } 60% { transform: translate(-6px, -4px); } 80% { transform: translate(6px, 4px); } }
 
-        .subtitle {
-            margin-top: 1rem; font-family: 'Cormorant Garamond', serif;
-            font-style: italic; color: var(--gold); font-size: 1.4rem;
-            letter-spacing: 1px; text-shadow: 0 0 10px var(--gold-glow);
-            background: rgba(0,0,0,0.5); padding: 5px 20px;
-            border-left: 2px solid var(--crimson); border-right: 2px solid var(--crimson);
-        }
+        .time-tear { position: fixed; inset: 0; z-index: 950; pointer-events: none; background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%); background-size: 300% 300%; background-position: 100% 100%; opacity: 0; mix-blend-mode: overlay; }
+        .time-tear-active { animation: tearAnim 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes tearAnim { 0% { opacity: 0; background-position: 100% 100%; transform: scale(1.2); } 30% { opacity: 1; } 50% { opacity: 1; background-position: 0% 0%; transform: scale(1); } 100% { opacity: 0; background-position: 0% 0%; transform: scale(0.9); } }
 
-        .quote-box {
-            position: relative; margin-top: 3rem; max-width: 700px;
-            padding: 3rem; background: var(--glass);
-            border: 1px solid var(--gold);
-            box-shadow: 0 0 30px rgba(245, 197, 66, 0.15), inset 0 0 20px rgba(230, 25, 25, 0.2);
-            backdrop-filter: blur(12px);
-            clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
-            cursor: pointer;
-        }
-        .quote-box blockquote {
-            font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
-            line-height: 1.6; font-style: italic; color: var(--text);
-        }
-        .quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 5rem; color: var(--gold); opacity: 0.4; top: 0.5rem; left: 1rem; text-shadow: 0 0 10px var(--gold); }
-        .quote-mark.closing { top: auto; left: auto; bottom: 0.5rem; right: 1rem; }
+        .cutscene-overlay { position: fixed; inset: 0; background: rgba(5, 1, 2, 0.97); z-index: 900; display: none; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+        .cutscene-overlay.active { display: flex; }
+        .cutscene-caption { font-family: 'Cinzel', serif; color: var(--crimson); font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 3rem; text-align: center; padding: 0 1rem; text-shadow: 0 0 20px var(--crimson); animation: pulseText 0.8s infinite alternate; }
+        @keyframes pulseText { from { opacity: 0.5; } to { opacity: 1; } }
 
-        .quote-accent {
-            background: linear-gradient(90deg, #f5c542, #ff6b35, #f5c542);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-            animation: goldShimmer 4s linear infinite;
-        }
-        @keyframes goldShimmer { to { background-position: 200% center; } }
+        .tracks-stage { position: relative; width: 100%; max-width: 900px; height: 180px; border-bottom: 4px solid #555; box-shadow: 0 10px 30px rgba(230, 25, 25, 0.3); overflow: hidden; }
+        .tracks-stage::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: repeating-linear-gradient(90deg, #888 0px, #888 20px, transparent 20px, transparent 40px); }
+        .victim-figure { position: absolute; bottom: 6px; right: 22%; width: 44px; height: 105px; transition: transform 0.2s ease, opacity 0.2s ease; }
+        .tram-unit { position: absolute; bottom: 6px; left: -340px; width: 300px; height: 130px; background: linear-gradient(180deg, #b30000 0%, #660000 65%, #222 65%, #111 100%); border: 2px solid var(--gold); border-radius: 14px 28px 6px 6px; box-shadow: 0 0 40px rgba(230, 25, 25, 0.8); display: flex; align-items: center; justify-content: space-around; padding: 15px 20px 35px; }
+        .tram-unit::after { content: ''; position: absolute; right: -180px; bottom: 18px; width: 180px; height: 70px; background: linear-gradient(90deg, rgba(255, 240, 180, 0.75), transparent); clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%); pointer-events: none; }
+        .tram-window { width: 48px; height: 42px; background: rgba(255, 220, 130, 0.85); border: 2px solid #222; border-radius: 4px; }
+        .tram-ride { animation: tramCrash 2.6s cubic-bezier(0.55, 0.05, 0.85, 0.35) forwards; }
+        @keyframes tramCrash { 0% { left: -340px; } 78% { left: calc(78% - 290px); } 100% { left: calc(78% - 265px); } }
 
-        .start-btn {
-            margin-top: 3rem; padding: 1.2rem 4rem;
-            background: linear-gradient(90deg, rgba(230, 25, 25, 0.2), rgba(40, 40, 40, 0.9));
-            color: var(--gold); border: 1px solid var(--gold); 
-            font-family: 'Roboto Mono', monospace; font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
-            cursor: none; transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 15px rgba(245, 197, 66, 0.2);
-            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
-            position: relative;
-        }
-        .start-btn:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); box-shadow: 0 0 40px var(--crimson-glow); }
+        .moon-bg { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #fff8dc, #f5c542 65%, #b8860b); box-shadow: 0 0 80px rgba(245, 197, 66, 0.8); position: relative; }
+        .witch-silhouette { position: absolute; top: 35%; left: -200px; font-size: 4rem; filter: drop-shadow(0 0 15px #000); animation: flyWitch 2.6s ease-in-out forwards; }
+        @keyframes flyWitch { 0% { left: -15%; transform: translateY(40px) rotate(-10deg); } 50% { transform: translateY(-35px) rotate(5deg); } 100% { left: 115%; transform: translateY(-10px) rotate(-5deg); } }
 
-        body.satanic-mode .stage {
-            transform: scale(1.2); opacity: 0; filter: blur(20px); pointer-events: none;
-        }
+        .fire-wall { position: absolute; bottom: 0; left: 0; width: 100%; height: 45%; background: linear-gradient(0deg, rgba(230, 25, 25, 0.9) 0%, rgba(255, 140, 0, 0.5) 55%, transparent 100%); animation: fireFlicker 0.3s infinite alternate; }
+        @keyframes fireFlicker { from { opacity: 0.75; } to { opacity: 1; } }
+        .flying-page { position: relative; z-index: 2; padding: 1.5rem 2rem; background: #f7f3eb; color: #1a0505; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; border: 2px solid var(--gold); box-shadow: 0 0 50px #ff8c00; animation: levitatePage 2.5s ease-in-out forwards; max-width: 90%; text-align: center; }
+        @keyframes levitatePage { 0% { transform: scale(0.6) translateY(80px) rotate(-8deg); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.05) translateY(-30px) rotate(3deg); opacity: 1; } }
 
-        .floating-blocks {
-            position: fixed; inset: 0; width: 100vw; height: 100vh;
-            z-index: 20; pointer-events: none; opacity: 0; transition: opacity 0.8s ease;
-        }
-        body.satanic-mode .floating-blocks { opacity: 1; }
+        .lightning-bolt { width: 120px; height: 220px; filter: drop-shadow(0 0 35px #fff); animation: boltFlash 0.6s infinite; }
+        @keyframes boltFlash { 0%, 100% { opacity: 0.1; } 20%, 60% { opacity: 1; } }
 
-        .float-card {
-            position: absolute; width: 340px; padding: 2rem;
-            background: linear-gradient(145deg, rgba(44, 8, 14, 0.88) 0%, rgba(14, 3, 6, 0.96) 60%, rgba(28, 12, 4, 0.94) 100%);
-            border: 1px solid rgba(245, 197, 66, 0.35);
-            border-top: 2px solid #f5c542;
-            border-bottom: 2px solid rgba(230, 25, 25, 0.7);
-            border-radius: 14px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.92), 0 0 35px rgba(230, 25, 25, 0.25), inset 0 0 25px rgba(245, 197, 66, 0.08);
-            backdrop-filter: blur(16px) saturate(140%);
-            pointer-events: auto; cursor: none;
-            transition: transform 0.2s ease-out, box-shadow 0.3s ease;
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-            overflow: hidden;
-            /* Убрано ограничение max-height, добавлена гибкость */
-            height: auto;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        .float-card::-webkit-scrollbar { width: 6px; }
-        .float-card::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
-        .float-card::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
-
-        .float-card::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-            background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 197, 66, 0.95), rgba(230, 25, 25, 0.6) 40%, transparent 75%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude;
-            pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
-        }
-        body.satanic-mode .float-card::after { opacity: 1; }
-
-        .card-watermark {
-            position: absolute; top: 12px; right: 16px;
-            font-family: 'Cinzel', serif; font-size: 1.4rem;
-            color: rgba(245, 197, 66, 0.14); pointer-events: none; user-select: none;
-        }
-
-        .corner-tl { top: 12%; left: 6%; }
-        .corner-tr { top: 12%; right: 6%; }
-        .corner-bl { bottom: 12%; left: 6%; }
-        .corner-br { bottom: 12%; right: 6%; }
+        .yalta-wave { font-size: 3.5rem; animation: waveSwing 1.5s ease-in-out infinite alternate; }
+        @keyframes waveSwing { 0% { transform: translateX(-30px) rotate(-8deg); } 100% { transform: translateX(30px) rotate(8deg); } }
         
-        .corner-center {
-            top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 420px; padding: 2.5rem;
-            background: radial-gradient(circle at top, rgba(68, 14, 10, 0.95), rgba(16, 3, 5, 0.98));
-            border: 1.5px solid #ff8c00;
-            animation: altarPulse 3.5s ease-in-out infinite alternate !important;
-            z-index: 30; text-align: center;
-            /* Центральная карточка тоже гибкая */
-            max-height: 85vh;
-        }
-        @keyframes altarPulse {
-            0% { box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 35px rgba(255, 100, 0, 0.35); }
-            100% { box-shadow: 0 25px 75px rgba(0,0,0,0.95), 0 0 65px rgba(245, 197, 66, 0.65); }
-        }
+        .ball-candles { font-size: 3.2rem; filter: drop-shadow(0 0 25px var(--gold)); animation: candleDance 1.2s ease-in-out infinite alternate; }
+        @keyframes candleDance { 0% { transform: scale(0.95) rotate(-4deg); } 100% { transform: scale(1.1) rotate(4deg); } }
 
-        .float-card:hover {
-            border-color: var(--gold);
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), 0 0 50px rgba(245, 197, 66, 0.45), 0 0 90px rgba(230, 25, 25, 0.45), inset 0 0 30px rgba(245, 197, 66, 0.16);
-        }
-        .corner-center:hover { transform: translate(-50%, -50%) scale(1.02); }
+        .golgotha-scene { position: relative; width: 320px; height: 180px; display: flex; align-items: flex-end; justify-content: center; }
+        .eclipse-sun { position: absolute; top: 10px; width: 110px; height: 110px; border-radius: 50%; background: #090304; border: 3px solid #fcd34d; box-shadow: 0 0 60px #d97706, inset 0 0 20px #d97706; animation: eclipsePulse 1.5s infinite alternate; }
+        @keyframes eclipsePulse { from { transform: scale(0.96); } to { transform: scale(1.06); } }
+        .crosses-silhouette { position: relative; z-index: 2; width: 100%; height: 120px; }
 
-        .float-card h3 {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 1.3rem; margin-bottom: 1rem; text-transform: uppercase;
-            letter-spacing: 0.08em;
-            background: linear-gradient(90deg, #f5c542 0%, #fff3b0 50%, #f5c542 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: headingShine 5s linear infinite;
-            border-bottom: 1px dashed rgba(245, 197, 66, 0.4); padding-bottom: 0.5rem;
-        }
-        @keyframes headingShine { to { background-position: 200% center; } }
+        .glitch-text { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); color: #06b6d4; text-shadow: 3px 0 #a855f7, -3px 0 #e61919; animation: glitchJitter 0.25s infinite; }
+        @keyframes glitchJitter { 0% { transform: translate(0, 0); } 25% { transform: translate(-4px, 2px); } 50% { transform: translate(4px, -2px); } 75% { transform: translate(-2px, -3px); } 100% { transform: translate(2px, 3px); } }
+
+        .three-moons { display: flex; gap: 25px; align-items: center; }
+        .mini-moon { width: 75px; height: 75px; border-radius: 50%; animation: mergeMoons 2.4s ease-in-out forwards; }
+        @keyframes mergeMoons { 0% { transform: scale(0.8); opacity: 0.7; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1.4); box-shadow: 0 0 80px #fff; } }
+
+        .spinning-skull { position: fixed; bottom: 24px; right: 24px; width: 78px; height: 78px; z-index: 80; display: none; filter: drop-shadow(0 0 18px rgba(230, 25, 25, 0.85)); animation: spinSkull 5s linear infinite; pointer-events: none; }
+        .spinning-skull.visible { display: block; }
+        @keyframes spinSkull { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } 100% { transform: rotate(360deg) scale(1); } }
+
+        .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; }
+        .bill-note { position: absolute; top: -40px; padding: 4px 10px; background: rgba(245, 197, 66, 0.25); border: 1px solid var(--gold); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; animation: fallBill linear forwards; }
+        @keyframes fallBill { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+        .bg-particles { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+        .ash-flake { position: absolute; bottom: -10px; background: radial-gradient(circle, var(--gold), var(--crimson)); border-radius: 50%; opacity: 0.6; animation: riseAsh linear infinite; }
+        @keyframes riseAsh { 0% { transform: translateY(0) translateX(0); opacity: 0; } 20% { opacity: 0.7; } 100% { transform: translateY(-105vh) translateX(40px); opacity: 0; } }
+
+        .quest-wrapper { width: 100%; max-width: 840px; display: flex; flex-direction: column; gap: 1.2rem; position: relative; z-index: 20; }
+
+        .hud-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.4rem; background: rgba(24, 6, 9, 0.92); border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 8px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+        .sanity-box { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 0.88rem; color: var(--gold); }
+        .sanity-track { width: 130px; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
+        .sanity-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold)); transition: width 0.5s ease; box-shadow: 0 0 10px var(--gold); }
+        .endings-badge { font-family: 'Cinzel', serif; font-size: 0.82rem; color: var(--text-soft); background: rgba(255, 255, 255, 0.05); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(245, 197, 66, 0.25); }
         
-        .corner-center h3 { color: var(--crimson); border-color: rgba(230, 25, 25, 0.4); text-shadow: 0 0 10px var(--crimson-glow); }
+        .chrono-compass { display: flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, 0.45); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(245, 197, 66, 0.25); }
+        .era-pill { font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 14px; color: #78716c; transition: all 0.35s ease; }
+        .era-pill.active { background: var(--crimson); color: #fff; box-shadow: 0 0 12px var(--gold); }
 
-        .float-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.5; color: #e8dfd5; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+        .inventory-box { width: 100%; padding-top: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.07); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-soft); }
+        .item-badge { padding: 4px 10px; background: rgba(230, 25, 25, 0.22); border: 1px solid rgba(245, 197, 66, 0.5); border-radius: 4px; color: var(--gold); font-weight: 600; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
 
-        .ghost-btn {
-            display: block; text-align: center; text-decoration: none;
-            margin-top: 1.5rem; padding: 0.9rem 1.2rem; width: 100%;
-            background: rgba(0,0,0,0.5); border: 1px solid var(--gold); color: var(--gold);
-            font-family: 'Roboto Mono', monospace; font-size: 0.9rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2px; cursor: none; transition: all 0.3s ease;
-            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        .scene-card { 
+            background: linear-gradient(155deg, rgba(38, 9, 14, 0.94), rgba(14, 3, 5, 0.98)); 
+            border: 1px solid rgba(230, 25, 25, 0.55); 
+            border-top: 3px solid var(--gold); 
+            border-radius: 8px; 
+            /* Компактные отступы */
+            padding: 1.6rem 2rem !important; 
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(230, 25, 25, 0.2); 
+            position: relative; 
         }
-        .ghost-btn:hover { background: var(--gold); color: var(--bg); box-shadow: 0 0 20px var(--gold-glow); }
-
-        .corner-center .ghost-btn { border-color: var(--crimson); color: var(--crimson); }
-        .corner-center .ghost-btn:hover { background: var(--crimson); color: #fff; box-shadow: 0 0 25px var(--crimson-glow); }
-
-        body:not(.satanic-mode) .float-card { opacity: 0; transform: scale(0.85) translateY(25px); }
-        
-        body.satanic-mode .corner-center { animation: cardRevealCenter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards, altarPulse 3.5s ease-in-out infinite alternate 1s !important; }
-        body.satanic-mode .corner-tl { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s backwards, flyAround 14s infinite ease-in-out alternate 1.1s !important; }
-        body.satanic-mode .corner-tr { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s backwards, flyAround 14s infinite ease-in-out alternate 1.25s !important; }
-        body.satanic-mode .corner-bl { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards, flyAround 14s infinite ease-in-out alternate 1.4s !important; }
-        body.satanic-mode .corner-br { animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s backwards, flyAround 14s infinite ease-in-out alternate 1.55s !important; }
-
-        @keyframes cardReveal { from { opacity: 0; filter: blur(10px); scale: 0.85; } to { opacity: 1; filter: blur(0); scale: 1; } }
-        @keyframes cardRevealCenter { from { opacity: 0; filter: blur(12px); transform: translate(-50%, -45%) scale(0.85); } to { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); } }
-        
-        @keyframes flyAround {
-            0%   { transform: translate(0px, 0px) rotate(0deg); }
-            25%  { transform: translate(10px, -14px) rotate(1.1deg); }
-            50%  { transform: translate(-8px, -6px) rotate(-0.7deg); }
-            75%  { transform: translate(-12px, 12px) rotate(-1.2deg); }
-            100% { transform: translate(8px, 8px) rotate(0.8deg); }
+        .chapter-label { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.4rem; }
+        .scene-title { font-family: 'Cinzel', serif; font-size: clamp(1.45rem, 3.5vw, 2.05rem); color: var(--gold); margin-bottom: 1.2rem; text-shadow: 0 0 15px rgba(245, 197, 66, 0.3); }
+        .speaker-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(245, 197, 66, 0.12); border-left: 3px solid var(--gold); font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold); margin-bottom: 1.1rem; font-size: 0.95rem; }
+        .story-text { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: 1.38rem; 
+            line-height: 1.55 !important; 
+            min-height: 95px !important; 
+            margin-bottom: 1.3rem !important; 
+            color: var(--text); 
+            cursor: pointer; 
+            white-space: pre-wrap; 
+            word-wrap: break-word; 
         }
+        .skip-hint { font-size: 0.78rem; color: #8a8076; text-align: right; margin-top: -1.4rem; margin-bottom: 1.4rem; font-style: italic; }
 
-        .eclipse-shockwave {
-            position: fixed; top: 50%; left: 50%; width: 20px; height: 20px;
-            border-radius: 50%; border: 3px solid var(--gold);
-            box-shadow: 0 0 50px var(--crimson), inset 0 0 30px var(--gold);
-            transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; z-index: 95;
-        }
-        body.portal-transition .eclipse-shockwave { animation: shockwaveExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
-        @keyframes shockwaveExpand {
-            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; border-width: 6px; }
-            100% { transform: translate(-50%, -50%) scale(100); opacity: 0; border-width: 1px; }
-        }
+        .choices-list { display: flex; flex-direction: column; gap: 0.85rem; }
+        .choice-btn { text-align: left; padding: 1rem 1.3rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(230, 25, 25, 0.4); border-radius: 4px; color: var(--text-soft); font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.45; cursor: pointer; transition: all 0.25s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .choice-btn:hover { background: rgba(230, 25, 25, 0.2); border-color: var(--gold); color: #fff; transform: translateX(6px); box-shadow: 0 0 20px rgba(245, 197, 66, 0.25); }
+        .choice-btn.artifact-choice { background: linear-gradient(90deg, rgba(245, 197, 66, 0.15), rgba(230, 25, 25, 0.15)); border-color: var(--gold); color: #fff; box-shadow: 0 0 18px rgba(245, 197, 66, 0.25); }
+        .choice-tag { font-size: 0.78rem; padding: 4px 10px; border-radius: 4px; background: rgba(245, 197, 66, 0.15); color: var(--gold); white-space: nowrap; font-weight: 600; }
 
-        .portal-whiteout {
-            position: fixed; inset: 0; background: radial-gradient(circle, #fff8dc 0%, #e61919 60%, #090304 100%);
-            opacity: 0; pointer-events: none; z-index: 999; transition: opacity 0.4s ease;
-        }
-        body.portal-flash .portal-whiteout { opacity: 1; }
+        .credits-box { margin-top: 1.8rem; padding: 1.6rem; background: rgba(10, 2, 4, 0.85); border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 6px; animation: creditsRise 1.2s ease-out forwards; }
+        @keyframes creditsRise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .credits-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.15rem; letter-spacing: 0.15em; text-transform: uppercase; text-align: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(245, 197, 66, 0.25); padding-bottom: 0.6rem; }
+        .deeds-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.4rem; }
+        .deeds-list li { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-soft); padding-left: 1.2rem; position: relative; }
+        .deeds-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.85rem; }
+        .credits-footer { text-align: center; font-family: 'Cinzel', serif; font-size: 0.82rem; color: #8a8076; letter-spacing: 0.12em; line-height: 1.7; padding-top: 0.8rem; border-top: 1px dashed rgba(255, 255, 255, 0.12); }
 
-        body.portal-transition .floating-blocks,
-        body.portal-transition .stage,
-        body.portal-transition .top-nav-btn {
-            opacity: 0 !important; transform: scale(0.9) !important; filter: blur(10px) !important;
-            pointer-events: none !important; transition: all 0.5s ease !important;
-        }
-
-        body.portal-transition .moon {
-            top: 50% !important; right: auto !important; left: 50% !important;
-            width: 220px !important; height: 220px !important;
-            transform: translate(-50%, -50%) scale(1.5) !important;
-            background: #000 !important; border: 4px solid var(--crimson);
-            box-shadow: 0 0 100px 30px var(--crimson-glow), inset 0 0 50px var(--gold) !important;
-            transition: all 0.8s ease-in !important;
-        }
-
-        .cat-speech {
-            position: fixed; top: 14%; left: 50%; transform: translateX(-50%) scale(0.8);
-            padding: 0.85rem 1.6rem; background: rgba(20, 4, 6, 0.95); border: 1px solid var(--gold);
-            border-radius: 30px; color: var(--gold); font-family: 'Cormorant Garamond', serif;
-            font-style: italic; font-size: 1.3rem; box-shadow: 0 0 30px rgba(245, 197, 66, 0.45);
-            opacity: 0; pointer-events: none; z-index: 200;
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .cat-speech.show { opacity: 1; transform: translateX(-50%) scale(1); }
-
-        body.grand-ball-mode { background: radial-gradient(circle at center, #520808 0%, #0d0000 90%) !important; }
-        body.grand-ball-mode .moon { background: radial-gradient(circle, #fff 10%, #ff2a2a 55%, #4a0000 100%) !important; box-shadow: 0 0 180px 60px rgba(255, 0, 0, 0.85) !important; }
-
-        .shadow-secret {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94);
-            display: flex; align-items: center; justify-content: center; text-align: center;
-            padding: 2rem; font-family: 'Cinzel', serif; font-size: clamp(1.3rem, 3vw, 2.2rem);
-            color: var(--gold); letter-spacing: 0.15em; text-shadow: 0 0 25px var(--crimson);
-            opacity: 0; pointer-events: none; z-index: 950; transition: opacity 0.4s ease;
-        }
-        .shadow-secret.active { opacity: 1; }
-
-        .easter-bill {
-            position: fixed; top: -40px; padding: 5px 12px; background: rgba(245, 197, 66, 0.25);
-            border: 1px solid #f5c542; color: #f5c542; font-family: 'Cinzel', serif;
-            font-size: 0.78rem; font-weight: 700; pointer-events: none; z-index: 180;
-            animation: billDrop linear forwards;
-        }
-        @keyframes billDrop { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
-
-        @media (max-width: 1120px) {
-            body { overflow-y: auto; cursor: auto; }
-            .custom-cursor { display: none; }
-            .start-btn, .ghost-btn, .float-card, .top-nav-btn { cursor: pointer; }
-            body.satanic-mode .stage { display: none; }
-            .floating-blocks {
-                position: relative; width: 100%; height: auto;
-                display: flex; flex-direction: column; align-items: center;
-                gap: 1.5rem; padding: 5rem 1.2rem 3rem;
-            }
-            .float-card, .corner-center {
-                position: relative; top: auto; left: auto; right: auto; bottom: auto;
-                transform: none !important; width: 100%; max-width: 420px;
-                max-height: none; /* На мобильных без ограничения высоты */
-            }
-            .corner-center:hover { transform: translateY(-5px) scale(1.02) !important; }
+        @media (max-width: 600px) {
+            body { padding-top: 5rem; }
+            .scene-card { padding: 1.4rem 1.1rem !important; }
+            .story-text { font-size: 1.25rem; }
+            .spinning-skull { width: 55px; height: 55px; bottom: 15px; right: 15px; }
         }
     </style>
 </head>
 <body>
-    <div class="custom-cursor" id="customCursor"></div>
-    <div class="eclipse-shockwave"></div>
-    <div class="portal-whiteout"></div>
-    <canvas id="vortex-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;"></canvas>
-    <div class="cat-speech" id="catSpeech"></div>
-    <div class="shadow-secret" id="shadowSecret">«КАЖДОМУ БУДЕТ ДАНО ПО ЕГО ВЕРЕ...»</div>
+    <div class="flash-overlay" id="flashOverlay"></div>
+    <div class="time-tear" id="timeTear"></div>
+    <div class="bg-particles" id="bgParticles"></div>
+    <canvas id="magic-canvas"></canvas>
+    <div class="fx-layer" id="fxLayer"></div>
 
-    <a href="quest.html" class="top-nav-btn">🕯️ В квест</a>
-
-    <div class="bg">
-        <div class="moon" id="moonEl"></div>
-        <div class="bg-grid"></div>
-        <div class="blood-fog"></div>
-        <div class="vignette"></div>
+    <!-- Кат-сцены -->
+    <div class="cutscene-overlay" id="tramCutscene">
+        <div class="cutscene-caption">✦ Аннушка уже разлила масло ✦</div>
+        <div class="tracks-stage">
+            <div class="tram-unit" id="tramUnit"><div class="tram-window"></div><div class="tram-window"></div><div class="tram-window"></div></div>
+            <svg class="victim-figure" id="victimFigure" viewBox="0 0 50 120" fill="none"><circle cx="25" cy="18" r="11" fill="#e8e2d8"/><path d="M12 34 C12 30, 38 30, 38 34 L42 75 L33 75 L31 115 L19 115 L17 75 L8 75 Z" fill="#e8e2d8"/></svg>
+        </div>
     </div>
 
-    <main class="stage" id="stage">
-        <svg class="behemoth-svg" id="catSvg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M25 38L20 12L42 26C47 25 53 25 58 26L80 12L75 38C82 46 84 58 79 70C73 83 60 88 50 88C40 88 27 83 21 70C16 58 18 46 25 38Z" fill="#140507" stroke="#f5c542" stroke-width="2.5"/>
-            <ellipse class="cat-eye" cx="38" cy="52" rx="5" ry="3.5" transform="rotate(-12 38 52)"/>
-            <ellipse class="cat-eye" cx="62" cy="52" rx="5" ry="3.5" transform="rotate(12 62 52)"/>
-            <polygon points="47,63 53,63 50,67" fill="#e61919"/>
-            <path d="M42 72Q50 77 58 72" stroke="#f5c542" stroke-width="2" stroke-linecap="round"/>
-            <line x1="10" y1="60" x2="28" y2="63" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
-            <line x1="12" y1="68" x2="28" y2="67" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
-            <line x1="90" y1="60" x2="72" y2="63" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
-            <line x1="88" y1="68" x2="72" y2="67" stroke="#f5c542" stroke-width="1.2" opacity="0.6"/>
-        </svg>
+    <div class="cutscene-overlay" id="flightCutscene">
+        <div class="cutscene-caption">✦ Невидима и свободна! ✦</div>
+        <div class="moon-bg"></div>
+        <div class="witch-silhouette">🧹✨</div>
+    </div>
 
-        <h1 class="title" id="mainTitle">Воланд</h1>
-        <p class="subtitle">— часть той силы, что вечно хочет зла и вечно совершает благо —</p>
+    <div class="cutscene-overlay" id="fireCutscene">
+        <div class="cutscene-caption">✦ Рукописи не горят ✦</div>
+        <div class="flying-page">«Тьма, пришедшая со Средиземного моря, накрыла ненавидимый прокуратором город...»</div>
+        <div class="fire-wall"></div>
+    </div>
 
-        <div class="quote-box" id="quoteBox">
-            <span class="quote-mark">«</span>
-            <blockquote>
-                Что бы делало твоё <span class="quote-accent">добро</span>, если бы не существовало <span class="quote-accent">зла</span>, и как бы выглядела земля, если бы с неё исчезли <span class="quote-accent">тени</span>?
-            </blockquote>
-            <span class="quote-mark closing">»</span>
+    <div class="cutscene-overlay" id="eclipseCutscene">
+        <div class="cutscene-caption">✦ Тьма накрыла Ершалаим ✦</div>
+        <svg class="lightning-bolt" viewBox="0 0 100 200" fill="none"><polygon points="55,0 15,105 48,105 25,200 85,85 50,85" fill="#f5c542"/></svg>
+    </div>
+
+    <div class="cutscene-overlay" id="yaltaCutscene">
+        <div class="cutscene-caption">✦ Мгновенный перенос в Ялту ✦</div>
+        <div class="yalta-wave">🌊 🌴 ☀️</div>
+    </div>
+
+    <div class="cutscene-overlay" id="ballCutscene">
+        <div class="cutscene-caption">✦ Королева бала в полночь ✦</div>
+        <div class="ball-candles">🕯️ 🥂 👑 🎻 🕯️</div>
+    </div>
+
+    <div class="cutscene-overlay" id="golgothaCutscene">
+        <div class="cutscene-caption" style="color: #fcd34d;">✦ Тьма накрыла Лысую Гору ✦</div>
+        <div class="golgotha-scene">
+            <div class="eclipse-sun"></div>
+            <svg class="crosses-silhouette" viewBox="0 0 300 120" fill="#090304">
+                <path d="M0 120 Q150 55 300 120 Z" />
+                <rect x="146" y="18" width="8" height="75" /><rect x="130" y="34" width="40" height="7" />
+                <rect x="92" y="36" width="6" height="60" /><rect x="80" y="48" width="30" height="5" />
+                <rect x="202" y="36" width="6" height="60" /><rect x="190" y="48" width="30" height="5" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="cutscene-overlay" id="cyberCutscene">
+        <div class="cutscene-caption" style="color: #06b6d4;">✦ СБОЙ МАТРИЦЫ МЕССИРА ✦</div>
+        <div class="glitch-text">SYSTEM OVERRIDE // ВОЛАНД_2026</div>
+    </div>
+
+    <div class="cutscene-overlay" id="moonsCutscene">
+        <div class="cutscene-caption">✦ Схождение трёх эпох ✦</div>
+        <div class="three-moons">
+            <div class="mini-moon" style="background: radial-gradient(circle, #fcd34d, #b45309); box-shadow: 0 0 35px #d97706;"></div>
+            <div class="mini-moon" style="background: radial-gradient(circle, #ff6666, #990000); box-shadow: 0 0 35px #e61919;"></div>
+            <div class="mini-moon" style="background: radial-gradient(circle, #67e8f9, #6b21a8); box-shadow: 0 0 35px #06b6d4;"></div>
+        </div>
+    </div>
+
+    <svg class="spinning-skull" id="spinningSkull" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="44" r="32" fill="#f7f3eb" stroke="#e61919" stroke-width="3"/>
+        <rect x="34" y="66" width="32" height="20" rx="6" fill="#f7f3eb" stroke="#e61919" stroke-width="3"/>
+        <circle cx="38" cy="44" r="8" fill="#090304"/><circle cx="62" cy="44" r="8" fill="#090304"/>
+        <polygon points="50,51 45,61 55,61" fill="#090304"/>
+        <line x1="42" y1="74" x2="42" y2="85" stroke="#090304" stroke-width="3"/>
+        <line x1="50" y1="74" x2="50" y2="85" stroke="#090304" stroke-width="3"/>
+        <line x1="58" y1="74" x2="58" y2="85" stroke="#090304" stroke-width="3"/>
+    </svg>
+
+    <div class="save-toast" id="saveToast">✦ Прогресс сохранён</div>
+
+    <nav class="top-nav">
+        <div class="nav-group">
+            <a href="index.html" class="nav-btn">← На главную</a>
+            <button class="nav-btn" onclick="resetProgress()">↻ Заново</button>
+        </div>
+        <div class="nav-group">
+            <div class="volume-control">
+                <span id="volIcon" style="cursor:pointer; font-size:1.1rem;" onclick="toggleMute()">🔊</span>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
+            </div>
+        </div>
+    </nav>
+
+    <main class="quest-wrapper" id="questWrapper">
+        <div class="hud-bar">
+            <div class="sanity-box">
+                <span>✦ Рассудок:</span>
+                <div class="sanity-track"><div class="sanity-fill" id="sanityFill"></div></div>
+                <span id="sanityText">100%</span>
+            </div>
+            <div class="endings-badge" id="endingsBadge">Концовки: 0 / 5</div>
+            <div class="chrono-compass" id="chronoCompass">
+                <span class="era-pill active" id="pill-1930">🕯️ 1930-е</span>
+                <span class="era-pill" id="pill-yershalaim">☀️ Ершалаим</span>
+                <span class="era-pill" id="pill-modern">💠 2026</span>
+            </div>
+            <div class="inventory-box" id="inventoryBox">
+                <span>Артефакты:</span>
+                <span style="color: #8a8076; font-style: italic;">пусто</span>
+            </div>
         </div>
 
-        <button class="start-btn" id="startBtn">Начать изучение</button>
+        <section class="scene-card" id="sceneCard">
+            <div class="chapter-label" id="chapterLabel">Глава I · Патриаршие пруды</div>
+            <h1 class="scene-title" id="sceneTitle">Закат на Патриарших</h1>
+            <div class="speaker-tag" id="speakerTag">👁 Незнакомец</div>
+            <div class="story-text" id="storyText" onclick="finishTyping()"></div>
+            <div class="skip-hint" id="skipHint">Нажмите на текст, чтобы ускорить появление</div>
+            <div class="choices-list" id="choicesList"></div>
+        </section>
     </main>
 
-    <div class="floating-blocks" id="floatingBlocks">
-        <div class="float-card corner-center">
-            <h3 style="font-size: 1.8rem;">🕯️ Хроники Мессира</h3>
-            <p>Погрузитесь в интерактивную историю. От ваших решений зависит рассудок и судьба. Сможете ли вы дойти до Великого бала?</p>
-            <a href="quest.html" class="ghost-btn">Начать квест</a>
-        </div>
-        <div class="float-card corner-tl">
-            <h3>Михаил Булгаков</h3>
-            <p>Над романом писатель работал вплоть до своей смерти в 1940 году. Произведение было опубликовано только спустя 26 лет.</p>
-            <a href="master-fakty.html" class="ghost-btn">Факты</a>
-        </div>
-        <div class="float-card corner-tr">
-            <h3>Имя «Воланд»</h3>
-            <p>Взято из поэмы Гёте «Фауст», где оно принадлежит дьяволу. Булгаков выбрал его, чтобы подчеркнуть связь с Мефистофелем.</p>
-            <a href="master-fakty.html" class="ghost-btn">Узнать больше</a>
-        </div>
-        <div class="float-card corner-bl">
-            <h3>Кто вы из свиты?</h3>
-            <p>Пройдите тест и узнайте, кто вы: Коровьев, Бегемот или сам Мессир?</p>
-            <a href="test.html" class="ghost-btn">Пройти тест</a>
-        </div>
-        <div class="float-card corner-br">
-            <h3>Цитата</h3>
-            <p>«Рукописи не горят» — одна из самых известных фраз, которую Воланд произносит Мастеру.</p>
-            <a href="master-kratka.html" class="ghost-btn">К содержанию</a>
-        </div>
-    </div>
-
     <script>
-        const cursor = document.getElementById('customCursor');
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
-
-        const hoverElements = document.querySelectorAll('a, button, .float-card, .start-btn, .ghost-btn, .behemoth-svg, .moon');
-        hoverElements.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-        });
-
-        const startBtn = document.getElementById('startBtn');
-        const navBtn = document.getElementById('navBtn');
-        const moon = document.getElementById('moonEl');
-        const bloodFog = document.querySelector('.blood-fog');
-        const quoteBox = document.getElementById('quoteBox');
-        const cards = document.querySelectorAll('.float-card');
-
+        // === 1. УПРАВЛЕНИЕ ЗВУКОМ ===
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         let audioCtx;
-        function playTone(f1, f2, dur, type = 'sine', vol = 0.05) {
-            try {
-                if (!audioCtx) audioCtx = new AudioCtx();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
+        let masterVolume = parseFloat(localStorage.getItem('woland_volume') ?? '0.7');
+        let prevVolume = masterVolume > 0 ? masterVolume : 0.7;
+        
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volIcon = document.getElementById('volIcon');
+        volumeSlider.value = masterVolume;
+        volIcon.innerText = masterVolume === 0 ? '🔇' : '🔊';
+        
+        volumeSlider.addEventListener('input', (e) => {
+            masterVolume = parseFloat(e.target.value);
+            localStorage.setItem('woland_volume', masterVolume);
+            volIcon.innerText = masterVolume === 0 ? '🔇' : '🔊';
+        });
+        
+        function toggleMute() {
+            if (masterVolume > 0) { prevVolume = masterVolume; masterVolume = 0; } 
+            else { masterVolume = prevVolume; }
+            volumeSlider.value = masterVolume;
+            localStorage.setItem('woland_volume', masterVolume);
+            volIcon.innerText = masterVolume === 0 ? '🔇' : '🔊';
+        }
+
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        // === 2. ГЕНЕРАТИВНАЯ МУЗЫКА ===
+        let ambientLoopTimer = null;
+        let musicStep = 0;
+        const eraScales = {
+            '1930': [110.00, 130.81, 164.81, 146.83, 130.81, 123.47],
+            'yershalaim': [146.83, 155.56, 185.00, 196.00, 220.00, 185.00],
+            'modern': [65.41,  65.41,  77.78,  87.31,  98.00,  77.78]
+        };
+
+        function startEraMusic() {
+            if (ambientLoopTimer) clearInterval(ambientLoopTimer);
+            ambientLoopTimer = setInterval(() => {
+                if (masterVolume <= 0 || !audioCtx || audioCtx.state !== 'running') return;
+                const era = state.currentEra || '1930';
+                const scale = eraScales[era] || eraScales['1930'];
+                const freq = scale[musicStep % scale.length];
+                musicStep++;
                 const now = audioCtx.currentTime;
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                osc.type = type; osc.frequency.setValueAtTime(f1, now);
-                osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
-                gain.gain.setValueAtTime(vol, now);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                osc.start(now); osc.stop(now + dur);
-            } catch (e) {}
-        }
+                const filter = audioCtx.createBiquadFilter();
 
-        if (startBtn) {
-            startBtn.addEventListener('click', () => {
-                playTone(140, 45, 0.9, 'sawtooth', 0.25);
-                document.body.classList.add('satanic-mode');
-            });
-        }
-
-        let isTransitioning = false;
-
-        cards.forEach(card => {
-            card.addEventListener('mouseenter', () => playTone(560, 840, 0.14, 'sine', 0.04));
-            
-            card.addEventListener('mousemove', (e) => {
-                if (window.innerWidth <= 1120 || document.body.classList.contains('portal-transition')) return;
-                const rect = card.getBoundingClientRect();
-                const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
-                const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
-                if (card.classList.contains('corner-center')) {
-                    card.style.transform = `translate(-50%, -50%) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+                if (era === 'modern') {
+                    osc.type = 'sawtooth'; filter.type = 'lowpass'; filter.frequency.setValueAtTime(280, now);
+                    gain.gain.setValueAtTime(0.055 * masterVolume, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+                } else if (era === 'yershalaim') {
+                    osc.type = 'triangle'; filter.type = 'lowpass'; filter.frequency.setValueAtTime(650, now);
+                    gain.gain.setValueAtTime(0.05 * masterVolume, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
                 } else {
-                    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+                    osc.type = 'sine'; filter.type = 'lowpass'; filter.frequency.setValueAtTime(420, now);
+                    gain.gain.setValueAtTime(0.065 * masterVolume, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
                 }
-            });
+                osc.frequency.setValueAtTime(freq, now);
+                osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.95);
+            }, 550);
+        }
+
+        window.addEventListener('click', () => { ensureAudio(); if (!ambientLoopTimer) startEraMusic(); }, { once: true });
+
+        // Остальные звуки
+        function playTick() { if (masterVolume <= 0) return; ensureAudio(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='triangle'; o.frequency.setValueAtTime(620+Math.random()*140,audioCtx.currentTime); g.gain.setValueAtTime(0.02*masterVolume,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.03); o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.03); }
+        function playTrainSound() { if(masterVolume<=0)return; ensureAudio(); const now=audioCtx.currentTime; const rumble=audioCtx.createOscillator(), rumbleGain=audioCtx.createGain(); rumble.type='sawtooth'; rumble.frequency.setValueAtTime(55,now); rumble.frequency.linearRampToValueAtTime(95,now+1.8); rumbleGain.gain.setValueAtTime(0.01,now); rumbleGain.gain.linearRampToValueAtTime(0.35*masterVolume,now+1.7); rumbleGain.gain.exponentialRampToValueAtTime(0.001,now+2.6); rumble.connect(rumbleGain); rumbleGain.connect(audioCtx.destination); rumble.start(now); rumble.stop(now+2.6); [0.3,0.75,1.2].forEach(offset=>{const bell=audioCtx.createOscillator(), bellGain=audioCtx.createGain(); bell.type='sine'; bell.frequency.setValueAtTime(1320,now+offset); bellGain.gain.setValueAtTime(0.25*masterVolume,now+offset); bellGain.gain.exponentialRampToValueAtTime(0.001,now+offset+0.35); bell.connect(bellGain); bellGain.connect(audioCtx.destination); bell.start(now+offset); bell.stop(now+offset+0.35);}); const screech=audioCtx.createOscillator(), screechGain=audioCtx.createGain(); screech.type='square'; screech.frequency.setValueAtTime(1850,now+1.75); screech.frequency.exponentialRampToValueAtTime(420,now+2.45); screechGain.gain.setValueAtTime(0.22*masterVolume,now+1.75); screechGain.gain.exponentialRampToValueAtTime(0.001,now+2.5); screech.connect(screechGain); screechGain.connect(audioCtx.destination); screech.start(now+1.75); screech.stop(now+2.5); }
+        function playGunshot() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sawtooth';o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(28,n+0.35);g.gain.setValueAtTime(0.5*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+0.4);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+0.4); }
+        function playWindSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sine';o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(680,n+1.2);o.frequency.exponentialRampToValueAtTime(180,n+2.5);g.gain.setValueAtTime(0.01,n);g.gain.linearRampToValueAtTime(0.28*masterVolume,n+1.2);g.gain.exponentialRampToValueAtTime(0.001,n+2.5);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+2.5); }
+        function playThunderSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sawtooth';o.frequency.setValueAtTime(95,n);o.frequency.exponentialRampToValueAtTime(24,n+2.2);g.gain.setValueAtTime(0.5*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+2.3);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+2.3); }
+        function playWhistleSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sine';o.frequency.setValueAtTime(1400,n);o.frequency.linearRampToValueAtTime(2400,n+0.4);o.frequency.exponentialRampToValueAtTime(750,n+1.5);g.gain.setValueAtTime(0.3*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+1.6);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+1.6); }
+        function playCyberGlitch() { if(masterVolume<=0)return; ensureAudio(); const now=audioCtx.currentTime; [0,0.15,0.35].forEach((t,i)=>{ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(); osc.type='sawtooth'; osc.frequency.setValueAtTime(120+i*340, now+t); osc.frequency.exponentialRampToValueAtTime(45, now+t+0.14); gain.gain.setValueAtTime(0.28*masterVolume, now+t); gain.gain.exponentialRampToValueAtTime(0.001, now+t+0.15); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now+t); osc.stop(now+t+0.15); }); }
+        
+        function playTimeTear() {
+            if (masterVolume <= 0) return; ensureAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(120, now);
+            osc.frequency.exponentialRampToValueAtTime(30, now + 1.2);
+            gain.gain.setValueAtTime(0.4 * masterVolume, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 1.2);
             
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = card.classList.contains('corner-center') ? 'translate(-50%, -50%)' : '';
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.type = 'square';
+            osc2.frequency.setValueAtTime(800, now);
+            osc2.frequency.exponentialRampToValueAtTime(100, now + 0.6);
+            gain2.gain.setValueAtTime(0.1 * masterVolume, now);
+            gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc2.connect(gain2); gain2.connect(audioCtx.destination);
+            osc2.start(now); osc2.stop(now + 0.6);
+        }
+
+        // === 3. СПЕЦЭФФЕКТЫ И КАТ-СЦЕНЫ ===
+        function triggerFlashAndShake() { const flash = document.getElementById('flashOverlay'); const wrapper = document.getElementById('questWrapper'); flash.classList.remove('flash-active'); void flash.offsetWidth; flash.classList.add('flash-active'); wrapper.classList.remove('shake-screen'); void wrapper.offsetWidth; wrapper.classList.add('shake-screen'); }
+
+        function setEra(era) {
+            const prevEra = state.currentEra;
+            state.currentEra = era || '1930';
+
+            document.body.classList.remove('era-1930', 'era-yershalaim', 'era-modern');
+            document.body.classList.add(`era-${state.currentEra}`);
+
+            document.querySelectorAll('.era-pill').forEach(p => p.classList.remove('active'));
+            const activePill = document.getElementById(`pill-${state.currentEra}`);
+            if (activePill) activePill.classList.add('active');
+
+            if (prevEra && prevEra !== state.currentEra) {
+                const tear = document.getElementById('timeTear');
+                if (tear) { tear.classList.remove('time-tear-active'); void tear.offsetWidth; tear.classList.add('time-tear-active'); playTimeTear(); }
+            }
+        }
+
+        function runTramCutscene(callback) {
+            const overlay = document.getElementById('tramCutscene'), tram = document.getElementById('tramUnit'), victim = document.getElementById('victimFigure'), skull = document.getElementById('spinningSkull');
+            overlay.classList.add('active'); victim.style.opacity = '1'; victim.style.transform = 'rotate(0deg)'; tram.classList.remove('tram-ride'); void tram.offsetWidth; tram.classList.add('tram-ride'); playTrainSound();
+            setTimeout(() => { victim.style.transform = 'rotate(90deg) translateY(25px)'; victim.style.opacity = '0.3'; triggerFlashAndShake(); }, 1900);
+            setTimeout(() => { overlay.classList.remove('active'); skull.classList.add('visible'); state.skullActive = true; saveSession(); callback(); }, 2800);
+        }
+
+        function runCutscene(type, callback) {
+            if (type === 'tram') return runTramCutscene(callback);
+            const map = {
+                flight: { id: 'flightCutscene', sound: playWindSound, time: 2600 },
+                fire: { id: 'fireCutscene', sound: playThunderSound, time: 2500 },
+                eclipse: { id: 'eclipseCutscene', sound: playThunderSound, time: 2200 },
+                yalta: { id: 'yaltaCutscene', sound: playWindSound, time: 2200 },
+                ball: { id: 'ballCutscene', sound: playWhistleSound, time: 2400 },
+                golgotha: { id: 'golgothaCutscene', sound: playThunderSound, time: 2700 },
+                cyber: { id: 'cyberCutscene', sound: playCyberGlitch, time: 2200 },
+                moons: { id: 'moonsCutscene', sound: playWhistleSound, time: 2500 }
+            };
+            const cfg = map[type]; if (!cfg) return callback();
+            const el = document.getElementById(cfg.id); el.classList.add('active'); cfg.sound(); triggerFlashAndShake();
+            setTimeout(() => { el.classList.remove('active'); callback(); }, cfg.time);
+        }
+
+        function spawnMoneyRain() { const layer = document.getElementById('fxLayer'); for (let i=0;i<24;i++){ const bill=document.createElement('div'); bill.className='bill-note'; bill.innerText='10 ЧЕРВОНЦЕВ'; bill.style.left=`${Math.random()*92}vw`; bill.style.animationDuration=`${Math.random()*2+2.2}s`; bill.style.animationDelay=`${Math.random()*0.8}s`; layer.appendChild(bill); setTimeout(()=>bill.remove(),4500); } }
+
+        // === 4. СОХРАНЕНИЕ ===
+        const SAVE_KEY = 'woland_quest_save_v7', ENDINGS_KEY = 'woland_unlocked_endings_v7';
+        let unlockedEndings = JSON.parse(localStorage.getItem(ENDINGS_KEY) || '[]');
+        let state = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') || { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930', timeJumps: 0 };
+
+        function saveSession() { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); const toast = document.getElementById('saveToast'); toast.classList.add('show'); clearTimeout(toast._timer); toast._timer = setTimeout(() => toast.classList.remove('show'), 1400); }
+
+        function resetProgress() { state = { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930', timeJumps: 0 }; localStorage.removeItem(SAVE_KEY); document.body.className = ''; document.getElementById('spinningSkull').classList.remove('visible'); updateHUD(); loadNode('start'); }
+
+        // === 5. СЮЖЕТ (ПОЛНЫЕ ТЕКСТЫ) ===
+        const storyNodes = {
+            start: {
+                era: "1930", chapter: "Глава I · Москва 1930-х · Патриаршие пруды", title: "Разговор с незнакомцем", speaker: "✦ Рассказчик",
+                text: "Однажды весною, в час небывало жаркого заката, на Патриарших прудах появились двое граждан. Первый — Михаил Александрович Берлиоз, председатель правления МАССОЛИТа, и его спутник — молодой поэт Иван Николаевич Понырев, пишущий под псевдонимом Бездомный. Вы сидите на соседней липовой аллее и слышите, как их горячий спор о судьбе прерывает высокий иностранец в сером костюме, с тростью, набалдашник которой выполнен в виде чёрного пуделя...",
+                choices: [
+                    { text: "Подсесть ближе и вступить в спор о судьбе и управлении миром", next: "patriarch_argue", sanityDelta: -15, deed: "Вступили в философский спор на Патриарших" },
+                    { text: "Молча прислушаться к пророчеству иностранца об Аннушке и масле", next: "patriarch_listen", sanityDelta: -5, item: "Золотой портсигар", deed: "Прислушались к пророчеству Мессира" }
+                ]
+            },
+            patriarch_argue: {
+                era: "1930", chapter: "Глава I · Москва 1930-х · Патриаршие пруды", title: "Кирпич ни с того ни с сего...", speaker: "👁 Воланд",
+                text: "Незнакомец медленно поворачивает к вам голову, и вы замечаете, что глаза у него разные: правый — чёрный, мёртвый, а левый — зелёный, безумный. «Помилуйте! — мягко, но с ледяной усмешкой произносит он. — Но чтобы управлять, нужно, как-никак, иметь точный план на некоторый, хоть сколько-нибудь приличный срок. Позвольте же вас спросить, как же может управлять человек, если он не только лишён возможности составить какой-нибудь план хотя бы на смехотворно короткий срок, ну, лет, скажем, в тысячу, но не может ручаться даже за свой собственный завтрашний день?»",
+                choices: [
+                    { text: "Согласиться с Берлиозом: «Вздор! Вся жизнь человека в его руках!»", next: "tram_tragedy", sanityDelta: -25, deed: "Отрицали высшую волю перед самым Сатаной", cutscene: "tram" },
+                    { text: "Спросить: «А кто же тогда дёргает за ниточки, мессир?»", next: "tram_tragedy", sanityDelta: 0, item: "Визитка профессора", deed: "Первым назвали незнакомца Мессиром", cutscene: "tram" }
+                ]
+            },
+            patriarch_listen: {
+                era: "1930", chapter: "Глава I · Москва 1930-х · Патриаршие пруды", title: "Аннушка уже купила масло", speaker: "👁 Воланд",
+                text: "Иностранец прищуривает зелёный глаз и смотрит на вас с явным одобрением: «Вот человек, который умеет слушать. Скажите им, молодой человек, что всё уже решено: Аннушка уже купила подсолнечное масло, и не только купила, но даже и разлила. Так что заседание не состоится». Он поднимается со скамьи, оставляя на дереве тяжёлый золотой портсигар с искрящимся алмазным треугольником.",
+                choices: [
+                    { text: "Броситься вслед за Берлиозом к турникету, чтобы спасти его!", next: "tram_tragedy", sanityDelta: -15, deed: "Пытались предотвратить трагедию на рельсах", cutscene: "tram" },
+                    { text: "Остаться на скамье и наблюдать, как сбывается предсказание", next: "tram_tragedy", sanityDelta: -10, deed: "Хладнокровно наблюдали за исполнением рока", cutscene: "tram" }
+                ]
+            },
+            tram_tragedy: {
+                era: "1930", chapter: "Глава I · Москва 1930-х · Развязка", title: "Луна рассыпалась на куски", speaker: "🐈 Бегемот",
+                text: "Визг тормозов разрывает тишину. Красный трамвай, сверкая искрами, налетает на турникет. Берлиоз поскальзывается на разлитом масле... Иван Бездомный в ужасе хватается за голову, а по тротуару неспешно удаляется длинный гражданин в клетчатом пиджаке и огромный чёрный кот, деловито протягивающий кондукторше гривенник.",
+                choices: [
+                    { text: "Побежать за Иваном Бездомным в погоню за консультантом", next: "bad_apartment", sanityDelta: -15, deed: "Бежали за Бездомным в погоне за Сатаной" },
+                    { text: "Отправиться вечером в театр Варьете на сеанс магии", next: "variety_theatre", sanityDelta: -10, deed: "Отправились в Варьете на сеанс", fx: "money" }
+                ]
+            },
+            bad_apartment: {
+                era: "1930", chapter: "Глава II · Квартира № 50", title: "Пробуждение Стёпы", speaker: "🎭 Коровьев",
+                text: "Утро в квартире № 50 на Садовой. Директор Варьете Стёпа Лиходеев с ужасом смотрит на иностранца в чёрном берете, пьющего коньяк у зеркала. Коровьев ухмыляется: «Подписали контракт с профессором чёрной магии, а сами забыли? Ну-с, Азазелло, пора отправить гражданина директора на свежий морской воздух!»",
+                choices: [
+                    { text: "Попытаться остановить Азазелло и спасти Лиходеева", next: "yalta_teleport", sanityDelta: -15, deed: "Пытались спасти Стёпу от телепортации", cutscene: "yalta" },
+                    { text: "Выпить рюмку коньяка с Воландом и посмотреть на фокус", next: "yalta_teleport", sanityDelta: -5, item: "Перстень Воланда", deed: "Выпили коньяк с Мессиром", cutscene: "yalta" }
+                ]
+            },
+            yalta_teleport: {
+                era: "1930", chapter: "Глава III · Берег Чёрного моря", title: "Пижама на ялтинском молу", speaker: "☀ Стёпа",
+                text: "Секунда — и московская квартира исчезает! Вы стоите на солнечном каменном молу в Ялте рядом с ошалевшим Лиходеевым в ночной рубашке и туфлях на босу ногу. Прохожие смотрят на вас как на сумасшедших, а в кармане у вас оказывается странная визитка с золотым обрезом.",
+                choices: [
+                    { text: "Отправить срочную телеграмму-молнию в Москву в Варьете", next: "variety_theatre", sanityDelta: 10, deed: "Отправили телеграмму из Ялты в Москву" },
+                    { text: "[Артефакт] Коснуться Перстня Воланда и вернуться в Москву", next: "variety_theatre", reqItem: "Перстень Воланда", sanityDelta: 15, deed: "Вернулись из Ялты силой перстня" }
+                ]
+            },
+            variety_theatre: {
+                era: "1930", chapter: "Глава IV · Театр Варьете", title: "Сеанс чёрной магии", speaker: "🎭 Коровьев",
+                text: "На сцене Варьете сидит в кресле сам Воланд, а клетчатый Фагот и кот Бегемот устраивают невероятное представление! С потолка на зрителей сыплется дождь из хрустящих червонцев, а конферансье Бенгальскому на глазах у публики отрывают голову и приставляют обратно!",
+                choices: [
+                    { text: "Поймать падающий с потолка червонец на память", next: "torgsin_chaos", sanityDelta: -10, item: "Червонец Варьете", deed: "Поймали червонец на сеансе" },
+                    { text: "[Артефакт] Вернуть Коровьеву забытый на прудах портсигар", next: "torgsin_chaos", reqItem: "Золотой портсигар", sanityDelta: 15, item: "Билет на Бал", deed: "Вернули портсигар Фаготу" }
+                ]
+            },
+            torgsin_chaos: {
+                era: "1930", chapter: "Глава V · Погром в Торгсине", title: "Не шалю, никого не трогаю...", speaker: "🐈 Кот Бегемот",
+                text: "В валютном магазине «Торгсин» гражданин в треснувшем пенсне и огромный чёрный кот с примусом в лапах уплетают мандарины! Гремит выстрел из браунинга, занавески вспыхивают пламенем, а Бегемот подмигивает вам: «Заглянем в Дом Грибоедова, там нынче жарко!»",
+                choices: [
+                    { text: "[Артефакт] Расплатиться Червонцем Варьете и отправиться в Грибоедов", next: "griboedov_fire", reqItem: "Червонец Варьете", sanityDelta: 10, deed: "Оплатили погром в Торгсине", fx: "gunshot" },
+                    { text: "Выбежать из дыма вслед за Коровьевым в ресторан МАССОЛИТа", next: "griboedov_fire", sanityDelta: -15, deed: "Убежали из горящего Торгсина", fx: "gunshot" }
+                ]
+            },
+            griboedov_fire: {
+                era: "1930", chapter: "Глава VI · Дом Грибоедова", title: "Бегемот и примус", speaker: "🎭 Коровьев",
+                text: "У входа в элитный ресторан литераторов строгая вахтёрша требует удостоверение МАССОЛИТа. Коровьев возмущённо всплёскивает руками: «Чтобы убедиться в том, что Достоевский — писатель, неужели же нужно спрашивать у него удостоверение?!» В этот момент Бегемот подносит спичку к примусу... Пламя охватывает занавески, а из огня вдруг выступает знойное солнце Древнего Ершалаима.",
+                choices: [
+                    { text: "Выхватить из огня листы рукописи и шагнуть в зной Ершалаима", next: "yershalaim_pilate", sanityDelta: -10, item: "Пепел рукописи", deed: "Спасли рукопись из огня", cutscene: "fire" },
+                    { text: "Погрузиться в видение о прокураторе Понтии Пилате", next: "yershalaim_pilate", sanityDelta: -15, deed: "Увидели видение о Пилате", cutscene: "eclipse" }
+                ]
+            },
+            yershalaim_pilate: {
+                era: "yershalaim", chapter: "Глава VII · Ершалаим · Дворец Ирода", title: "Допрос бродячего философа", speaker: "☀️ Понтий Пилат",
+                text: "Белая колоннада дворца. Прокуратор Понтий Пилат морщится от головной боли, глядя на связанного Иешуа Га-Ноцри. Пилат поворачивается к вам: «Скажи мне, странник, есть ли на свете порок хуже трусости?»",
+                choices: [
+                    { text: "«Нет, игемон. Трусость — самый тяжкий порок»", next: "yershalaim_golgotha", sanityDelta: 15, deed: "Отвергли трусость перед Пилатом" },
+                    { text: "Тайно передать Иешуа глоток воды и взять древнюю монету", next: "yershalaim_golgotha", sanityDelta: 10, item: "Тетрадрахма", deed: "Проявили милосердие в Ершалаиме" }
+                ]
+            },
+            yershalaim_golgotha: {
+                era: "yershalaim", chapter: "Глава VIII · Лысая Гора", title: "Тьма накрыла город", speaker: "⚡ Левий Матвей",
+                text: "На вершине Лысой Горы стоят три креста. Палящее солнце внезапно перекрывается чёрным диском, бьют молнии, а в ночном саду внизу сверкает кинжал начальника тайной стражи Афрания... Грозовая туча сгущается и переносит вас в неоновую Москву 2026 года.",
+                choices: [
+                    { text: "Смотреть, как тьма переносит вас в 2026 год", next: "modern_moscow_club", sanityDelta: -15, deed: "Прошли сквозь тьму в будущее", cutscene: "golgotha" }
+                ]
+            },
+            modern_moscow_club: {
+                era: "modern", chapter: "Глава IX · Москва 2026 · Башня «Федерация»", title: "Сеанс чёрной магии в цифровую эпоху", speaker: "💠 Воланд (CEO)",
+                text: "Неоновые огни ночного мегаполиса. В закрытом пентхаусе на 85-м этаже проходит закрытый стрим Воланда: вместо бумажных червонцев на смартфоны гостей падают цифровые токены, а Коровьев в дизайнерском костюме ведёт шоу. На экране мигает надпись: «СИСТЕМА ВЗЛОМАНА».",
+                choices: [
+                    { text: "[Артефакт] Показать охране древнюю Тетрадрахму из Ершалаима", next: "modern_master_archive", reqItem: "Тетрадрахма", sanityDelta: 20, deed: "Открыли VIP-уровень древней монетой", cutscene: "cyber" },
+                    { text: "[Эффект бабочки] Вспомнить урок милосердия и помочь незнакомке", next: "modern_master_archive", reqDeed: "Проявили милосердие в Ершалаиме", sanityDelta: 15, deed: "Спасли Маргариту в мегаполисе" },
+                    { text: "Попытаться взломать трансляцию и разоблачить фокусы свиты", next: "modern_master_archive", sanityDelta: -20, deed: "Пытались взломать стрим Мессира", cutscene: "cyber" }
+                ]
+            },
+            modern_master_archive: {
+                era: "modern", chapter: "Глава X · Цифровой архив", title: "Рукописи не горят и в облаке", speaker: "💻 Современный Мастер",
+                text: "В стеклянной студии молодой писатель в отчаянии пытается удалить файл своего романа с сервера — но кнопка «Удалить» не срабатывает! Рядом появляется Азазелло в кожаной куртке с золотым футляром.",
+                choices: [
+                    { text: "[Эффект бабочки] Синхронизировать спасённый Пепел рукописи с сервером!", next: "great_ball", reqDeed: "Спасли рукопись из огня", sanityDelta: 25, deed: "Соединили рукопись 1930-х и 2026" },
+                    { text: "Принять приглашение Азазелло на Великий Бал вне времени", next: "great_ball", sanityDelta: -10, deed: "Приняли приглашение на Бал", cutscene: "flight" }
+                ]
+            },
+            great_ball: {
+                era: "1930", chapter: "Глава XI · Великий бал вне времени", title: "Схождение трёх лун", speaker: "👁 Воланд",
+                text: "Полночь пробила одновременно во всех эпохах: золотое солнце Ершалаима, кровавая луна 1930-х и неоновый свет 2026 года сливаются над троном Мессира. Воланд поднимает чашу: «Вы прошли сквозь века. Чего же вы попросите в награду?»",
+                choices: [
+                    { text: "[Артефакт] «Верните Мастеру его роман и покой во всех мирах!»", next: "sparrow_hills", reqItem: "Пепел рукописи", sanityDelta: 30, deed: "Выпросили покой для Мастера", cutscene: "moons" },
+                    { text: "«Пощадите несчастную Фриду, мессир!»", next: "sparrow_hills", sanityDelta: 20, deed: "Подарили прощение Фриде", cutscene: "moons" },
+                    { text: "«Хочу стать хранителем времени в вашей свите!»", next: "sparrow_hills", sanityDelta: -25, deed: "Присягнули на верность Мессиру", cutscene: "moons" }
+                ]
+            },
+            sparrow_hills: {
+                era: "1930", chapter: "Глава XII · Воробьёвы горы", title: "Прощальный свист перед вечностью", speaker: "🐈 Бегемот",
+                text: "Перед рассветом свита Воланда останавливается на Воробьёвых горах. Внизу раскинулась Москва. Воланд кивает Фаготу и Бегемоту: «Свистните напоследок, но только без членовредительства!»",
+                choices: [
+                    { text: "Шагнуть навстречу свету и вечному приюту вместе с Мастером", next: "ending_peace", fx: "whistle", endFx: "end-fx-peace" },
+                    { text: "Обернуться в демонического всадника и улететь в бездну ночи", next: "ending_retinue", fx: "whistle", endFx: "end-fx-retinue" },
+                    { text: "[Безумие] Потерять границу между явью и сном на краю обрыва", next: "ending_madness", fx: "whistle", endFx: "end-fx-madness" }
+                ]
+            },
+            ending_hospital: { isEnding: true, endFx: "end-fx-hospital", chapter: "Финал I · Успокоение", title: "Сон в белых стенах", speaker: "✚ Профессор Стравинский", text: "Вы выбрали спокойствие разума. Укол успокоительного стирает из памяти разноцветные глаза незнакомца, чёрного кота и отрезанную голову Берлиоза. Лишь каждую весну в полнолуние вас необъяснимо тянет прогуляться к Патриаршим прудам..." },
+            ending_mortal: { isEnding: true, endFx: "end-fx-mortal", chapter: "Финал II · Обычная жизнь", title: "Москва засыпает", speaker: "✦ Рассказчик", text: "Вы закрыли дверь перед посланцем тьмы. На следующее утро Москва жила своей обычной жизнью: кто-то находил в карманах вместо червонцев этикетки от нарзана, а вы так и не узнали, какой великий полёт пропустили этой ночью." },
+            ending_peace: { isEnding: true, endFx: "end-fx-peace", chapter: "Финал III · Истинная концовка", title: "Прощение и вечный приют", speaker: "👁 Воланд", text: "Воланд улыбается: «Браво! Никогда и ничего не просите! Сами предложат и сами всё дадут». Рукописи не горят — роман Мастера возвращён из пепла, а вы вместе с Мастером и Маргаритой уноситесь на чёрных конях навстречу вечному покою и свету." },
+            ending_retinue: { isEnding: true, endFx: "end-fx-retinue", chapter: "Финал IV · Тёмная концовка", title: "Новый спутник Мессира", speaker: "🎭 Коровьев и Бегемот", text: "Коровьев отвешивает вам театральный поклон, а Бегемот торжественно вручает вам стопку чистого спирта! Тьма, пришедшая со Средиземного моря, накрыла город, и вы улетаете в ночное небо в свите самого Воланда." },
+            ending_madness: { isEnding: true, endFx: "end-fx-madness", chapter: "Финал V · Секретная концовка", title: "В плену полнолуния", speaker: "👁 Тень Воланда", text: "Ваш рассудок не выдержал прикосновения вечности. Вы остались стоять на Воробьёвых горах, глядя, как чёрные кони растворяются в лунной дорожке, и с тех пор каждое полнолуние слышите тихий смех кота Бегемота за спиной." }
+        };
+
+        // === 6. ДВИЖОК ===
+        let typingTimer; let currentFullText = ""; let isTyping = false;
+        function typeText(text) { clearInterval(typingTimer); const textEl = document.getElementById('storyText'); const hintEl = document.getElementById('skipHint'); textEl.textContent = ""; currentFullText = text; isTyping = true; hintEl.style.opacity = "1"; let i = 1; typingTimer = setInterval(() => { if (i <= text.length) { textEl.textContent = text.slice(0, i); if (i % 3 === 0) playTick(); i++; } else { finishTyping(); } }, 18); }
+        function finishTyping() { if (!isTyping) return; clearInterval(typingTimer); document.getElementById('storyText').textContent = currentFullText; document.getElementById('skipHint').style.opacity = "0"; isTyping = false; }
+
+        function updateHUD() {
+            state.sanity = Math.max(0, Math.min(100, state.sanity));
+            document.getElementById('sanityFill').style.width = state.sanity + '%';
+            document.getElementById('sanityText').innerText = state.sanity + '%';
+            document.body.classList.toggle('low-sanity', state.sanity <= 20);
+            document.getElementById('endingsBadge').innerText = `Концовки: ${unlockedEndings.length} / 5`;
+            const invBox = document.getElementById('inventoryBox');
+            if (state.inventory.length === 0) { invBox.innerHTML = `<span>Артефакты:</span><span style="color: #8a8076; font-style: italic;">пусто</span>`; } 
+            else { invBox.innerHTML = `<span>Артефакты:</span>` + state.inventory.map(item => `<span class="item-badge">✦ ${item}</span>`).join(''); }
+        }
+
+        function loadNode(nodeKey) {
+            const node = storyNodes[nodeKey] || storyNodes.start;
+            state.currentNode = nodeKey;
+            
+            if (state.currentEra !== node.era) {
+                state.timeJumps = (state.timeJumps || 0) + 1;
+            }
+            
+            saveSession();
+            setEra(node.era || '1930');
+
+            document.getElementById('chapterLabel').innerText = node.chapter;
+            document.getElementById('sceneTitle').innerText = node.title;
+            document.getElementById('speakerTag').innerText = node.speaker;
+            typeText(node.text);
+            const choicesBox = document.getElementById('choicesList'); choicesBox.innerHTML = '';
+
+            if (node.isEnding) {
+                if (!unlockedEndings.includes(nodeKey)) { unlockedEndings.push(nodeKey); localStorage.setItem(ENDINGS_KEY, JSON.stringify(unlockedEndings)); }
+                updateHUD();
+                document.body.className = ''; 
+                setEra('1930');
+                if (node.endFx) document.body.classList.add(node.endFx);
+                
+                const creditsDiv = document.createElement('div'); creditsDiv.className = 'credits-box';
+                const deedsHtml = state.deeds.length > 0 ? state.deeds.map(d => `<li>${d}</li>`).join('') : '<li>Прошли путь молчаливым наблюдателем</li>';
+                creditsDiv.innerHTML = `
+                  <div class="credits-title">✦ Хроника вашей недолгой жизни ✦</div>
+                  <ul class="deeds-list">${deedsHtml}</ul>
+                  <div style="text-align:center; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.9rem; margin-bottom: 1rem;">Рассудок: ${state.sanity}% · Артефактов: ${state.inventory.length} · Прыжков во времени: ${state.timeJumps}</div>
+                  <div class="credits-footer">ПО МОТИВАМ РОМАНА М. А. БУЛГАКОВА «МАСТЕР И МАРГАРИТА»<br>СЦЕНАРИЙ И ВИЗУАЛИЗАЦИЯ: ХРОНИКИ МЕССИРА · 2026</div>`;
+                choicesBox.appendChild(creditsDiv);
+
+                const restartBtn = document.createElement('button');
+                restartBtn.className = 'choice-btn artifact-choice'; restartBtn.style.marginTop = '1.2rem';
+                restartBtn.innerHTML = `<span>↻ Начать новую сессию</span><span class="choice-tag">Рестарт</span>`;
+                restartBtn.onclick = resetProgress; choicesBox.appendChild(restartBtn);
+                return;
+            }
+
+            node.choices.forEach(choice => {
+                if (choice.reqItem && !state.inventory.includes(choice.reqItem)) return;
+                if (choice.reqDeed && !state.deeds.includes(choice.reqDeed)) return;
+
+                const btn = document.createElement('button');
+                btn.className = choice.reqItem || choice.reqDeed ? 'choice-btn artifact-choice' : 'choice-btn';
+                let tagHtml = '';
+                if (choice.reqItem) tagHtml = `<span class="choice-tag">★ ${choice.reqItem}</span>`;
+                else if (choice.reqDeed) tagHtml = `<span class="choice-tag">🦋 Эффект бабочки</span>`;
+                else if (choice.item) tagHtml = `<span class="choice-tag">+ ${choice.item}</span>`;
+                else if (choice.sanityDelta < 0) tagHtml = `<span class="choice-tag">${choice.sanityDelta}% рассудка</span>`;
+                else if (choice.sanityDelta > 0) tagHtml = `<span class="choice-tag">+${choice.sanityDelta}% рассудка</span>`;
+
+                btn.innerHTML = `<span>${choice.text}</span>${tagHtml}`;
+                btn.onclick = () => {
+                    if (choice.sanityDelta) state.sanity += choice.sanityDelta;
+                    if (choice.item && !state.inventory.includes(choice.item)) state.inventory.push(choice.item);
+                    if (choice.deed) state.deeds.push(choice.deed);
+                    updateHUD();
+                    if (choice.fx === 'money') spawnMoneyRain();
+                    if (choice.fx === 'gunshot') { playGunshot(); triggerFlashAndShake(); }
+                    if (choice.fx === 'whistle') playWhistleSound();
+                    if (choice.cutscene) runCutscene(choice.cutscene, () => loadNode(choice.next));
+                    else loadNode(choice.next);
+                };
+                choicesBox.appendChild(btn);
             });
+        }
 
-            const link = card.querySelector('a');
-            if (link) {
-                link.addEventListener('click', (e) => {
-                    const url = link.getAttribute('href');
-                    if (!url || isTransitioning) return;
-                    e.preventDefault();
-                    isTransitioning = true;
-                    window.portalVortexActive = true;
-                    playTone(80, 220, 1.3, 'sawtooth', 0.25);
-                    document.body.classList.add('portal-transition');
-                    setTimeout(() => document.body.classList.add('portal-flash'), 1100);
-                    setTimeout(() => { window.location.href = url; }, 1450);
-                });
-            }
-        });
+        // === 7. CANVAS (УМНЫЕ ЧАСТИЦЫ) ===
+        const canvas = document.getElementById('magic-canvas'); const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
 
-        const catQuotes = [
-            "«Не шалю, никого не трогаю, починяю примус...»",
-            "«Разве я позволил бы себе налить даме водки? Это чистый спирт!»",
-            "«Поздравляю вас, гражданин, соврамши!»"
-        ];
-        const catSpeech = document.getElementById('catSpeech');
-        document.getElementById('catSvg').addEventListener('click', () => {
-            playTone(380, 620, 0.35, 'triangle', 0.15);
-            catSpeech.innerText = catQuotes[Math.floor(Math.random() * catQuotes.length)];
-            catSpeech.classList.add('show');
-            clearTimeout(catSpeech._t);
-            catSpeech._t = setTimeout(() => catSpeech.classList.remove('show'), 3000);
-        });
-
-        moon.addEventListener('click', () => {
-            if (isTransitioning) return;
-            playTone(180, 90, 0.5, 'sine', 0.15);
-            moon.style.filter = moon.style.filter ? '' : 'hue-rotate(-45deg) saturate(2)';
-        });
-
-        quoteBox.addEventListener('dblclick', () => {
-            const secret = document.getElementById('shadowSecret');
-            playTone(110, 330, 0.7, 'sawtooth', 0.15);
-            secret.classList.add('active');
-            setTimeout(() => secret.classList.remove('active'), 2200);
-        });
-
-        let keyBuf = '';
-        window.addEventListener('keydown', (e) => {
-            keyBuf = (keyBuf + e.key).slice(-3);
-            if (keyBuf === '666') {
-                playTone(90, 440, 1.0, 'sawtooth', 0.22);
-                for (let i = 0; i < 28; i++) {
-                    const b = document.createElement('div');
-                    b.className = 'easter-bill';
-                    b.innerText = '10 ЧЕРВОНЦЕВ';
-                    b.style.left = `${Math.random() * 94}vw`;
-                    b.style.animationDuration = `${Math.random() * 2 + 2}s`;
-                    document.body.appendChild(b);
-                    setTimeout(() => b.remove(), 4200);
-                }
-                keyBuf = '';
-            }
-        });
-
-        const canvas = document.getElementById('vortex-canvas');
-        const ctx = canvas.getContext('2d');
-        let w = canvas.width = window.innerWidth;
-        let h = canvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-        });
-
-        const particles = Array.from({ length: 80 }, () => ({
-            x: Math.random() * w, y: Math.random() * h,
-            r: Math.random() * 2 + 0.5,
-            vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8,
-            color: Math.random() > 0.6 ? '245, 197, 66' : '230, 25, 25',
-            alpha: Math.random() * 0.6 + 0.2
+        const sparks = Array.from({ length: 80 }, () => ({
+            x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + 0.7,
+            vx: (Math.random() - 0.5) * 0.5, vy: -(Math.random() * 0.65 + 0.2),
+            gold: Math.random() > 0.4, alpha: Math.random() * 0.65 + 0.2
         }));
 
-        function renderVortex() {
+        function animateSparks() {
             ctx.clearRect(0, 0, w, h);
-            const cx = w / 2; const cy = h / 2;
-
-            particles.forEach(p => {
-                if (window.portalVortexActive) {
-                    const dx = cx - p.x; const dy = cy - p.y;
-                    const dist = Math.hypot(dx, dy) || 1;
-                    p.x += (dx / dist) * 10 - (dy / dist) * 5;
-                    p.y += (dy / dist) * 10 + (dx / dist) * 5;
-                    p.alpha = Math.min(1, p.alpha + 0.05);
+            const era = state.currentEra || '1930';
+            sparks.forEach(s => {
+                if (era === 'yershalaim') {
+                    s.x += Math.abs(s.vx) * 3.5 + 1.2; s.y += Math.sin(s.x * 0.02) * 0.6;
+                    if (s.x > w + 10) { s.x = -10; s.y = Math.random() * h; }
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 1.1, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(252, 211, 77, ${s.alpha * 0.85})`; ctx.fill();
+                } else if (era === 'modern') {
+                    s.y += Math.abs(s.vy) * 4.5 + 1.8;
+                    if (s.y > h + 15) { s.y = -15; s.x = Math.random() * w; }
+                    ctx.fillStyle = s.gold ? `rgba(168, 85, 247, ${s.alpha})` : `rgba(6, 182, 212, ${s.alpha})`;
+                    ctx.fillRect(s.x, s.y, 1.8, 11);
                 } else {
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-                    if (p.x < -10) p.x = w + 10;
-                    if (p.x > w + 10) p.x = -10;
+                    s.x += s.vx; s.y += s.vy;
+                    if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.gold ? `rgba(245, 197, 66, ${s.alpha})` : `rgba(230, 25, 25, ${s.alpha})`; ctx.fill();
                 }
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`; ctx.fill();
             });
-            requestAnimationFrame(renderVortex);
+            requestAnimationFrame(animateSparks);
         }
-        renderVortex();
+        animateSparks();
+
+        if (state.skullActive) document.getElementById('spinningSkull').classList.add('visible');
+        updateHUD();
+        loadNode(state.currentNode);
     </script>
 </body>
 </html>
