@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Хроники Мессира: Интерактивный квест — Мастер и Маргарита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090304;
+            --crimson: #e61919;
+            --gold: #f5c542;
+            --text: #f7f3eb;
+            --text-soft: #d4cbc0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at 50% 20%, #210509 0%, #090304 80%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5.5rem 1.2rem 3rem;
+            overflow-x: hidden;
+            transition: background 0.8s ease;
+        }
+
+        /* Верхняя панель */
+        .top-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .nav-btn {
+            pointer-events: auto;
+            text-decoration: none;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 10px 18px;
+            background: rgba(20, 6, 8, 0.85);
+            border: 1px solid rgba(245, 197, 66, 0.4);
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: var(--crimson);
+            color: #fff;
+            border-color: var(--crimson);
+            box-shadow: 0 0 20px rgba(230, 25, 25, 0.6);
+        }
+
+        /* Вспышка и тряска для драматичных сцен */
+        .flash-overlay {
+            position: fixed; inset: 0;
+            background: #ff0000;
+            opacity: 0; pointer-events: none;
+            z-index: 999;
+        }
+        .flash-active { animation: bloodFlash 1s ease-out forwards; }
+        @keyframes bloodFlash {
+            0% { opacity: 0.85; }
+            100% { opacity: 0; }
+        }
+
+        .shake-screen { animation: shake 0.45s ease; }
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-8px, 5px); }
+            40% { transform: translate(8px, -5px); }
+            60% { transform: translate(-5px, -3px); }
+            80% { transform: translate(5px, 3px); }
+        }
+
+        /* Основное окно квеста */
+        .quest-wrapper {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        /* Панель статуса (Рассудок и Артефакты) */
+        .hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: rgba(22, 6, 9, 0.88);
+            border: 1px solid rgba(245, 197, 66, 0.3);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .sanity-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--gold);
+        }
+
+        .sanity-track {
+            width: 140px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sanity-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--crimson), var(--gold));
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .inventory-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            flex-wrap: wrap;
+        }
+
+        .item-badge {
+            padding: 4px 10px;
+            background: rgba(230, 25, 25, 0.18);
+            border: 1px solid rgba(245, 197, 66, 0.45);
+            border-radius: 4px;
+            color: var(--gold);
+            font-weight: 600;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        /* Карточка сцены */
+        .scene-card {
+            background: linear-gradient(155deg, rgba(36, 9, 13, 0.94), rgba(14, 3, 5, 0.97));
+            border: 1px solid rgba(230, 25, 25, 0.55);
+            border-top: 3px solid var(--gold);
+            border-radius: 8px;
+            padding: 2.4rem 2.2rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(230, 25, 25, 0.2);
+            position: relative;
+        }
+
+        .chapter-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--crimson);
+            margin-bottom: 0.4rem;
+        }
+
+        .scene-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+            text-shadow: 0 0 15px rgba(245, 197, 66, 0.3);
+        }
+
+        /* Плашка персонажа */
+        .speaker-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(245, 197, 66, 0.12);
+            border-left: 3px solid var(--gold);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .story-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            line-height: 1.65;
+            color: var(--text);
+            min-height: 120px;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+
+        .skip-hint {
+            font-size: 0.78rem;
+            color: #8a8076;
+            text-align: right;
+            margin-top: -1.4rem;
+            margin-bottom: 1.4rem;
+            font-style: italic;
+            transition: opacity 0.3s;
+        }
+
+        /* Кнопки выбора */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .choice-btn {
+            text-align: left;
+            padding: 1.1rem 1.4rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(230, 25, 25, 0.4);
+            border-radius: 4px;
+            color: var(--text-soft);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            line-height: 1.45;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .choice-btn:hover {
+            background: rgba(230, 25, 25, 0.2);
+            border-color: var(--gold);
+            color: #fff;
+            transform: translateX(6px);
+            box-shadow: 0 0 20px rgba(245, 197, 66, 0.25);
+        }
+
+        .choice-tag {
+            font-size: 0.78rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(245, 197, 66, 0.15);
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .scene-card { padding: 1.8rem 1.3rem; }
+            .story-text { font-size: 1.3rem; }
+            .sanity-track { width: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-overlay" id="flashOverlay"></div>
+
+    <nav class="top-nav">
+        <a href="index.html" class="nav-btn">← На главную</a>
+        <button class="nav-btn" id="soundBtn">🔊 Звук: ВКЛ</button>
+    </nav>
+
+    <main class="quest-wrapper" id="questWrapper">
+        <div class="hud-bar">
+            <div class="sanity-box">
+                <span>🕯️ Рассудок:</span>
+                <div class="sanity-track"><div class="sanity-fill" id="sanityFill"></div></div>
+                <span id="sanityText">100%</span>
+            </div>
+            <div class="inventory-box" id="inventoryBox">
+                <span>Артефакты:</span>
+                <span style="color: #8a8076; font-style: italic;">пусто</span>
+            </div>
+        </div>
+
+        <section class="scene-card" id="sceneCard">
+            <div class="chapter-label" id="chapterLabel">Глава I · Патриаршие пруды</div>
+            <h1 class="scene-title" id="sceneTitle">Закат на Патриарших</h1>
+            <div class="speaker-tag" id="speakerTag">👁️ Незнакомец</div>
+            <div class="story-text" id="storyText" onclick="finishTyping()"></div>
+            <div class="skip-hint" id="skipHint">Нажмите на текст, чтобы ускорить появление</div>
+            <div class="choices-list" id="choicesList"></div>
+        </section>
+    </main>
+
+    <script>
+        // --- ЗВУКОВОЙ ДВИЖОК (Web Audio API) ---
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        let soundEnabled = true;
+
+        document.getElementById('soundBtn').addEventListener('click', (e) => {
+            soundEnabled = !soundEnabled;
+            e.target.innerText = soundEnabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ВЫКЛ';
+        });
+
+        function playTick() {
+            if (!soundEnabled) return;
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(600 + Math.random() * 150, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.03);
+        }
+
+        function triggerDramaEffect() {
+            const flash = document.getElementById('flashOverlay');
+            const wrapper = document.getElementById('questWrapper');
+            
+            flash.classList.remove('flash-active');
+            void flash.offsetWidth;
+            flash.classList.add('flash-active');
+
+            wrapper.classList.remove('shake-screen');
+            void wrapper.offsetWidth;
+            wrapper.classList.add('shake-screen');
+        }
+
+        // --- СОСТОЯНИЕ ИГРОКА ---
+        let state = {
+            sanity: 100,
+            inventory: []
+        };
+
+        // --- СЮЖЕТНЫЕ УЗЛЫ ---
+        const storyNodes = {
+            start: {
+                chapter: "Глава I · Патриаршие пруды",
+                title: "Разговор с незнакомцем",
+                speaker: "📖 Рассказчик",
+                text: "Однажды весною, в час небывало жаркого заката, на Патриарших прудах появились двое: редактор Михаил Берлиоз и поэт Иван Бездомный. Вы сидите на соседней скамье и слышите, как к ним подсаживается высокий иностранец с тростью, набалдашник которой выполнен в виде головы пуделя...",
+                choices: [
+                    { text: "Подсесть ближе и вступить в спор о судьбе и управлении миром", next: "patriarch_argue", sanityDelta: -15 },
+                    { text: "Молча прислушаться к пророчеству иностранца об Аннушке и масле", next: "patriarch_listen", sanityDelta: -5, item: "🪙 Золотой портсигар" }
+                ]
+            },
+            patriarch_argue: {
+                chapter: "Глава I · Патриаршие пруды",
+                title: "Кирпич ни с того ни с сего...",
+                speaker: "👁️ Воланд",
+                text: "Незнакомец поворачивает к вам разноцветные глаза — правый чёрный, левый зелёный: «Помилуйте! Но чтобы управлять, нужно, как-никак, иметь точный план на некоторый, хоть сколько-нибудь приличный срок. Как же может управлять человек, если он не только лишён возможности составить план хотя бы на смехотворно короткий срок, ну, лет, скажем, в тысячу, но не может ручаться даже за свой собственный завтрашний день?»",
+                choices: [
+                    { text: "Согласиться с Берлиозом: «Вздор! Вся жизнь человека в его руках!»", next: "tram_tragedy", sanityDelta: -25, drama: true },
+                    { text: "Спросить: «А кто же тогда дергает за ниточки, мессир?»", next: "tram_tragedy", sanityDelta: 0, item: "🔮 Пророчество Воланда", drama: true }
+                ]
+            },
+            patriarch_listen: {
+                chapter: "Глава I · Патриаршие пруды",
+                title: "Аннушка уже купила масло",
+                speaker: "👁️ Воланд",
+                text: "Иностранец усмехается, глядя на вас с одобрением: «Вот человек, который умеет слушать. Скажите им, молодой человек: Аннушка уже купила подсолнечное масло, и не только купила, но даже и разлила. Так что заседание не состоится». На скамье рядом с вами блестит оставленный им золотой портсигар с алмазным треугольником.",
+                choices: [
+                    { text: "Броситься вслед за Берлиозом к турникету, чтобы предупредить его!", next: "tram_tragedy", sanityDelta: -15, drama: true },
+                    { text: "Остаться на скамье и наблюдать за тем, как сбывается предсказание", next: "tram_tragedy", sanityDelta: -10, drama: true }
+                ]
+            },
+            tram_tragedy: {
+                chapter: "Глава I · Развязка на рельсах",
+                title: "Луна рассыпалась на куски",
+                speaker: "🐈‍⬛ Бегемот и Бездомный",
+                text: "Визг тормозов! Красный трамвай сверкает искрами. Берлиоз поскальзывается на разлитом масле... Иван Бездомный в ужасе хватается за голову, а мимо вас в переулок неспешно уходит длинный гражданин в клетчатом пиджаке и огромный чёрный кот, деловито протягивающий кондукторше гривенник!",
+                choices: [
+                    { text: "Побежать за Иваном Бездомным в погоню за «иностранным консультантом»", next: "clinic_path", sanityDelta: -20 },
+                    { text: "Отправиться вечером в театр Варьете на сеанс чёрной магии", next: "variety_theatre", sanityDelta: -10 }
+                ]
+            },
+            clinic_path: {
+                chapter: "Глава II · Клиника Стравинского",
+                title: "Встреча с Мастером",
+                speaker: "✍️ Мастер",
+                text: "Вместо поимки консультанта вы вместе с обезумевшим Иваном оказываетесь в белых палатах клиники профессора Стравинского. Ночью на балкон вашей палаты тихо выходит человек в чёрной шапочке с жёлтой буквой «М». Он грустно улыбается: «Вы тоже встретили его на Патриарших? Я угадал его сразу — это был сам Сатана».",
+                choices: [
+                    { text: "Расспросить Мастера о его сожжённом романе и попросить о помощи", next: "margarita_encounter", sanityDelta: 15, item: "📜 Пепел рукописи" },
+                    { text: "Поверить врачам, что всё это — лишь массовый гипноз", next: "ending_hospital", sanityDelta: 20 }
+                ]
+            },
+            variety_theatre: {
+                chapter: "Глава II · Театр Варьете",
+                title: "Сеанс чёрной магии с разоблачением",
+                speaker: "🎭 Коровьев (Фагот)",
+                text: "На сцене Варьете сидит в кресле сам Воланд, а клетчатый Фагот и кот Бегемот устраивают невероятное представление! С потолка на зрителей сыплется дождь из хрустящих червонцев, а дамам раздают бесплатные парижские наряды.",
+                choices: [
+                    { text: "Поймать падающий червонец на память", next: "margarita_encounter", sanityDelta: -10, item: "💵 Червонец Варьете" },
+                    { text: "Заметить, как Воланд пристально смотрит на вас из своего кресла", next: "margarita_encounter", sanityDelta: -5 }
+                ]
+            },
+            margarita_encounter: {
+                chapter: "Глава III · Тайна Маргариты",
+                title: "Крем Азазелло",
+                speaker: "🗡️ Азазелло",
+                text: "В Александровском саду к вам и прекрасной женщине с жёлтыми цветами подходит рыжий низкорослый гражданин с бельмом на глазу. Он протягивает маленькую золотую баночку: «Вам приглашение на сегодняшний бал к одному очень знатному иностранцу. Натритесь этим кремом ровно в половине десятого — и ни о чём не жалейте».",
+                choices: [
+                    { text: "Принять приглашение и отправиться на Великий бал в «нехорошую квартиру»", next: "great_ball", sanityDelta: -15, item: "🏺 Крем Азазелло" },
+                    { text: "Отказаться от сделки с тёмными силами и вернуться домой", next: "ending_mortal", sanityDelta: 10 }
+                ]
+            },
+            great_ball: {
+                chapter: "Глава IV · Великий бал у Сатаны",
+                title: "Каждому будет дано по его вере",
+                speaker: "👁️ Воланд",
+                text: "Полночь пробила. В огромном зале квартиры № 50 гремит оркестр Штрауса, горят тысячи свечей, а на возвышении стоит Воланд в старой потрёпанной хламиде, опираясь на шпагу. Он смотрит прямо на вас: «Итак, вы прошли весь путь от Патриарших до моего трона. Чего же вы попросите у меня в награду?»",
+                choices: [
+                    { text: "«Ничего не прошу, мессир. Лишь верните Мастеру его роман и покой!»", next: "ending_peace", sanityDelta: 25 },
+                    { text: "«Хочу остаться в вашей свите и увидеть все тайны мироздания!»", next: "ending_retinue", sanityDelta: -20 }
+                ]
+            },
+            ending_hospital: {
+                chapter: "Финал I · Успокоение",
+                title: "Сон в белых стенах",
+                speaker: "🩺 Профессор Стравинский",
+                text: "Вы выбрали спокойствие разума. Укол успокоительного стирает из памяти разноцветные глаза незнакомца, чёрного кота и отрезанную голову Берлиоза. Каждую весну в полнолуние вас лишь слегка тянет прогуляться к Патриаршим прудам...",
+                isEnding: true
+            },
+            ending_mortal: {
+                chapter: "Финал II · Обычная жизнь",
+                title: "Москва засыпает",
+                speaker: "📖 Рассказчик",
+                text: "Вы закрыли дверь перед посланцем тьмы. На следующее утро Москва жила своей обычной жизнью: кто-то находил в карманах вместо червонцев этикетки от нарзана, а вы так и не узнали, какой великий полёт пропустили этой ночью.",
+                isEnding: true
+            },
+            ending_peace: {
+                chapter: "Финал III · Истинная концовка",
+                title: "Прощение и вечный приют",
+                speaker: "👁️ Воланд",
+                text: "Воланд улыбается: «Браво! Никогда и ничего не просите! Сами предложат и сами всё дадут». Рукописи не горят — роман Мастера возвращён из пепла, а вы вместе с Мастером и Маргаритой уноситесь на чёрных конях навстречу вечному покою и свету.",
+                isEnding: true
+            },
+            ending_retinue: {
+                chapter: "Финал IV · Тёмная концовка",
+                title: "Новый спутник Мессира",
+                speaker: "🎭 Коровьев и Бегемот",
+                text: "Коровьев отвешивает вам театральный поклон, а Бегемот торжественно вручает вам стопку чистого спирта! Тьма, пришедшая со Средиземного моря, накрыла город, и вы улетаете в ночное небо в свите самого Воланда.",
+                isEnding: true
+            }
+        };
+
+        let typingTimer;
+        let currentFullText = "";
+        let isTyping = false;
+
+        function typeText(text) {
+            clearInterval(typingTimer);
+            const textEl = document.getElementById('storyText');
+            const hintEl = document.getElementById('skipHint');
+            textEl.innerText = "";
+            currentFullText = text;
+            isTyping = true;
+            hintEl.style.opacity = "1";
+            
+            let i = 0;
+            typingTimer = setInterval(() => {
+                if (i < text.length) {
+                    textEl.innerText += text.charAt(i);
+                    if (i % 3 === 0) playTick();
+                    i++;
+                } else {
+                    finishTyping();
+                }
+            }, 22);
+        }
+
+        function finishTyping() {
+            if (!isTyping) return;
+            clearInterval(typingTimer);
+            document.getElementById('storyText').innerText = currentFullText;
+            document.getElementById('skipHint').style.opacity = "0";
+            isTyping = false;
+        }
+
+        function updateHUD() {
+            state.sanity = Math.max(0, Math.min(100, state.sanity));
+            document.getElementById('sanityFill').style.width = state.sanity + '%';
+            document.getElementById('sanityText').innerText = state.sanity + '%';
+            
+            const invBox = document.getElementById('inventoryBox');
+            if (state.inventory.length === 0) {
+                invBox.innerHTML = `<span>Артефакты:</span><span style="color: #8a8076; font-style: italic;">пусто</span>`;
+            } else {
+                invBox.innerHTML = `<span>Артефакты:</span>` + state.inventory.map(item => `<span class="item-badge">${item}</span>`).join('');
+            }
+        }
+
+        function loadNode(nodeKey) {
+            const node = storyNodes[nodeKey];
+            document.getElementById('chapterLabel').innerText = node.chapter;
+            document.getElementById('sceneTitle').innerText = node.title;
+            document.getElementById('speakerTag').innerText = node.speaker;
+            typeText(node.text);
+            
+            const choicesBox = document.getElementById('choicesList');
+            choicesBox.innerHTML = '';
+
+            // Если это концовка - показываем кнопку рестарта
+            if (node.isEnding) {
+                const restartBtn = document.createElement('button');
+                restartBtn.className = 'choice-btn';
+                restartBtn.innerHTML = `<span>↻ Начать историю заново (попробовать другую ветку)</span><span class="choice-tag">Рестарт</span>`;
+                restartBtn.onclick = () => {
+                    state = { sanity: 100, inventory: [] };
+                    updateHUD();
+                    loadNode('start');
+                };
+                choicesBox.appendChild(restartBtn);
+                return;
+            }
+
+            // Иначе выводим варианты выбора
+            node.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                
+                let tagHtml = '';
+                if (choice.item) {
+                    tagHtml = `<span class="choice-tag">+ ${choice.item}</span>`;
+                } else if (choice.sanityDelta < 0) {
+                    tagHtml = `<span class="choice-tag">${choice.sanityDelta}% рассудка</span>`;
+                } else if (choice.sanityDelta > 0) {
+                    tagHtml = `<span class="choice-tag">+${choice.sanityDelta}% рассудка</span>`;
+                }
+
+                btn.innerHTML = `<span>${choice.text}</span>${tagHtml}`;
+                
+                btn.onclick = () => {
+                    if (choice.sanityDelta) state.sanity += choice.sanityDelta;
+                    if (choice.item && !state.inventory.includes(choice.item)) {
+                        state.inventory.push(choice.item);
+                    }
+                    if (choice.drama) triggerDramaEffect();
+                    updateHUD();
+                    loadNode(choice.next);
+                };
+                choicesBox.appendChild(btn);
+            });
+        }
+
+        // Запуск квеста
+        updateHUD();
+        loadNode('start');
+    </script>
+</body>
+</html>
