@@ -32,109 +32,45 @@
             transition: background 1s ease, box-shadow 1s ease;
         }
 
+        /* Эффект паники при низком рассудке */
+        body.low-sanity::after {
+            content: ''; position: fixed; inset: 0;
+            box-shadow: inset 0 0 150px 50px rgba(180, 0, 0, 0.6);
+            pointer-events: none; z-index: 900;
+            animation: pulseDarkness 1.5s infinite alternate;
+        }
+        @keyframes pulseDarkness {
+            0% { opacity: 0.4; }
+            100% { opacity: 0.9; }
+        }
+
         /* === СТИЛИ ДЛЯ ТРЕХ ЭПОХ === */
-        body.era-1930 .scene-card {
-            border-radius: 6px;
-            border-top: 3px solid #f5c542;
-            border-bottom: 2px solid #e61919;
-            background-image: radial-gradient(circle at top right, rgba(230, 25, 25, 0.15), transparent 60%);
-        }
-        body.era-1930 .scene-card::before {
-            content: '✦ 1930 ✦';
-            position: absolute; top: 14px; right: 18px;
-            font-family: 'Cinzel', serif; font-size: 0.75rem;
-            color: rgba(245, 197, 66, 0.25); letter-spacing: 0.2em;
-        }
+        body.era-1930 .scene-card { border-radius: 6px; border-top: 3px solid #f5c542; border-bottom: 2px solid #e61919; background-image: radial-gradient(circle at top right, rgba(230, 25, 25, 0.15), transparent 60%); }
+        body.era-1930 .scene-card::before { content: '✦ 1930 ✦'; position: absolute; top: 14px; right: 18px; font-family: 'Cinzel', serif; font-size: 0.75rem; color: rgba(245, 197, 66, 0.25); letter-spacing: 0.2em; }
 
-        body.era-yershalaim {
-            --crimson: #d97706;
-            --gold: #fcd34d;
-            background: radial-gradient(circle at 50% 15%, #3b1c08 0%, #0d0602 85%) !important;
-        }
-        body.era-yershalaim .scene-card {
-            border-radius: 2px;
-            border: 1px solid rgba(252, 211, 77, 0.45);
-            border-left: 6px double #fcd34d;
-            border-right: 6px double #fcd34d;
-            background: linear-gradient(160deg, rgba(58, 28, 10, 0.95), rgba(22, 10, 4, 0.98)) !important;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 50px rgba(217, 119, 6, 0.3) !important;
-        }
-        body.era-yershalaim .scene-card::before {
-            content: '☀ I ВЕК · ЕРШАЛАИМ ☀';
-            position: absolute; top: 14px; right: 18px;
-            font-family: 'Cinzel', serif; font-size: 0.75rem;
-            color: rgba(252, 211, 77, 0.35); letter-spacing: 0.18em;
-        }
-        body.era-yershalaim .story-text {
-            font-family: 'Cormorant Garamond', serif;
-            letter-spacing: 0.02em;
-            color: #fef3c7;
-        }
+        body.era-yershalaim { --crimson: #d97706; --gold: #fcd34d; background: radial-gradient(circle at 50% 15%, #3b1c08 0%, #0d0602 85%) !important; }
+        body.era-yershalaim .scene-card { border-radius: 2px; border: 1px solid rgba(252, 211, 77, 0.45); border-left: 6px double #fcd34d; border-right: 6px double #fcd34d; background: linear-gradient(160deg, rgba(58, 28, 10, 0.95), rgba(22, 10, 4, 0.98)) !important; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 50px rgba(217, 119, 6, 0.3) !important; }
+        body.era-yershalaim .scene-card::before { content: '☀ I ВЕК · ЕРШАЛАИМ ☀'; position: absolute; top: 14px; right: 18px; font-family: 'Cinzel', serif; font-size: 0.75rem; color: rgba(252, 211, 77, 0.35); letter-spacing: 0.18em; }
+        body.era-yershalaim .story-text { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.02em; color: #fef3c7; }
 
-        body.era-modern {
-            --crimson: #06b6d4;
-            --gold: #a855f7;
-            background: radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important;
-            background-image: linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px), radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important;
-            background-size: 40px 40px, 40px 40px, 100% 100% !important;
-        }
-        body.era-modern .scene-card {
-            border-radius: 16px;
-            border: 1px solid rgba(6, 182, 212, 0.65);
-            border-top: 3px solid #06b6d4;
-            border-bottom: 3px solid #a855f7;
-            background: linear-gradient(155deg, rgba(13, 22, 46, 0.92), rgba(4, 7, 18, 0.97)) !important;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 45px rgba(6, 182, 212, 0.25), inset 0 0 25px rgba(168, 85, 247, 0.15) !important;
-        }
-        body.era-modern .scene-card::before {
-            content: '💠 SYS // 2026.MSK';
-            position: absolute; top: 14px; right: 18px;
-            font-family: 'Inter', monospace; font-size: 0.72rem; font-weight: 600;
-            color: rgba(6, 182, 212, 0.55); letter-spacing: 0.15em;
-        }
-        body.era-modern .choice-btn {
-            border-radius: 8px;
-            border-color: rgba(6, 182, 212, 0.35);
-        }
-        body.era-modern .choice-btn:hover {
-            background: rgba(6, 182, 212, 0.18);
-            border-color: #a855f7;
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
-        }
+        body.era-modern { --crimson: #06b6d4; --gold: #a855f7; background: radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important; background-image: linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px), radial-gradient(circle at 50% 15%, #0c1938 0%, #03060f 85%) !important; background-size: 40px 40px, 40px 40px, 100% 100% !important; }
+        body.era-modern .scene-card { border-radius: 16px; border: 1px solid rgba(6, 182, 212, 0.65); border-top: 3px solid #06b6d4; border-bottom: 3px solid #a855f7; background: linear-gradient(155deg, rgba(13, 22, 46, 0.92), rgba(4, 7, 18, 0.97)) !important; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 45px rgba(6, 182, 212, 0.25), inset 0 0 25px rgba(168, 85, 247, 0.15) !important; }
+        body.era-modern .scene-card::before { content: '💠 SYS // 2026.MSK'; position: absolute; top: 14px; right: 18px; font-family: 'Inter', monospace; font-size: 0.72rem; font-weight: 600; color: rgba(6, 182, 212, 0.55); letter-spacing: 0.15em; }
+        body.era-modern .choice-btn { border-radius: 8px; border-color: rgba(6, 182, 212, 0.35); }
+        body.era-modern .choice-btn:hover { background: rgba(6, 182, 212, 0.18); border-color: #a855f7; box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); }
 
         /* Остальные стили */
         #magic-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-        .top-nav {
-            position: fixed; top: 0; left: 0; width: 100%; padding: 14px 24px;
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-            z-index: 60; background: linear-gradient(180deg, rgba(7, 2, 3, 0.9) 0%, transparent 100%);
-        }
+        .top-nav { position: fixed; top: 0; left: 0; width: 100%; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; z-index: 60; background: linear-gradient(180deg, rgba(7, 2, 3, 0.9) 0%, transparent 100%); }
         .nav-group { display: flex; align-items: center; gap: 10px; }
-        .nav-btn {
-            text-decoration: none; color: var(--gold); font-family: 'Cinzel', serif;
-            font-size: 0.82rem; font-weight: 700; padding: 9px 16px;
-            background: rgba(24, 6, 9, 0.88); border: 1px solid rgba(245, 197, 66, 0.4);
-            border-radius: 30px; backdrop-filter: blur(8px); cursor: pointer; transition: 0.25s ease;
-        }
-        .nav-btn:hover {
-            background: var(--crimson); color: #fff; border-color: var(--crimson);
-            box-shadow: 0 0 20px rgba(230, 25, 25, 0.6);
-        }
+        .nav-btn { text-decoration: none; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; padding: 9px 16px; background: rgba(24, 6, 9, 0.88); border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 30px; backdrop-filter: blur(8px); cursor: pointer; transition: 0.25s ease; }
+        .nav-btn:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); box-shadow: 0 0 20px rgba(230, 25, 25, 0.6); }
 
-        .volume-control {
-            display: flex; align-items: center; gap: 8px;
-            background: rgba(24, 6, 9, 0.88); border: 1px solid rgba(245, 197, 66, 0.4);
-            padding: 6px 14px; border-radius: 30px; backdrop-filter: blur(8px);
-        }
+        .volume-control { display: flex; align-items: center; gap: 8px; background: rgba(24, 6, 9, 0.88); border: 1px solid rgba(245, 197, 66, 0.4); padding: 6px 14px; border-radius: 30px; backdrop-filter: blur(8px); }
         .volume-control input[type="range"] { width: 75px; accent-color: var(--gold); cursor: pointer; }
 
-        .save-toast {
-            position: fixed; bottom: 20px; left: 24px; font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold);
-            background: rgba(20, 5, 7, 0.9); border: 1px solid rgba(245, 197, 66, 0.4);
-            padding: 8px 14px; border-radius: 20px; opacity: 0; transform: translateY(10px);
-            transition: 0.35s ease; z-index: 70; pointer-events: none;
-        }
+        .save-toast { position: fixed; bottom: 20px; left: 24px; font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold); background: rgba(20, 5, 7, 0.9); border: 1px solid rgba(245, 197, 66, 0.4); padding: 8px 14px; border-radius: 20px; opacity: 0; transform: translateY(10px); transition: 0.35s ease; z-index: 70; pointer-events: none; }
         .save-toast.show { opacity: 1; transform: translateY(0); }
 
         .flash-overlay { position: fixed; inset: 0; background: #ff0000; opacity: 0; pointer-events: none; z-index: 999; }
@@ -144,18 +80,25 @@
         .shake-screen { animation: shake 0.5s ease; }
         @keyframes shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-10px, 6px); } 40% { transform: translate(10px, -6px); } 60% { transform: translate(-6px, -4px); } 80% { transform: translate(6px, 4px); } }
 
+        /* === НОВЫЙ ЭФФЕКТ РАЗРЫВА ВРЕМЕНИ === */
+        .time-tear {
+            position: fixed; inset: 0; z-index: 950; pointer-events: none;
+            background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%);
+            background-size: 300% 300%; background-position: 100% 100%;
+            opacity: 0; mix-blend-mode: overlay;
+        }
+        .time-tear-active { animation: tearAnim 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes tearAnim {
+            0% { opacity: 0; background-position: 100% 100%; transform: scale(1.2); }
+            30% { opacity: 1; }
+            50% { opacity: 1; background-position: 0% 0%; transform: scale(1); }
+            100% { opacity: 0; background-position: 0% 0%; transform: scale(0.9); }
+        }
+
         /* Кат-сцены */
-        .cutscene-overlay {
-            position: fixed; inset: 0; background: rgba(5, 1, 2, 0.97); z-index: 900;
-            display: none; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
-        }
+        .cutscene-overlay { position: fixed; inset: 0; background: rgba(5, 1, 2, 0.97); z-index: 900; display: none; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
         .cutscene-overlay.active { display: flex; }
-        .cutscene-caption {
-            font-family: 'Cinzel', serif; color: var(--crimson);
-            font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: 0.25em; text-transform: uppercase;
-            margin-bottom: 3rem; text-align: center; padding: 0 1rem;
-            text-shadow: 0 0 20px var(--crimson); animation: pulseText 0.8s infinite alternate;
-        }
+        .cutscene-caption { font-family: 'Cinzel', serif; color: var(--crimson); font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 3rem; text-align: center; padding: 0 1rem; text-shadow: 0 0 20px var(--crimson); animation: pulseText 0.8s infinite alternate; }
         @keyframes pulseText { from { opacity: 0.5; } to { opacity: 1; } }
 
         .tracks-stage { position: relative; width: 100%; max-width: 900px; height: 180px; border-bottom: 4px solid #555; box-shadow: 0 10px 30px rgba(230, 25, 25, 0.3); overflow: hidden; }
@@ -211,12 +154,7 @@
 
         .quest-wrapper { width: 100%; max-width: 840px; display: flex; flex-direction: column; gap: 1.2rem; position: relative; z-index: 20; }
 
-        .hud-bar {
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-            gap: 1rem; padding: 1rem 1.4rem; background: rgba(24, 6, 9, 0.92);
-            border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 8px; backdrop-filter: blur(12px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
+        .hud-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.4rem; background: rgba(24, 6, 9, 0.92); border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 8px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
         .sanity-box { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 0.88rem; color: var(--gold); }
         .sanity-track { width: 130px; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
         .sanity-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold)); transition: width 0.5s ease; box-shadow: 0 0 10px var(--gold); }
@@ -230,13 +168,7 @@
         .item-badge { padding: 4px 10px; background: rgba(230, 25, 25, 0.22); border: 1px solid rgba(245, 197, 66, 0.5); border-radius: 4px; color: var(--gold); font-weight: 600; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
 
-        .scene-card {
-            background: linear-gradient(155deg, rgba(38, 9, 14, 0.94), rgba(14, 3, 5, 0.98));
-            border: 1px solid rgba(230, 25, 25, 0.55); border-top: 3px solid var(--gold);
-            border-radius: 8px; padding: 2.3rem 2.1rem;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(230, 25, 25, 0.2);
-            position: relative;
-        }
+        .scene-card { background: linear-gradient(155deg, rgba(38, 9, 14, 0.94), rgba(14, 3, 5, 0.98)); border: 1px solid rgba(230, 25, 25, 0.55); border-top: 3px solid var(--gold); border-radius: 8px; padding: 2.3rem 2.1rem; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(230, 25, 25, 0.2); position: relative; }
         .chapter-label { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.4rem; }
         .scene-title { font-family: 'Cinzel', serif; font-size: clamp(1.45rem, 3.5vw, 2.05rem); color: var(--gold); margin-bottom: 1.2rem; text-shadow: 0 0 15px rgba(245, 197, 66, 0.3); }
         .speaker-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(245, 197, 66, 0.12); border-left: 3px solid var(--gold); font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold); margin-bottom: 1.1rem; font-size: 0.95rem; }
@@ -244,19 +176,10 @@
         .skip-hint { font-size: 0.78rem; color: #8a8076; text-align: right; margin-top: -1.4rem; margin-bottom: 1.4rem; font-style: italic; }
 
         .choices-list { display: flex; flex-direction: column; gap: 0.85rem; }
-        .choice-btn {
-            text-align: left; padding: 1.1rem 1.4rem; background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(230, 25, 25, 0.4); border-radius: 4px;
-            color: var(--text-soft); font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.45; cursor: pointer;
-            transition: all 0.25s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-        }
+        .choice-btn { text-align: left; padding: 1.1rem 1.4rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(230, 25, 25, 0.4); border-radius: 4px; color: var(--text-soft); font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.45; cursor: pointer; transition: all 0.25s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .choice-btn:hover { background: rgba(230, 25, 25, 0.2); border-color: var(--gold); color: #fff; transform: translateX(6px); box-shadow: 0 0 20px rgba(245, 197, 66, 0.25); }
         .choice-btn.artifact-choice { background: linear-gradient(90deg, rgba(245, 197, 66, 0.15), rgba(230, 25, 25, 0.15)); border-color: var(--gold); color: #fff; box-shadow: 0 0 18px rgba(245, 197, 66, 0.25); }
         .choice-tag { font-size: 0.78rem; padding: 4px 10px; border-radius: 4px; background: rgba(245, 197, 66, 0.15); color: var(--gold); white-space: nowrap; font-weight: 600; }
-
-        .time-warp-flash { position: fixed; inset: 0; background: radial-gradient(circle, #fff 0%, var(--gold) 45%, #000 100%); opacity: 0; pointer-events: none; z-index: 998; }
-        .time-warp-active { animation: timeWarp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        @keyframes timeWarp { 0% { opacity: 0.85; transform: scale(1.1); filter: blur(8px); } 100% { opacity: 0; transform: scale(1); filter: blur(0); } }
 
         .credits-box { margin-top: 1.8rem; padding: 1.6rem; background: rgba(10, 2, 4, 0.85); border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 6px; animation: creditsRise 1.2s ease-out forwards; }
         @keyframes creditsRise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -276,7 +199,7 @@
 </head>
 <body>
     <div class="flash-overlay" id="flashOverlay"></div>
-    <div class="time-warp-flash" id="timeWarpOverlay"></div>
+    <div class="time-tear" id="timeTear"></div>
     <div class="bg-particles" id="bgParticles"></div>
     <canvas id="magic-canvas"></canvas>
     <div class="fx-layer" id="fxLayer"></div>
@@ -471,12 +394,36 @@
 
         // Остальные звуки
         function playTick() { if (masterVolume <= 0) return; ensureAudio(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='triangle'; o.frequency.setValueAtTime(620+Math.random()*140,audioCtx.currentTime); g.gain.setValueAtTime(0.02*masterVolume,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.03); o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.03); }
-        function playTrainSound() { /* ... код поезда ... */ }
+        function playTrainSound() { if(masterVolume<=0)return; ensureAudio(); const now=audioCtx.currentTime; const rumble=audioCtx.createOscillator(), rumbleGain=audioCtx.createGain(); rumble.type='sawtooth'; rumble.frequency.setValueAtTime(55,now); rumble.frequency.linearRampToValueAtTime(95,now+1.8); rumbleGain.gain.setValueAtTime(0.01,now); rumbleGain.gain.linearRampToValueAtTime(0.35*masterVolume,now+1.7); rumbleGain.gain.exponentialRampToValueAtTime(0.001,now+2.6); rumble.connect(rumbleGain); rumbleGain.connect(audioCtx.destination); rumble.start(now); rumble.stop(now+2.6); [0.3,0.75,1.2].forEach(offset=>{const bell=audioCtx.createOscillator(), bellGain=audioCtx.createGain(); bell.type='sine'; bell.frequency.setValueAtTime(1320,now+offset); bellGain.gain.setValueAtTime(0.25*masterVolume,now+offset); bellGain.gain.exponentialRampToValueAtTime(0.001,now+offset+0.35); bell.connect(bellGain); bellGain.connect(audioCtx.destination); bell.start(now+offset); bell.stop(now+offset+0.35);}); const screech=audioCtx.createOscillator(), screechGain=audioCtx.createGain(); screech.type='square'; screech.frequency.setValueAtTime(1850,now+1.75); screech.frequency.exponentialRampToValueAtTime(420,now+2.45); screechGain.gain.setValueAtTime(0.22*masterVolume,now+1.75); screechGain.gain.exponentialRampToValueAtTime(0.001,now+2.5); screech.connect(screechGain); screechGain.connect(audioCtx.destination); screech.start(now+1.75); screech.stop(now+2.5); }
         function playGunshot() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sawtooth';o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(28,n+0.35);g.gain.setValueAtTime(0.5*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+0.4);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+0.4); }
         function playWindSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sine';o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(680,n+1.2);o.frequency.exponentialRampToValueAtTime(180,n+2.5);g.gain.setValueAtTime(0.01,n);g.gain.linearRampToValueAtTime(0.28*masterVolume,n+1.2);g.gain.exponentialRampToValueAtTime(0.001,n+2.5);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+2.5); }
         function playThunderSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sawtooth';o.frequency.setValueAtTime(95,n);o.frequency.exponentialRampToValueAtTime(24,n+2.2);g.gain.setValueAtTime(0.5*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+2.3);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+2.3); }
         function playWhistleSound() { if(masterVolume<=0)return; ensureAudio(); const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sine';o.frequency.setValueAtTime(1400,n);o.frequency.linearRampToValueAtTime(2400,n+0.4);o.frequency.exponentialRampToValueAtTime(750,n+1.5);g.gain.setValueAtTime(0.3*masterVolume,n);g.gain.exponentialRampToValueAtTime(0.001,n+1.6);o.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+1.6); }
         function playCyberGlitch() { if(masterVolume<=0)return; ensureAudio(); const now=audioCtx.currentTime; [0,0.15,0.35].forEach((t,i)=>{ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(); osc.type='sawtooth'; osc.frequency.setValueAtTime(120+i*340, now+t); osc.frequency.exponentialRampToValueAtTime(45, now+t+0.14); gain.gain.setValueAtTime(0.28*masterVolume, now+t); gain.gain.exponentialRampToValueAtTime(0.001, now+t+0.15); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now+t); osc.stop(now+t+0.15); }); }
+        
+        function playTimeTear() {
+            if (masterVolume <= 0) return; ensureAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(120, now);
+            osc.frequency.exponentialRampToValueAtTime(30, now + 1.2);
+            gain.gain.setValueAtTime(0.4 * masterVolume, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 1.2);
+            
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.type = 'square';
+            osc2.frequency.setValueAtTime(800, now);
+            osc2.frequency.exponentialRampToValueAtTime(100, now + 0.6);
+            gain2.gain.setValueAtTime(0.1 * masterVolume, now);
+            gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc2.connect(gain2); gain2.connect(audioCtx.destination);
+            osc2.start(now); osc2.stop(now + 0.6);
+        }
 
         // === 3. СПЕЦЭФФЕКТЫ И КАТ-СЦЕНЫ ===
         function triggerFlashAndShake() { const flash = document.getElementById('flashOverlay'); const wrapper = document.getElementById('questWrapper'); flash.classList.remove('flash-active'); void flash.offsetWidth; flash.classList.add('flash-active'); wrapper.classList.remove('shake-screen'); void wrapper.offsetWidth; wrapper.classList.add('shake-screen'); }
@@ -493,8 +440,8 @@
             if (activePill) activePill.classList.add('active');
 
             if (prevEra && prevEra !== state.currentEra) {
-                const warp = document.getElementById('timeWarpOverlay');
-                if (warp) { warp.classList.remove('time-warp-active'); void warp.offsetWidth; warp.classList.add('time-warp-active'); }
+                const tear = document.getElementById('timeTear');
+                if (tear) { tear.classList.remove('time-tear-active'); void tear.offsetWidth; tear.classList.add('time-tear-active'); playTimeTear(); }
             }
         }
 
@@ -525,13 +472,13 @@
         function spawnMoneyRain() { const layer = document.getElementById('fxLayer'); for (let i=0;i<24;i++){ const bill=document.createElement('div'); bill.className='bill-note'; bill.innerText='10 ЧЕРВОНЦЕВ'; bill.style.left=`${Math.random()*92}vw`; bill.style.animationDuration=`${Math.random()*2+2.2}s`; bill.style.animationDelay=`${Math.random()*0.8}s`; layer.appendChild(bill); setTimeout(()=>bill.remove(),4500); } }
 
         // === 4. СОХРАНЕНИЕ ===
-        const SAVE_KEY = 'woland_quest_save_v4', ENDINGS_KEY = 'woland_unlocked_endings_v4';
+        const SAVE_KEY = 'woland_quest_save_v5', ENDINGS_KEY = 'woland_unlocked_endings_v5';
         let unlockedEndings = JSON.parse(localStorage.getItem(ENDINGS_KEY) || '[]');
-        let state = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') || { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930' };
+        let state = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') || { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930', timeJumps: 0 };
 
         function saveSession() { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); const toast = document.getElementById('saveToast'); toast.classList.add('show'); clearTimeout(toast._timer); toast._timer = setTimeout(() => toast.classList.remove('show'), 1400); }
 
-        function resetProgress() { state = { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930' }; localStorage.removeItem(SAVE_KEY); document.body.className = ''; document.getElementById('spinningSkull').classList.remove('visible'); updateHUD(); loadNode('start'); }
+        function resetProgress() { state = { currentNode: 'start', sanity: 100, inventory: [], deeds: [], skullActive: false, currentEra: '1930', timeJumps: 0 }; localStorage.removeItem(SAVE_KEY); document.body.className = ''; document.getElementById('spinningSkull').classList.remove('visible'); updateHUD(); loadNode('start'); }
 
         // === 5. СЮЖЕТ ===
         const storyNodes = {
@@ -613,7 +560,7 @@
             state.sanity = Math.max(0, Math.min(100, state.sanity));
             document.getElementById('sanityFill').style.width = state.sanity + '%';
             document.getElementById('sanityText').innerText = state.sanity + '%';
-            document.body.classList.toggle('low-sanity', state.sanity <= 40);
+            document.body.classList.toggle('low-sanity', state.sanity <= 20);
             document.getElementById('endingsBadge').innerText = `Концовки: ${unlockedEndings.length} / 5`;
             const invBox = document.getElementById('inventoryBox');
             if (state.inventory.length === 0) { invBox.innerHTML = `<span>Артефакты:</span><span style="color: #8a8076; font-style: italic;">пусто</span>`; } 
@@ -623,8 +570,13 @@
         function loadNode(nodeKey) {
             const node = storyNodes[nodeKey] || storyNodes.start;
             state.currentNode = nodeKey;
+            
+            if (state.currentEra !== node.era) {
+                state.timeJumps = (state.timeJumps || 0) + 1;
+            }
+            
             saveSession();
-            setEra(node.era || '1930'); // Вызов смены эпохи!
+            setEra(node.era || '1930');
 
             document.getElementById('chapterLabel').innerText = node.chapter;
             document.getElementById('sceneTitle').innerText = node.title;
@@ -644,7 +596,7 @@
                 creditsDiv.innerHTML = `
                   <div class="credits-title">✦ Хроника вашей недолгой жизни ✦</div>
                   <ul class="deeds-list">${deedsHtml}</ul>
-                  <div style="text-align:center; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.9rem; margin-bottom: 1rem;">Итоговый рассудок: ${state.sanity}% · Артефактов собрано: ${state.inventory.length}</div>
+                  <div style="text-align:center; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.9rem; margin-bottom: 1rem;">Рассудок: ${state.sanity}% · Артефактов: ${state.inventory.length} · Прыжков во времени: ${state.timeJumps}</div>
                   <div class="credits-footer">ПО МОТИВАМ РОМАНА М. А. БУЛГАКОВА «МАСТЕР И МАРГАРИТА»<br>СЦЕНАРИЙ И ВИЗУАЛИЗАЦИЯ: ХРОНИКИ МЕССИРА · 2026</div>`;
                 choicesBox.appendChild(creditsDiv);
 
