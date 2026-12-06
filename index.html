@@ -3,491 +3,579 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мастер и Маргарита</title>
+    <title>Воланд · Мастер и Маргарита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #0f171e;
-            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 50%),
-                           radial-gradient(circle at 85% 30%, rgba(15, 118, 110, 0.15), transparent 50%);
-            --card-bg: rgba(30, 41, 59, 0.4);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --text-main: #ecf0f1;
-            --text-muted: #94a3b8;
-            --submenu-bg: rgba(255, 255, 255, 0.03);
-            --submenu-hover: rgba(255, 255, 255, 0.1);
-            --glass-blur: blur(16px);
+            --bg: #090304;
+            --crimson: #e61919;
+            --crimson-glow: rgba(230, 25, 25, 0.65);
+            --gold: #f5c542;
+            --text: #f7f3eb;
+            --text-soft: #d4cbc0;
         }
 
-        body.light-theme {
-            --bg-base: #e2e8f0;
-            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(167, 139, 250, 0.2), transparent 50%),
-                           radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.2), transparent 50%);
-            --card-bg: rgba(255, 255, 255, 0.5);
-            --card-border: rgba(255, 255, 255, 0.6);
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --submenu-bg: rgba(0, 0, 0, 0.03);
-            --submenu-hover: rgba(0, 0, 0, 0.08);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-base);
-            background-image: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            padding-top: 100px;
-            overflow-x: hidden;
-            transition: background-color 0.5s, color 0.5s;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            cursor: none;
+            transition: background 1s ease;
         }
 
-        #particle-canvas {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+        body.satanic-mode {
+            background: radial-gradient(circle at center, #1f0407 0%, #070102 100%);
+            cursor: auto;
         }
 
-        /* --- СЕКРЕТНАЯ КНОПКА (ВОЛАНД) --- */
-        .secret-trigger {
-            position: fixed;
-            bottom: 20px; right: 20px;
-            width: 40px; height: 40px;
-            background: radial-gradient(circle, #9b59b6, #4c1d95);
-            border-radius: 50%;
-            cursor: pointer;
-            z-index: 100;
-            box-shadow: 0 0 20px rgba(155, 89, 182, 0.6);
+        /* Кнопка назад */
+        .back-btn {
+            position: fixed; top: 20px; left: 20px;
+            padding: 0.6rem 1.5rem;
+            background: rgba(16, 4, 6, 0.85);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            color: var(--gold); border-radius: 30px;
+            font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.12em;
+            cursor: pointer; z-index: 50;
             transition: all 0.3s ease;
-            border: 2px solid rgba(255,255,255,0.2);
-            animation: pulseSecret 2s infinite;
+            text-decoration: none;
         }
-        .secret-trigger:hover {
-            transform: scale(1.2) rotate(90deg);
-            box-shadow: 0 0 30px rgba(155, 89, 182, 0.9);
-        }
-        @keyframes pulseSecret {
-            0% { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(155, 89, 182, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0); }
+        .back-btn:hover {
+            background: var(--crimson); color: #fff; border-color: var(--crimson);
+            box-shadow: 0 0 20px var(--crimson-glow);
         }
 
-        /* --- МОДАЛЬНОЕ ОКНО (ВОЛАНД) --- */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5, 7, 10, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
+        .cursor-light {
+            position: fixed; top: 0; left: 0; width: 650px; height: 650px;
+            background: radial-gradient(circle, rgba(230, 25, 25, 0.25) 0%, rgba(245, 197, 66, 0.08) 35%, transparent 65%);
+            border-radius: 50%; pointer-events: none; z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.8s ease;
+        }
+        .cursor-light::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 8px; height: 8px; background: var(--gold);
+            border-radius: 50%; transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px 4px var(--crimson);
+        }
+        body.satanic-mode .cursor-light { opacity: 0; }
+
+        .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+
+        .moon {
+            position: absolute; top: 7%; right: 11%; width: 190px; height: 190px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff6d6, #d4af37 55%, #705318 100%);
+            animation: moonPulse 5s ease-in-out infinite alternate;
+            transition: background 1.5s ease, transform 0.2s ease-out;
+        }
+        @keyframes moonPulse {
+            0% { box-shadow: 0 0 80px 20px rgba(245, 197, 66, 0.3), 0 0 200px 60px rgba(230, 25, 25, 0.2); }
+            100% { box-shadow: 0 0 120px 35px rgba(245, 197, 66, 0.5), 0 0 250px 80px rgba(230, 25, 25, 0.35); }
+        }
+
+        .blood-fog {
+            position: absolute; inset: -20%;
+            background: radial-gradient(ellipse at 25% 60%, rgba(160, 15, 25, 0.45), transparent 60%),
+                        radial-gradient(ellipse at 75% 30%, rgba(220, 30, 30, 0.25), transparent 60%);
+            filter: blur(45px);
+            animation: fogDrift 12s ease-in-out infinite alternate;
+        }
+        @keyframes fogDrift {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.08) translate(-2%, 2%); }
+        }
+
+        .vignette {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+        }
+
+        .stage {
+            height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 2rem 1.5rem; text-align: center;
+            position: relative; z-index: 10;
+            transition: transform 1.2s cubic-bezier(0.8, 0, 0.2, 1), opacity 1s ease, filter 1s ease;
+        }
+
+        .cat-badge {
+            font-size: 2rem; margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 12px rgba(245, 197, 66, 0.4));
+            animation: floatCat 4s ease-in-out infinite alternate;
+        }
+        @keyframes floatCat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .title {
+            font-family: 'Cinzel', serif; font-size: clamp(3rem, 9vw, 6.8rem);
+            text-transform: uppercase; color: #fff;
+            animation: smokeIn 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            text-shadow: 0 0 35px var(--crimson-glow), 0 0 70px rgba(230, 25, 25, 0.4);
+            user-select: none;
+            cursor: pointer;
+        }
+        @keyframes smokeIn {
+            0% { filter: blur(20px); letter-spacing: 0.1em; opacity: 0; }
+            100% { filter: blur(0); letter-spacing: 0.25em; opacity: 1; }
+        }
+
+        .subtitle {
+            margin-top: 0.8rem; font-family: 'Cormorant Garamond', serif;
+            font-style: italic; color: var(--gold); font-size: 1.35rem;
+            text-shadow: 0 0 15px rgba(245, 197, 66, 0.3);
+        }
+
+        .quote-box {
+            position: relative; margin-top: 2.5rem; max-width: 700px;
+            padding: 2.6rem 2.8rem;
+            background: linear-gradient(145deg, rgba(35, 10, 12, 0.88), rgba(15, 4, 6, 0.92));
+            border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 6px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(230, 25, 25, 0.3);
+            backdrop-filter: blur(12px);
+            transition: transform 0.15s ease-out;
+        }
+        .quote-box blockquote {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.55rem;
+            line-height: 1.6; font-style: italic; color: var(--text);
+        }
+        .quote-mark { position: absolute; font-family: 'Cinzel', serif; font-size: 4rem; color: var(--gold); opacity: 0.6; top: 0.2rem; left: 0.9rem; }
+        .quote-mark.closing { top: auto; left: auto; bottom: 0.2rem; right: 0.9rem; }
+
+        .quote-ornament {
+            margin-top: 1.2rem; color: var(--gold); font-size: 1.6rem;
+            display: inline-block;
+            animation: rotateStar 6s linear infinite;
+            filter: drop-shadow(0 0 12px var(--gold));
+        }
+        @keyframes rotateStar {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.3); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .start-btn {
+            margin-top: 2.4rem; padding: 1.15rem 3.4rem;
+            background: rgba(230, 25, 25, 0.14); color: #fff;
+            border: 1px solid var(--crimson); border-radius: 3px;
+            font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+            cursor: none; transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease-out;
+            box-shadow: 0 0 25px rgba(230, 25, 25, 0.35), inset 0 0 15px rgba(230, 25, 25, 0.2);
+            position: relative; overflow: hidden;
+        }
+        .start-btn:hover {
+            background: var(--crimson);
+            box-shadow: 0 0 45px var(--crimson-glow), 0 0 80px rgba(245, 197, 66, 0.3);
+        }
+        .start-btn::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-25deg); transition: 0.5s;
+        }
+        .start-btn:hover::after { left: 150%; }
+
+        body.satanic-mode .stage {
+            transform: scale(0) rotate(360deg);
+            opacity: 0; filter: blur(20px);
             pointer-events: none;
-            transition: opacity 0.4s ease;
-        }
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: all;
         }
 
-        .modal-content {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-top: 4px solid #9b59b6;
-            border-radius: 24px;
-            padding: 40px;
-            width: 90%;
-            max-width: 600px;
-            position: relative;
-            transform: translateY(30px) scale(0.95);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-            backdrop-filter: var(--glass-blur);
-        }
-        .modal-overlay.active .modal-content {
-            transform: translateY(0) scale(1);
+        body.satanic-mode .moon {
+            background: radial-gradient(circle at 35% 35%, #ff6666, #b30000 60%, #3d0000 100%);
+            box-shadow: 0 0 140px 50px rgba(255, 30, 30, 0.55);
         }
 
-        .close-modal {
+        /* Летающие карточки */
+        .floating-blocks {
+            position: fixed; inset: 0; width: 100vw; height: 100vh;
+            z-index: 20; pointer-events: none; opacity: 0; transition: opacity 1s ease 0.4s;
+        }
+        body.satanic-mode .floating-blocks { opacity: 1; }
+
+        .float-card {
             position: absolute;
-            top: 15px; right: 20px;
-            font-size: 2em;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: color 0.3s;
+            width: 340px;
+            padding: 2rem 1.8rem;
+            background: linear-gradient(155deg, rgba(38, 10, 14, 0.92) 0%, rgba(16, 4, 6, 0.96) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(230, 25, 25, 0.65);
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(230, 25, 25, 0.25), inset 0 0 20px rgba(230, 25, 25, 0.12);
+            pointer-events: auto;
+            border-radius: 6px;
+            cursor: grab;
+            user-select: none;
+            animation: flyAround 14s infinite ease-in-out alternate;
+            transition: scale 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
-        .close-modal:hover { color: #e74c3c; }
-
-        .voland-header {
-            text-align: center;
-            margin-bottom: 25px;
+        .float-card:active { cursor: grabbing; }
+        .corner-tl { top: 7%; left: 5%; animation-delay: 0s; }
+        .corner-tr { top: 7%; right: 5%; animation-delay: -3.5s; }
+        .corner-bl { bottom: 6%; left: 5%; animation-delay: -7s; }
+        .corner-br { bottom: 6%; right: 5%; animation-delay: -10.5s; }
+        @keyframes flyAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(18px, -14px) rotate(1deg); }
+            66% { transform: translate(-14px, 20px) rotate(-1deg); }
+            100% { transform: translate(20px, 10px) rotate(0.8deg); }
         }
-        .voland-header h2 {
-            color: #c084fc;
-            font-size: 2.2em;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+        .float-card:hover {
+            animation-play-state: paused;
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 40px rgba(245, 197, 66, 0.45), inset 0 0 25px rgba(245, 197, 66, 0.15);
+            scale: 1.05;
+            z-index: 40;
         }
-        .voland-quote {
-            font-style: italic;
-            color: var(--text-muted);
-            font-size: 1.1em;
-            margin-bottom: 20px;
-            min-height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
+        .float-card h3 {
+            font-family: 'Cinzel', serif; color: var(--gold);
+            font-size: 1.4rem; margin-bottom: 0.85rem;
+            text-shadow: 0 0 15px rgba(245, 197, 66, 0.45);
         }
-
-        .quest-box {
-            background: rgba(0,0,0,0.2);
-            border-radius: 15px;
-            padding: 20px;
-            margin-top: 20px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .quest-box h3 {
-            color: #f1c40f;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .quest-input {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        .quest-input input {
-            flex: 1;
-            padding: 12px;
-            background: rgba(0,0,0,0.3);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--text-main);
-            font-size: 1em;
-            outline: none;
-        }
-        .quest-input button {
-            padding: 12px 20px;
-            background: #9b59b6;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-        .quest-input button:hover { background: #c084fc; }
-
-        /* --- ОСНОВНОЕ МЕНЮ --- */
-        .header {
-            width: 100%; max-width: 1000px; display: flex; justify-content: flex-end; gap: 15px;
-            position: absolute; top: 20px; right: 20px; z-index: 10;
-        }
-        .btn-control {
-            padding: 10px 20px; background: var(--card-bg); color: var(--text-main);
-            border: 1px solid var(--card-border); border-radius: 30px; font-weight: bold;
-            font-size: 0.95em; cursor: pointer; backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur); transition: all 0.3s ease;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .btn-control:hover { transform: scale(1.05); background: var(--submenu-hover); }
-
-        h1 { color: var(--text-main); font-size: 3.5em; font-weight: 900; margin-bottom: 5px; text-align: center; text-transform: uppercase; letter-spacing: 2px;
-            background: linear-gradient(90deg, #9b59b6, #e74c3c, #f1c40f, #9b59b6); background-size: 300% 100%;
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientText 4s linear infinite; }
-        @keyframes gradientText { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
-
-        .subtitle { color: var(--text-muted); font-size: 1.2em; margin-bottom: 50px; text-align: center; font-family: 'Courier New', monospace; letter-spacing: 3px; }
-
-        .menu-container {
-            display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
-            align-items: flex-start; max-width: 1200px; perspective: 1000px;
-            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 1; width: 100%;
+        .float-card p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.22rem; line-height: 1.55; color: var(--text-soft);
         }
 
-        .menu-card {
-            background: var(--card-bg); border-radius: 24px; padding: 35px 30px; width: 340px;
-            border: 1px solid var(--card-border); display: flex; flex-direction: column;
-            backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-            transition: transform 0.15s ease-out, box-shadow 0.4s ease, width 0.6s, margin 0.6s;
-            position: relative; overflow: hidden; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            transform-style: preserve-3d; cursor: pointer;
+        .ghost-btn {
+            display: inline-block; text-align: center; text-decoration: none;
+            margin-top: 1.3rem; padding: 0.8rem 1.4rem; width: 100%;
+            background: linear-gradient(90deg, rgba(230, 25, 25, 0.22), rgba(245, 197, 66, 0.15));
+            border: 1px solid var(--gold); color: var(--gold);
+            font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            border-radius: 4px; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(245, 197, 66, 0.25);
         }
-        .menu-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.15) 0%, transparent 60%);
-            opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 0;
+        .ghost-btn:hover {
+            background: var(--gold); color: #140305;
+            box-shadow: 0 0 35px rgba(245, 197, 66, 0.8);
         }
-        .menu-card:hover::before { opacity: 1; }
-        
-        .menu-card.master { border-top: 4px solid #9b59b6; }
-        .menu-card.voland { border-top: 4px solid #e74c3c; }
-        .menu-card.master::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(192, 132, 252, 0.3), transparent 60%); }
-        .menu-card.voland::before { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(248, 113, 113, 0.3), transparent 60%); }
 
-        .menu-card h2 { margin-bottom: 10px; font-size: 1.8em; text-align: center; transition: all 0.3s ease; z-index: 1; transform: translateZ(20px); }
-        .menu-card.master h2 { color: #9b59b6; }
-        .menu-card.voland h2 { color: #e74c3c; }
-        .menu-card:hover h2 { font-weight: 900; color: var(--text-main); text-shadow: 0 0 15px currentColor; }
-
-        .menu-card p.desc { font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 20px; transition: font-weight 0.3s; z-index: 1; transform: translateZ(10px); }
-        .hint { text-align: center; font-size: 0.85em; color: var(--text-muted); margin-top: 10px; z-index: 1; }
-
-        .submenu { max-height: 0; opacity: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; transition: max-height 0.5s, opacity 0.4s; z-index: 1; transform: translateZ(30px); width: 100%; }
-        .menu-card:hover .submenu, .menu-card:focus-within .submenu, .menu-card.active-mobile .submenu { max-height: 400px; opacity: 1; margin-top: 15px; }
-
-        .submenu a {
-            text-decoration: none; color: var(--text-main); background: var(--submenu-bg);
-            padding: 14px 18px; border-radius: 12px; font-size: 0.95em; font-weight: 500;
-            display: flex; justify-content: space-between; align-items: center;
-            border-left: 3px solid transparent; opacity: 0; transform: translateY(-10px);
-            transition: background 0.2s, font-weight 0.2s, transform 0.2s;
+        .card-fire {
+            background: linear-gradient(155deg, rgba(48, 16, 6, 0.94) 0%, rgba(20, 6, 2, 0.98) 100%);
+            border-color: rgba(255, 140, 0, 0.75);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 110, 0, 0.3);
         }
-        .menu-card:hover .submenu a, .menu-card:focus-within .submenu a, .menu-card.active-mobile .submenu a {
-            opacity: 1; transform: translateY(0); transition-delay: 0.1s;
+        .card-fire::before {
+            content: ''; position: absolute; inset: -1px;
+            border-radius: inherit; padding: 2px;
+            background: linear-gradient(90deg, transparent, #ff4500, #ffa500, #ffd700, transparent);
+            background-size: 300% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.75; pointer-events: none;
+            animation: fireBorder 3s linear infinite;
         }
-        .submenu a:hover { background: var(--submenu-hover); font-weight: 800; transform: scale(1.03) translateX(5px) !important; }
-        .master .submenu a:hover { border-left-color: #9b59b6; }
-        .voland .submenu a:hover { border-left-color: #e74c3c; }
-        
-        @media (max-width: 768px) {
-            .menu-card:hover .submenu { max-height: 0; opacity: 0; margin-top: 0; }
-            .menu-card.active-mobile .submenu { max-height: 400px; opacity: 1; margin-top: 15px; }
-            .menu-card:hover { transform: none !important; }
+        @keyframes fireBorder {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .ember-spark {
+            position: fixed; border-radius: 50%;
+            pointer-events: none; z-index: 15; opacity: 0;
+        }
+        body.satanic-mode .ember-spark {
+            animation: floatSpark var(--duration) ease-in-out infinite;
+        }
+        @keyframes floatSpark {
+            0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 0.9; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+        }
+
+        .easter-egg {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            font-size: 9rem; z-index: 1000; pointer-events: none; opacity: 0;
+            filter: drop-shadow(0 0 50px red); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .easter-egg.active { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+        @media (max-width: 900px) {
+            body { overflow-y: auto; cursor: auto; }
+            .cursor-light { display: none; }
+            .start-btn { cursor: pointer; }
+            body.satanic-mode .stage { display: none; }
+            .floating-blocks {
+                position: relative; width: 100%; height: auto;
+                display: flex; flex-direction: column; align-items: center;
+                gap: 1.5rem; padding: 4.5rem 1.2rem 3rem;
+                opacity: 1; pointer-events: auto;
+            }
+            .float-card {
+                position: relative; top: auto; left: auto; right: auto; bottom: auto;
+                width: 100%; max-width: 400px; animation: none; cursor: default;
+                scale: 1 !important; /* Отключаем ховер-масштаб на телефоне */
+            }
         }
     </style>
 </head>
 <body>
 
-    <canvas id="particle-canvas"></canvas>
+    <a href="index.html" class="back-btn">← На главную</a>
 
-    <!-- СЕКРЕТНАЯ КНОПКА (Воланд) -->
-    <div class="secret-trigger" onclick="openVoland()" title="???"></div>
+    <div class="cursor-light" id="cursorLight"></div>
 
-    <!-- МОДАЛЬНОЕ ОКНО (Воланд) -->
-    <div class="modal-overlay" id="voland-modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeVoland()">&times;</span>
-            <div class="voland-header">
-                <h2>Воланд</h2>
-                <div class="voland-quote" id="voland-quote">"Рукописи не горят..."</div>
-            </div>
-            
-            <div style="text-align: center; margin-bottom: 20px;">
-                <button class="btn-control" onclick="nextQuote()" style="margin: 0 auto;">Следующая цитата</button>
-            </div>
+    <div class="bg">
+        <div class="blood-fog"></div>
+        <div class="moon"></div>
+        <div class="vignette"></div>
+    </div>
 
-            <div class="quest-box">
-                <h3>🔍 Мини-квест: "Тайна"</h3>
-                <p style="font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 10px;">
-                    Чтобы получить пасхалку, отгадайте загадку:<br>
-                    "Что можно разбить, не докасаясь до него?"
-                </p>
-                <div class="quest-input">
-                    <input type="text" id="quest-answer" placeholder="Ваш ответ...">
-                    <button onclick="checkQuest()">Проверить</button>
-                </div>
-                <div id="quest-result" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
-            </div>
+    <!-- Главный экран -->
+    <main class="stage" id="stage">
+        <div class="cat-badge">🐈‍⬛</div>
+        <h1 class="title" id="mainTitle">Воланд</h1>
+        <p class="subtitle">— часть той силы, что вечно хочет зла и вечно совершает благо —</p>
+
+        <div class="quote-box">
+            <span class="quote-mark">«</span>
+            <blockquote>
+                Что бы делало твоё добро, если бы не существовало зла, и как бы выглядела земля, если бы с неё исчезли тени?
+            </blockquote>
+            <span class="quote-mark closing">»</span>
+            <div class="quote-ornament">✦</div>
+        </div>
+
+        <button class="start-btn magnetic" id="startBtn">Начать изучение</button>
+    </main>
+
+    <!-- Летающие карточки -->
+    <div class="floating-blocks" id="floatingBlocks">
+        <div class="float-card corner-tl">
+            <h3>Михаил Булгаков</h3>
+            <p>Над романом писатель работал вплоть до своей смерти в 1940 году. Произведение было опубликовано только спустя 26 лет.</p>
+            <a href="master-fakty.html" class="ghost-btn">Факты</a>
+        </div>
+
+        <div class="float-card corner-tr">
+            <h3>Имя «Воланд»</h3>
+            <p>Взято из поэмы Гёте «Фауст», где оно принадлежит дьяволу. Булгаков выбрал его, чтобы подчеркнуть связь с Мефистофелем.</p>
+            <a href="master-fakty.html" class="ghost-btn">Узнать больше</a>
+        </div>
+
+        <div class="float-card corner-bl">
+            <h3>Кто вы из свиты?</h3>
+            <p>Пройдите тест и узнайте, кто вы: Коровьев, Бегемот или сам Мессир?</p>
+            <a href="master-test.html" class="ghost-btn">Пройти тест</a>
+        </div>
+
+        <div class="float-card corner-br card-fire">
+            <h3>Цитата</h3>
+            <p>«Рукописи не горят» — одна из самых известных фраз, которую Воланд произносит Мастеру.</p>
+            <a href="master-kratka.html" class="ghost-btn">К содержанию</a>
         </div>
     </div>
 
-    <!-- ГЛАВНОЕ МЕНЮ -->
-    <div class="header">
-        <button class="btn-control" onclick="toggleTheme()">
-            <span id="theme-icon">🌙</span> Тема
-        </button>
-    </div>
-
-    <h1>Мастер и Маргарита</h1>
-    <p class="subtitle">Выбери раздел для изучения</p>
-    
-    <div class="menu-container" id="menu-container">
-        <!-- Карточка 1 -->
-        <div class="menu-card master" data-hover-color="155, 89, 182">
-            <h2>Мастер</h2>
-            <p class="desc">История любви и трагедии</p>
-            <div class="hint">Наведи, чтобы открыть</div>
-            <div class="submenu">
-                <a href="master-personazhy.html"><span>Персонажи</span><span class="icon">👥</span></a>
-                <a href="master-fakty.html"><span>Факты</span><span class="icon">📖</span></a>
-                <a href="master-kratka.html"><span>Краткое содержание</span><span class="icon">🎬</span></a>
-                <a href="master-test.html"><span>Тест</span><span class="icon">🧠</span></a>
-            </div>
-        </div>
-
-        <!-- Карточка 2 -->
-        <div class="menu-card voland" data-hover-color="231, 76, 60">
-            <h2>Воланд</h2>
-            <p class="desc">Мистика и философия</p>
-            <div class="hint">Наведи, чтобы открыть</div>
-            <div class="submenu">
-                <a href="voland-personazhy.html"><span>Персонажи</span><span class="icon">👥</span></a>
-                <a href="voland-fakty.html"><span>Факты</span><span class="icon">📖</span></a>
-                <a href="voland-kratka.html"><span>Краткое содержание</span><span class="icon">🎬</span></a>
-                <a href="voland-test.html"><span>Тест</span><span class="icon">🧠</span></a>
-            </div>
-        </div>
-    </div>
+    <div class="easter-egg" id="easterEgg">😈</div>
 
     <script>
-        // --- ЛОГИКА ВОЛАНДА ---
-        const volandQuotes = [
-            '"Рукописи не горят..."',
-            '"Никогда и ничего не просите! Никогда и ничего, и в особенности у тех, кто сильнее вас."',
-            '"Кирпич ни с того ни с сего никому и никогда на голову не свалится."',
-            '"Вторая свежесть — вот что вздор! Свежесть бывает только одна — первая..."'
-        ];
-        let currentQuoteIndex = 0;
+        // --- ЛОГИКА ---
+        const startBtn = document.getElementById('startBtn');
+        const cursorLight = document.getElementById('cursorLight');
+        const title = document.getElementById('mainTitle');
+        const easterEgg = document.getElementById('easterEgg');
+        const cards = document.querySelectorAll('.float-card');
+        const magneticBtns = document.querySelectorAll('.magnetic');
+        const moon = document.querySelector('.moon');
+        const bloodFog = document.querySelector('.blood-fog');
+        const quoteBox = document.querySelector('.quote-box');
+        const fireCard = document.querySelector('.card-fire');
 
-        function openVoland() {
-            document.getElementById('voland-modal').classList.add('active');
-        }
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let lightX = mouseX;
+        let lightY = mouseY;
 
-        function closeVoland() {
-            document.getElementById('voland-modal').classList.remove('active');
-            document.getElementById('quest-answer').value = '';
-            document.getElementById('quest-result').innerHTML = '';
-        }
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
 
-        function nextQuote() {
-            currentQuoteIndex = (currentQuoteIndex + 1) % volandQuotes.length;
-            document.getElementById('voland-quote').innerText = volandQuotes[currentQuoteIndex];
-        }
+            if (window.innerWidth > 900) {
+                const normX = (mouseX / window.innerWidth - 0.5) * 2;
+                const normY = (mouseY / window.innerHeight - 0.5) * 2;
 
-        function checkQuest() {
-            const answer = document.getElementById('quest-answer').value.trim().toLowerCase();
-            const resultDiv = document.getElementById('quest-result');
-            
-            if (answer === 'тишину' || answer === 'тишина') {
-                resultDiv.style.color = '#2ecc71';
-                resultDiv.innerHTML = '🎉 Точно! "Аннушка уже купила масло..."';
-                
-                // Конфетти
-                for(let i=0; i<20; i++) {
-                    createConfetti();
+                if (moon) moon.style.transform = `translate(${-normX * 22}px, ${-normY * 22}px)`;
+                if (bloodFog) bloodFog.style.transform = `translate(${normX * 35}px, ${normY * 35}px) scale(1.05)`;
+                if (quoteBox && !document.body.classList.contains('satanic-mode')) {
+                    quoteBox.style.transform = `perspective(1000px) rotateX(${-normY * 4}deg) rotateY(${normX * 4}deg)`;
                 }
-            } else {
-                resultDiv.style.color = '#e74c3c';
-                resultDiv.innerHTML = '❌ Неправильно. Воланд недоволен...';
             }
-        }
+        });
 
-        function createConfetti() {
-            const el = document.createElement('div');
-            el.innerText = '✨';
-            el.style.position = 'fixed';
-            el.style.left = Math.random() * 100 + 'vw';
-            el.style.top = '-20px';
-            el.style.fontSize = (Math.random() * 20 + 10) + 'px';
-            el.style.zIndex = '2000';
-            el.style.pointerEvents = 'none';
-            el.style.transition = 'transform 2s linear, opacity 2s linear';
-            document.body.appendChild(el);
-            
-            setTimeout(() => {
-                el.style.transform = `translateY(${window.innerHeight + 50}px) rotate(${Math.random() * 360}deg)`;
-                el.style.opacity = '0';
-            }, 50);
-            
-            setTimeout(() => el.remove(), 2000);
-        }
-
-        // --- ТЕМА ---
-        let currentTheme = localStorage.getItem('siteTheme') || 'dark';
-        function applyTheme() {
-            if (currentTheme === 'light') document.body.classList.add('light-theme');
-            else document.body.classList.remove('light-theme');
-            document.getElementById('theme-icon').innerText = currentTheme === 'light' ? '☀️' : '🌙';
-        }
-        function toggleTheme() {
-            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('siteTheme', currentTheme);
-            applyTheme();
-        }
-
-        // --- ЧАСТИЦЫ И 3D НАКЛОН ---
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let globalHoverColor = null;
-
-        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        window.addEventListener('resize', resizeCanvas); resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = Math.random() * 0.8 - 0.4;
-                this.speedY = Math.random() * 0.8 - 0.4;
-                this.opacity = Math.random() * 0.5 + 0.2;
+        function animateCursorLight() {
+            if (cursorLight) {
+                lightX += (mouseX - lightX) * 0.15;
+                lightY += (mouseY - lightY) * 0.15;
+                cursorLight.style.left = `${lightX}px`;
+                cursorLight.style.top = `${lightY}px`;
             }
-            update() {
-                this.x += this.speedX; this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
-            }
-            draw() {
-                let baseColor = document.body.classList.contains('light-theme') ? `155, 89, 182` : `192, 132, 252`;
-                if (globalHoverColor) baseColor = globalHoverColor;
-                ctx.fillStyle = `rgba(${baseColor}, ${this.opacity})`;
-                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
-            }
+            requestAnimationFrame(animateCursorLight);
         }
+        animateCursorLight();
 
-        function initParticles() {
-            particles = [];
-            const particleCount = Math.floor((canvas.width * canvas.height) / 12000);
-            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
-        }
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateParticles);
-        }
-
-        const cards = document.querySelectorAll('.menu-card');
-        document.addEventListener('DOMContentLoaded', () => {
-            cards.forEach(card => {
-                card.addEventListener('mousemove', e => {
-                    if (window.innerWidth <= 768) return;
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / centerY) * -8;
-                    const rotateY = ((x - centerX) / centerX) * 8;
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-                    card.style.setProperty('--mouse-x', `${x}px`);
-                    card.style.setProperty('--mouse-y', `${y}px`);
-                });
-
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
-                    globalHoverColor = null;
-                });
-
-                card.addEventListener('mouseenter', () => {
-                    globalHoverColor = card.getAttribute('data-hover-color');
-                });
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                if (window.innerWidth <= 900) return;
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
             });
         });
 
-        window.onload = function() {
-            applyTheme();
-            initParticles();
-            animateParticles();
-        };
+        let clickCount = 0;
+        let clickTimer;
+        if (title && easterEgg) {
+            title.addEventListener('click', () => {
+                clickCount++;
+                if (clickCount === 3) {
+                    easterEgg.classList.add('active');
+                    document.body.animate([
+                        { transform: 'translate(0, 0)' }, { transform: 'translate(-6px, 4px)' },
+                        { transform: 'translate(6px, -4px)' }, { transform: 'translate(-4px, -2px)' },
+                        { transform: 'translate(0, 0)' }
+                    ], { duration: 350 });
+                    setTimeout(() => easterEgg.classList.remove('active'), 1600);
+                    clickCount = 0;
+                }
+                clearTimeout(clickTimer);
+                clickTimer = setTimeout(() => { clickCount = 0; }, 500);
+            });
+        }
+
+        if (startBtn) {
+            startBtn.addEventListener('click', () => {
+                document.body.classList.add('satanic-mode');
+                createParticles();
+            });
+        }
+
+        function createParticles() {
+            // Ищем или создаем контейнер для частиц
+            let container = document.getElementById('particles');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'particles';
+                container.style.position = 'fixed';
+                container.style.inset = '0';
+                container.style.pointerEvents = 'none';
+                container.style.zIndex = '15';
+                document.body.appendChild(container);
+            }
+            container.innerHTML = '';
+
+            for (let i = 0; i < 45; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('ember-spark');
+                const size = Math.random() * 5 + 2;
+                const isGold = Math.random() > 0.45;
+                spark.style.width = `${size}px`;
+                spark.style.height = `${size}px`;
+                spark.style.background = isGold ? '#f5c542' : '#ff331f';
+                spark.style.boxShadow = isGold ? '0 0 12px 3px rgba(245, 197, 66, 0.8)' : '0 0 12px 3px rgba(255, 51, 31, 0.85)';
+                spark.style.left = `${Math.random() * 100}vw`;
+                spark.style.top = `${Math.random() * 100}vh`;
+
+                const tx = (Math.random() - 0.5) * 260;
+                const ty = -(Math.random() * 350 + 120);
+                spark.style.setProperty('--tx', `${tx}px`);
+                spark.style.setProperty('--ty', `${ty}px`);
+                spark.style.setProperty('--duration', `${Math.random() * 5 + 4}s`);
+                spark.style.animationDelay = `${Math.random() * 3}s`;
+
+                container.appendChild(spark);
+            }
+        }
+
+        let topZIndex = 30;
+        cards.forEach(card => {
+            let isDragging = false;
+            let startX, startY, initialLeft, initialTop;
+
+            card.addEventListener('mousedown', (e) => {
+                if (window.innerWidth <= 900 || e.target.closest('button, a')) return;
+                isDragging = true;
+                topZIndex++;
+                card.style.zIndex = topZIndex;
+                card.style.animation = 'none';
+                startX = e.clientX;
+                startY = e.clientY;
+                const rect = card.getBoundingClientRect();
+                initialLeft = rect.left;
+                initialTop = rect.top;
+                card.style.left = `${initialLeft}px`;
+                card.style.top = `${initialTop}px`;
+                card.style.right = 'auto';
+                card.style.bottom = 'auto';
+                e.preventDefault();
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                const maxLeft = window.innerWidth - card.offsetWidth;
+                const maxTop = window.innerHeight - card.offsetHeight;
+                const newLeft = Math.max(0, Math.min(initialLeft + dx, maxLeft));
+                const newTop = Math.max(0, Math.min(initialTop + dy, maxTop));
+                card.style.left = `${newLeft}px`;
+                card.style.top = `${newTop}px`;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    card.style.animation = 'flyAround 14s infinite ease-in-out alternate';
+                }
+            });
+        });
+
+        if (fireCard) {
+            let emberInterval;
+            fireCard.addEventListener('mouseenter', () => {
+                emberInterval = setInterval(() => {
+                    const ember = document.createElement('span');
+                    ember.style.position = 'absolute';
+                    ember.style.bottom = '0px';
+                    ember.style.left = `${Math.random() * 100}%`;
+                    ember.style.width = `${Math.random() * 4 + 2}px`;
+                    ember.style.height = ember.style.width;
+                    ember.style.background = Math.random() > 0.4 ? '#f5c542' : '#ff4500';
+                    ember.style.borderRadius = '50%';
+                    ember.style.boxShadow = '0 0 8px #ff4500';
+                    ember.style.pointerEvents = 'none';
+                    ember.style.zIndex = '5';
+                    fireCard.appendChild(ember);
+
+                    const driftX = (Math.random() - 0.5) * 60;
+                    const anim = ember.animate([
+                        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                        { transform: `translate(${driftX}px, -160px) scale(0)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 1000 + 1000,
+                        easing: 'ease-out'
+                    });
+                    anim.onfinish = () => ember.remove();
+                }, 110);
+            });
+
+            fireCard.addEventListener('mouseleave', () => {
+                clearInterval(emberInterval);
+            });
+        }
     </script>
 </body>
 </html>
