@@ -49,7 +49,7 @@
         }
 
         .top-nav-btn {
-            position: fixed; top: 20px; left: 20px; padding: 10px 24px;
+            position: fixed; top: 20px; right: 20px; padding: 10px 24px;
             background: var(--metal); border: 1px solid var(--gold); color: var(--gold); 
             font-family: 'Roboto Mono', monospace; font-size: 0.85rem; font-weight: 700;
             text-transform: uppercase; letter-spacing: 2px; cursor: none; z-index: 60;
@@ -328,7 +328,6 @@
             transition: all 0.8s ease-in !important;
         }
 
-        /* Стили пасхалок */
         .cat-speech {
             position: fixed; top: 14%; left: 50%; transform: translateX(-50%) scale(0.8);
             padding: 0.85rem 1.6rem; background: rgba(20, 4, 6, 0.95); border: 1px solid var(--gold);
@@ -359,8 +358,6 @@
         }
         @keyframes billDrop { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
 
-        a[href="quest.html"].top-nav-btn { display: none !important; }
-
         @media (max-width: 1120px) {
             body { overflow-y: auto; cursor: auto; }
             .custom-cursor { display: none; }
@@ -387,7 +384,7 @@
     <div class="cat-speech" id="catSpeech"></div>
     <div class="shadow-secret" id="shadowSecret">«КАЖДОМУ БУДЕТ ДАНО ПО ЕГО ВЕРЕ...»</div>
 
-    <a href="index.html" class="top-nav-btn">← На главную</a>
+    <a href="quest.html" class="top-nav-btn">🕯️ В квест</a>
 
     <div class="bg">
         <div class="moon" id="moonEl"></div>
@@ -618,7 +615,6 @@
         }
         renderVortex();
 
-        // ПАСХАЛКИ
         const catSvg = document.getElementById('catSvg');
         const catSpeech = document.getElementById('catSpeech');
         const moonEl = document.getElementById('moonEl');
