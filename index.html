@@ -33,7 +33,7 @@
             cursor: auto;
         }
 
-        /* Кнопка назад */
+        /* Кнопка "Назад" (верхний левый угол) */
         .back-btn {
             position: fixed; top: 20px; left: 20px;
             padding: 0.6rem 1.5rem;
@@ -49,6 +49,33 @@
             background: var(--crimson); color: #fff; border-color: var(--crimson);
             box-shadow: 0 0 20px var(--crimson-glow);
         }
+
+        /* Центральная кнопка в печати */
+        .center-return-btn {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(35, 8, 12, 0.9) 0%, rgba(12, 2, 4, 0.95) 100%);
+            border: 1px solid rgba(245, 197, 66, 0.5);
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            cursor: pointer; pointer-events: auto;
+            box-shadow: 0 0 35px rgba(230, 25, 25, 0.35), inset 0 0 20px rgba(245, 197, 66, 0.15);
+            transition: all 0.35s ease;
+            z-index: 25;
+            display: none; /* Скрыта по умолчанию */
+        }
+        .center-return-btn:hover {
+            background: var(--crimson); color: #fff; border-color: var(--gold);
+            box-shadow: 0 0 50px rgba(230, 25, 25, 0.8), 0 0 80px rgba(245, 197, 66, 0.4);
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+
+        body.satanic-mode .center-return-btn { display: block; }
 
         .cursor-light {
             position: fixed; top: 0; left: 0; width: 650px; height: 650px;
@@ -119,8 +146,7 @@
             text-transform: uppercase; color: #fff;
             animation: smokeIn 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
             text-shadow: 0 0 35px var(--crimson-glow), 0 0 70px rgba(230, 25, 25, 0.4);
-            user-select: none;
-            cursor: pointer;
+            user-select: none; cursor: pointer;
         }
         @keyframes smokeIn {
             0% { filter: blur(20px); letter-spacing: 0.1em; opacity: 0; }
@@ -151,8 +177,7 @@
 
         .quote-ornament {
             margin-top: 1.2rem; color: var(--gold); font-size: 1.6rem;
-            display: inline-block;
-            animation: rotateStar 6s linear infinite;
+            display: inline-block; animation: rotateStar 6s linear infinite;
             filter: drop-shadow(0 0 12px var(--gold));
         }
         @keyframes rotateStar {
@@ -192,7 +217,6 @@
             box-shadow: 0 0 140px 50px rgba(255, 30, 30, 0.55);
         }
 
-        /* Летающие карточки */
         .floating-blocks {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
             z-index: 20; pointer-events: none; opacity: 0; transition: opacity 1s ease 0.4s;
@@ -201,17 +225,14 @@
 
         .float-card {
             position: absolute;
-            width: 340px;
-            padding: 2rem 1.8rem;
+            width: 340px; padding: 2rem 1.8rem;
             background: linear-gradient(155deg, rgba(38, 10, 14, 0.92) 0%, rgba(16, 4, 6, 0.96) 100%);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(230, 25, 25, 0.65);
             border-top: 2px solid var(--gold);
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(230, 25, 25, 0.25), inset 0 0 20px rgba(230, 25, 25, 0.12);
-            pointer-events: auto;
-            border-radius: 6px;
-            cursor: grab;
-            user-select: none;
+            pointer-events: auto; border-radius: 6px;
+            cursor: grab; user-select: none;
             animation: flyAround 14s infinite ease-in-out alternate;
             transition: scale 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
@@ -227,11 +248,9 @@
             100% { transform: translate(20px, 10px) rotate(0.8deg); }
         }
         .float-card:hover {
-            animation-play-state: paused;
-            border-color: var(--gold);
+            animation-play-state: paused; border-color: var(--gold);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 40px rgba(245, 197, 66, 0.45), inset 0 0 25px rgba(245, 197, 66, 0.15);
-            scale: 1.05;
-            z-index: 40;
+            scale: 1.05; z-index: 40;
         }
         .float-card h3 {
             font-family: 'Cinzel', serif; color: var(--gold);
@@ -269,8 +288,7 @@
             background: linear-gradient(90deg, transparent, #ff4500, #ffa500, #ffd700, transparent);
             background-size: 300% 100%;
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
+            -webkit-mask-composite: xor; mask-composite: exclude;
             opacity: 0.75; pointer-events: none;
             animation: fireBorder 3s linear infinite;
         }
@@ -313,9 +331,14 @@
             }
             .float-card {
                 position: relative; top: auto; left: auto; right: auto; bottom: auto;
-                width: 100%; max-width: 400px; animation: none; cursor: default;
-                scale: 1 !important; /* Отключаем ховер-масштаб на телефоне */
+                width: 100%; max-width: 400px; animation: none; cursor: default; scale: 1 !important;
             }
+            .center-return-btn {
+                position: relative; top: auto; left: auto;
+                transform: none; width: auto; height: auto;
+                border-radius: 6px; padding: 0.9rem 2rem; margin-bottom: 1rem;
+            }
+            .center-return-btn:hover { transform: scale(1.03); }
         }
     </style>
 </head>
@@ -330,6 +353,9 @@
         <div class="moon"></div>
         <div class="vignette"></div>
     </div>
+
+    <!-- Кнопка в печати -->
+    <button class="center-return-btn" id="returnBtn">✦ Назад</button>
 
     <!-- Главный экран -->
     <main class="stage" id="stage">
@@ -366,7 +392,7 @@
         <div class="float-card corner-bl">
             <h3>Кто вы из свиты?</h3>
             <p>Пройдите тест и узнайте, кто вы: Коровьев, Бегемот или сам Мессир?</p>
-            <a href="master-test.html" class="ghost-btn">Пройти тест</a>
+            <a href="test.html" class="ghost-btn">Пройти тест</a>
         </div>
 
         <div class="float-card corner-br card-fire">
@@ -379,7 +405,6 @@
     <div class="easter-egg" id="easterEgg">😈</div>
 
     <script>
-        // --- ЛОГИКА ---
         const startBtn = document.getElementById('startBtn');
         const cursorLight = document.getElementById('cursorLight');
         const title = document.getElementById('mainTitle');
@@ -390,6 +415,7 @@
         const bloodFog = document.querySelector('.blood-fog');
         const quoteBox = document.querySelector('.quote-box');
         const fireCard = document.querySelector('.card-fire');
+        const returnBtn = document.getElementById('returnBtn');
 
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
@@ -399,11 +425,9 @@
         window.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-
             if (window.innerWidth > 900) {
                 const normX = (mouseX / window.innerWidth - 0.5) * 2;
                 const normY = (mouseY / window.innerHeight - 0.5) * 2;
-
                 if (moon) moon.style.transform = `translate(${-normX * 22}px, ${-normY * 22}px)`;
                 if (bloodFog) bloodFog.style.transform = `translate(${normX * 35}px, ${normY * 35}px) scale(1.05)`;
                 if (quoteBox && !document.body.classList.contains('satanic-mode')) {
@@ -431,9 +455,7 @@
                 const y = e.clientY - rect.top - rect.height / 2;
                 btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
             });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0)';
-            });
+            btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0, 0)'; });
         });
 
         let clickCount = 0;
@@ -463,83 +485,61 @@
             });
         }
 
+        if (returnBtn) {
+            returnBtn.addEventListener('click', () => {
+                document.body.classList.remove('satanic-mode');
+            });
+        }
+
         function createParticles() {
-            // Ищем или создаем контейнер для частиц
             let container = document.getElementById('particles');
             if (!container) {
                 container = document.createElement('div');
                 container.id = 'particles';
-                container.style.position = 'fixed';
-                container.style.inset = '0';
-                container.style.pointerEvents = 'none';
-                container.style.zIndex = '15';
+                container.style.position = 'fixed'; container.style.inset = '0';
+                container.style.pointerEvents = 'none'; container.style.zIndex = '15';
                 document.body.appendChild(container);
             }
             container.innerHTML = '';
-
             for (let i = 0; i < 45; i++) {
                 const spark = document.createElement('div');
                 spark.classList.add('ember-spark');
                 const size = Math.random() * 5 + 2;
                 const isGold = Math.random() > 0.45;
-                spark.style.width = `${size}px`;
-                spark.style.height = `${size}px`;
+                spark.style.width = `${size}px`; spark.style.height = `${size}px`;
                 spark.style.background = isGold ? '#f5c542' : '#ff331f';
                 spark.style.boxShadow = isGold ? '0 0 12px 3px rgba(245, 197, 66, 0.8)' : '0 0 12px 3px rgba(255, 51, 31, 0.85)';
-                spark.style.left = `${Math.random() * 100}vw`;
-                spark.style.top = `${Math.random() * 100}vh`;
-
-                const tx = (Math.random() - 0.5) * 260;
-                const ty = -(Math.random() * 350 + 120);
-                spark.style.setProperty('--tx', `${tx}px`);
-                spark.style.setProperty('--ty', `${ty}px`);
+                spark.style.left = `${Math.random() * 100}vw`; spark.style.top = `${Math.random() * 100}vh`;
+                const tx = (Math.random() - 0.5) * 260; const ty = -(Math.random() * 350 + 120);
+                spark.style.setProperty('--tx', `${tx}px`); spark.style.setProperty('--ty', `${ty}px`);
                 spark.style.setProperty('--duration', `${Math.random() * 5 + 4}s`);
                 spark.style.animationDelay = `${Math.random() * 3}s`;
-
                 container.appendChild(spark);
             }
         }
 
         let topZIndex = 30;
         cards.forEach(card => {
-            let isDragging = false;
-            let startX, startY, initialLeft, initialTop;
-
+            let isDragging = false; let startX, startY, initialLeft, initialTop;
             card.addEventListener('mousedown', (e) => {
                 if (window.innerWidth <= 900 || e.target.closest('button, a')) return;
-                isDragging = true;
-                topZIndex++;
-                card.style.zIndex = topZIndex;
-                card.style.animation = 'none';
-                startX = e.clientX;
-                startY = e.clientY;
+                isDragging = true; topZIndex++; card.style.zIndex = topZIndex; card.style.animation = 'none';
+                startX = e.clientX; startY = e.clientY;
                 const rect = card.getBoundingClientRect();
-                initialLeft = rect.left;
-                initialTop = rect.top;
-                card.style.left = `${initialLeft}px`;
-                card.style.top = `${initialTop}px`;
-                card.style.right = 'auto';
-                card.style.bottom = 'auto';
+                initialLeft = rect.left; initialTop = rect.top;
+                card.style.left = `${initialLeft}px`; card.style.top = `${initialTop}px`;
+                card.style.right = 'auto'; card.style.bottom = 'auto';
                 e.preventDefault();
             });
-
             window.addEventListener('mousemove', (e) => {
                 if (!isDragging) return;
-                const dx = e.clientX - startX;
-                const dy = e.clientY - startY;
-                const maxLeft = window.innerWidth - card.offsetWidth;
-                const maxTop = window.innerHeight - card.offsetHeight;
-                const newLeft = Math.max(0, Math.min(initialLeft + dx, maxLeft));
-                const newTop = Math.max(0, Math.min(initialTop + dy, maxTop));
-                card.style.left = `${newLeft}px`;
-                card.style.top = `${newTop}px`;
+                const dx = e.clientX - startX; const dy = e.clientY - startY;
+                const maxLeft = window.innerWidth - card.offsetWidth; const maxTop = window.innerHeight - card.offsetHeight;
+                card.style.left = `${Math.max(0, Math.min(initialLeft + dx, maxLeft))}px`;
+                card.style.top = `${Math.max(0, Math.min(initialTop + dy, maxTop))}px`;
             });
-
             window.addEventListener('mouseup', () => {
-                if (isDragging) {
-                    isDragging = false;
-                    card.style.animation = 'flyAround 14s infinite ease-in-out alternate';
-                }
+                if (isDragging) { isDragging = false; card.style.animation = 'flyAround 14s infinite ease-in-out alternate'; }
             });
         });
 
@@ -548,33 +548,21 @@
             fireCard.addEventListener('mouseenter', () => {
                 emberInterval = setInterval(() => {
                     const ember = document.createElement('span');
-                    ember.style.position = 'absolute';
-                    ember.style.bottom = '0px';
-                    ember.style.left = `${Math.random() * 100}%`;
-                    ember.style.width = `${Math.random() * 4 + 2}px`;
-                    ember.style.height = ember.style.width;
+                    ember.style.position = 'absolute'; ember.style.bottom = '0px'; ember.style.left = `${Math.random() * 100}%`;
+                    ember.style.width = `${Math.random() * 4 + 2}px`; ember.style.height = ember.style.width;
                     ember.style.background = Math.random() > 0.4 ? '#f5c542' : '#ff4500';
-                    ember.style.borderRadius = '50%';
-                    ember.style.boxShadow = '0 0 8px #ff4500';
-                    ember.style.pointerEvents = 'none';
-                    ember.style.zIndex = '5';
+                    ember.style.borderRadius = '50%'; ember.style.boxShadow = '0 0 8px #ff4500';
+                    ember.style.pointerEvents = 'none'; ember.style.zIndex = '5';
                     fireCard.appendChild(ember);
-
                     const driftX = (Math.random() - 0.5) * 60;
                     const anim = ember.animate([
                         { transform: 'translate(0, 0) scale(1)', opacity: 1 },
                         { transform: `translate(${driftX}px, -160px) scale(0)`, opacity: 0 }
-                    ], {
-                        duration: Math.random() * 1000 + 1000,
-                        easing: 'ease-out'
-                    });
+                    ], { duration: Math.random() * 1000 + 1000, easing: 'ease-out' });
                     anim.onfinish = () => ember.remove();
                 }, 110);
             });
-
-            fireCard.addEventListener('mouseleave', () => {
-                clearInterval(emberInterval);
-            });
+            fireCard.addEventListener('mouseleave', () => { clearInterval(emberInterval); });
         }
     </script>
 </body>
