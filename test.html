@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кто вы из свиты Воланда? — Мастер и Маргарита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090304;
+            --crimson: #e61919;
+            --gold: #f5c542;
+            --text: #f7f3eb;
+            --text-soft: #d4cbc0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at top, #1f0508 0%, #090304 75%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 5rem 1.2rem 3rem; overflow-x: hidden;
+        }
+        .back-link {
+            position: fixed; top: 22px; left: 22px;
+            text-decoration: none; color: var(--gold);
+            font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700;
+            padding: 10px 20px; background: rgba(20, 6, 8, 0.8);
+            border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 30px;
+            backdrop-filter: blur(8px); transition: 0.3s; z-index: 50;
+        }
+        .back-link:hover {
+            background: var(--crimson); color: #fff; border-color: var(--crimson);
+            box-shadow: 0 0 25px rgba(230, 25, 25, 0.6);
+        }
+        .quiz-container {
+            width: 100%; max-width: 720px;
+            background: linear-gradient(155deg, rgba(36, 9, 13, 0.92), rgba(14, 3, 5, 0.96));
+            border: 1px solid rgba(230, 25, 25, 0.55); border-top: 3px solid var(--gold);
+            border-radius: 8px; padding: 2.5rem 2.2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(230, 25, 25, 0.25);
+            backdrop-filter: blur(12px); animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .header-tag {
+            text-align: center; font-family: 'Cinzel', serif; color: var(--gold);
+            font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.6rem;
+        }
+        h1 {
+            text-align: center; font-family: 'Cinzel', serif;
+            font-size: clamp(1.6rem, 4vw, 2.3rem); margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px rgba(230, 25, 25, 0.5);
+        }
+        .progress-bar {
+            width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px; overflow: hidden; margin-bottom: 2rem;
+        }
+        .progress-fill {
+            height: 100%; width: 14%; background: linear-gradient(90deg, var(--crimson), var(--gold));
+            transition: width 0.4s ease; box-shadow: 0 0 12px var(--gold);
+        }
+        .q-counter { font-family: 'Cinzel', serif; color: var(--gold); font-size: 0.9rem; margin-bottom: 0.6rem; }
+        .question-text {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.55rem;
+            line-height: 1.45; margin-bottom: 1.8rem; color: var(--text);
+        }
+        .options { display: flex; flex-direction: column; gap: 0.9rem; }
+        .option-btn {
+            text-align: left; padding: 1.1rem 1.4rem;
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(230, 25, 25, 0.35);
+            border-radius: 4px; color: var(--text-soft); font-family: 'Inter', sans-serif;
+            font-size: 1rem; line-height: 1.45; cursor: pointer; transition: all 0.25s ease;
+        }
+        .option-btn:hover {
+            background: rgba(230, 25, 25, 0.18); border-color: var(--gold);
+            color: #fff; transform: translateX(6px); box-shadow: 0 0 20px rgba(245, 197, 66, 0.2);
+        }
+        .result-box { display: none; text-align: center; animation: fadeIn 0.6s ease; }
+        .char-icon { font-size: 4.5rem; margin-bottom: 0.8rem; filter: drop-shadow(0 0 25px rgba(245, 197, 66, 0.5)); }
+        .char-title {
+            font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold);
+            margin-bottom: 0.4rem; text-shadow: 0 0 20px rgba(245, 197, 66, 0.4);
+        }
+        .char-role {
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            color: var(--crimson); font-size: 1.25rem; margin-bottom: 1.4rem;
+        }
+        .char-desc {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.35rem;
+            line-height: 1.6; color: var(--text-soft); margin-bottom: 1.6rem;
+        }
+        .char-quote {
+            padding: 1.2rem 1.5rem; background: rgba(230, 25, 25, 0.12);
+            border-left: 3px solid var(--gold); font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 1.25rem; color: var(--gold); margin-bottom: 2rem;
+        }
+        .restart-btn {
+            padding: 1rem 2.5rem; background: transparent; border: 1px solid var(--gold);
+            color: var(--gold); font-family: 'Cinzel', serif; font-size: 1rem;
+            font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+            cursor: pointer; transition: 0.3s;
+        }
+        .restart-btn:hover { background: var(--gold); color: #090304; box-shadow: 0 0 30px rgba(245, 197, 66, 0.7); }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← К Мессиру</a>
+
+    <main class="quiz-container">
+        <div class="header-tag">✦ Испытание на Патриарших ✦</div>
+        <h1>Кто вы из свиты Воланда?</h1>
+
+        <div id="quizScreen">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="q-counter" id="qCounter">Вопрос 1 из 7</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsBox"></div>
+        </div>
+
+        <div class="result-box" id="resultScreen">
+            <div class="char-icon" id="resIcon"></div>
+            <div class="char-title" id="resTitle"></div>
+            <div class="char-role" id="resRole"></div>
+            <p class="char-desc" id="resDesc"></p>
+            <div class="char-quote" id="resQuote"></div>
+            <button class="restart-btn" onclick="restartQuiz()">↻ Пройти заново</button>
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                q: "Вы оказались на Патриарших прудах тёплым майским вечером. Чем займётесь?",
+                options: [
+                    { text: "Буду молча наблюдать за людьми и размышлять о законах судьбы", char: "woland" },
+                    { text: "Устрою блестящий розыгрыш с предсказанием для случайных прохожих", char: "koroviev" },
+                    { text: "Потребую стакан чистого спирта и закуску, а потом сяду за шахматы", char: "behemoth" },
+                    { text: "Буду стоять в тени и ждать приказа, проверяя остроту клинка", char: "azazello" }
+                ]
+            },
+            {
+                q: "Как вы обычно решаете сложные конфликты?",
+                options: [
+                    { text: "Холодным анализом: каждый в итоге получает ровно то, во что верит", char: "woland" },
+                    { text: "Довожу ситуацию до абсурда, высмеивая глупость оппонента", char: "koroviev" },
+                    { text: "Устраиваю эффектный переполох и исчезаю в клубах дыма", char: "behemoth" },
+                    { text: "Действую быстро, жёстко и без лишних разговоров", char: "azazello" }
+                ]
+            },
+            {
+                q: "Какой предмет из мира романа вам ближе всего?",
+                options: [
+                    { text: "Тяжёлая трость с набалдашником в виде головы пуделя", char: "woland" },
+                    { text: "Треснувшее пенсне и клетчатый пиджак", char: "koroviev" },
+                    { text: "Старый примус и браунинг", char: "behemoth" },
+                    { text: "Золотая баночка с волшебным кремом", char: "azazello" }
+                ]
+            },
+            {
+                q: "Что вас больше всего раздражает в людях?",
+                options: [
+                    { text: "Мелочность, жадность и нежелание видеть дальше собственного носа", char: "woland" },
+                    { text: "Напыщенная важность и бюрократическое лицемерие", char: "koroviev" },
+                    { text: "Попытки учить меня правилам приличия и запрещать шалости", char: "behemoth" },
+                    { text: "Трусость и предательство", char: "azazello" }
+                ]
+            },
+            {
+                q: "Какая роль на Великом балу у Сатаны досталась бы вам?",
+                options: [
+                    { text: "Хозяин бала, принимающий гостей у трона", char: "woland" },
+                    { text: "Главный распорядитель и конферансье, знающий биографию каждого", char: "koroviev" },
+                    { text: "Душа компании, отвечающая за фейерверки и дерзкие тосты", char: "behemoth" },
+                    { text: "Обеспечение порядка и выполнение самых деликатных поручений", char: "azazello" }
+                ]
+            },
+            {
+                q: "Ваше отношение к фразе «Рукописи не горят»?",
+                options: [
+                    { text: "Это закон мироздания: истинное творчество бессмертно", char: "woland" },
+                    { text: "Отличный фокус! Особенно когда рукопись появляется из ниоткуда", char: "koroviev" },
+                    { text: "Не горят, если их вовремя спасти из печки лапами!", char: "behemoth" },
+                    { text: "Сказано — сделано. Вернуть рукопись — дело техники", char: "azazello" }
+                ]
+            },
+            {
+                q: "Какой напиток вы выберете на ночном ужине в «нехорошей квартире»?",
+                options: [
+                    { text: "Выдержанное красное вино из старинного кубка", char: "woland" },
+                    { text: "Игристое шампанское с щепоткой театрального безумия", char: "koroviev" },
+                    { text: "Чистый спирт! Разве я позволил бы себе налить даме водки?", char: "behemoth" },
+                    { text: "Крепкий коньяк без лишних тостов", char: "azazello" }
+                ]
+            }
+        ];
+
+        const results = {
+            woland: {
+                icon: "👁️",
+                title: "Воланд (Мессир)",
+                role: "Повелитель теней и судья человеческих душ",
+                desc: "Вы обладаете глубокой мудростью, спокойствием и проницательностью. Вас невозможно обмануть красивыми словами — вы видите истинную суть людей и воздаёте каждому по его вере.",
+                quote: "«Никогда и ничего не просите! Никогда и ничего, и в особенности у тех, кто сильнее вас. Сами предложат и сами всё дадут!»"
+            },
+            koroviev: {
+                icon: "🎭",
+                title: "Коровьев (Фагот)",
+                role: "Старший переводчик и мастер иллюзий",
+                desc: "Вы — прирождённый артист, остроумный провокатор и душа любой компании. Вы легко срываете маски с лицемеров, превращая любую рутину в блестящий спектакль.",
+                quote: "«Поздравляю вас, гражданин, соврамши!»"
+            },
+            behemoth: {
+                icon: "🐈‍⬛",
+                title: "Кот Бегемот",
+                role: "Обаятельный демон-паж и мастер примуса",
+                desc: "Вы сочетаете в себе дерзкий юмор, хаос и невероятное обаяние. Вы терпеть не можете скуку, обожаете эффектные появления и всегда выходите сухим из воды.",
+                quote: "«Не шалю, никого не трогаю, починяю примус...»"
+            },
+            azazello: {
+                icon: "🗡️",
+                title: "Азазелло",
+                role: "Демон безводной пустыни и человек дела",
+                desc: "Вы немногословны, собраны и предельно эффективны. Пока другие спорят, вы молча делаете то, что нужно. На вас всегда можно положиться в самой опасной ситуации.",
+                quote: "«Разве я похож на человека, который станет говорить лишнее?»"
+            }
+        };
+
+        let currentQ = 0;
+        let scores = { woland: 0, koroviev: 0, behemoth: 0, azazello: 0 };
+
+        function renderQuestion() {
+            const qData = questions[currentQ];
+            document.getElementById('qCounter').innerText = `Вопрос ${currentQ + 1} из ${questions.length}`;
+            document.getElementById('progressFill').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+            document.getElementById('questionText').innerText = qData.q;
+            
+            const box = document.getElementById('optionsBox');
+            box.innerHTML = '';
+            
+            qData.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt.text;
+                btn.onclick = () => {
+                    scores[opt.char]++;
+                    currentQ++;
+                    if (currentQ < questions.length) {
+                        renderQuestion();
+                    } else {
+                        showResult();
+                    }
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        function showResult() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            // Находим персонажа с максимальным количеством баллов
+            const winner = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+            const res = results[winner];
+            
+            document.getElementById('resIcon').innerText = res.icon;
+            document.getElementById('resTitle').innerText = res.title;
+            document.getElementById('resRole').innerText = res.role;
+            document.getElementById('resDesc').innerText = res.desc;
+            document.getElementById('resQuote').innerText = res.quote;
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            scores = { woland: 0, koroviev: 0, behemoth: 0, azazello: 0 };
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            renderQuestion();
+        }
+
+        renderQuestion();
+    </script>
+</body>
+</html>
